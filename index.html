@@ -60,26 +60,6 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes eqPulse {
-      0%, 100% { transform: scaleY(0.35); }
-      50% { transform: scaleY(1); }
-    }
-    .eq-bar {
-      display: inline-block;
-      width: 3px;
-      height: 12px;
-      border-radius: 2px;
-      background: currentColor;
-      transform-origin: bottom;
-      animation: eqPulse 0.7s ease-in-out infinite;
-    }
-    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
-    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
-    @keyframes recPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
-    .rec-dot { animation: recPulse 1s ease-in-out infinite; }
   </style>
 </head>
 <body class="antialiased m-0 p-0">
@@ -96,10 +76,10 @@
       <div class="flex flex-col items-center space-y-3">
         <img src="favicon.svg" alt="Kuwaiti Camel on Inline Skates" class="w-24 h-24 rounded-3xl border border-[var(--border)] shadow-sm" />
         <div class="space-y-1">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">هلا والله · Hala Wallah</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">هلا والله · ha-la WAL-lah</div>
           <h1 class="text-xl font-bold tracking-tight text-[var(--foreground)]">Kuwaiti Q8 Studio</h1>
           <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-            Sign in with Google to sync your Kuwaiti Arabic progress, spaced repetition, and real native voice recordings across your phone &amp; laptop.
+            Sign in with Google to sync your authentic Kuwaiti Arabic curriculum, spaced repetition, and streaks across your phone &amp; laptop.
           </p>
         </div>
       </div>
@@ -152,23 +132,19 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-1 bg-[var(--content)] border border-[var(--border)] rounded-xl p-1 shrink-0" role="group" aria-label="Audio speed">
-          <button id="speed-normal" type="button" onclick="setSpeed(1.0)" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer">1.0×</button>
-          <button id="speed-slow" type="button" onclick="setSpeed(0.75)" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer">0.75× Slow</button>
-        </div>
+        <button type="button" onclick="handleSignOut()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">
+          Sign out
+        </button>
       </div>
 
-      <!-- User + Cloud Sync Status Strip -->
+      <!-- User + Cloud Sync Strip -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
         <div class="flex items-center gap-2 min-w-0">
           <img id="user-avatar" src="" alt="" class="hidden w-6 h-6 rounded-full border border-[var(--border)] shrink-0" />
           <span id="user-name" class="font-semibold text-[var(--foreground)] truncate">Signed in</span>
           <span id="sync-pill" class="px-2 py-0.5 rounded-md font-mono bg-[var(--content)] border border-[var(--card-border)] text-[var(--success)] shrink-0">☁️ Synced</span>
-          <span id="native-count-pill" class="px-2 py-0.5 rounded-md font-mono bg-[var(--content)] border border-[var(--card-border)] text-[var(--primary)] shrink-0">🎙️ 0 Native</span>
         </div>
-        <button type="button" onclick="handleSignOut()" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">
-          Sign out
-        </button>
+        <span class="text-[var(--muted-foreground)]">Urban Kuwaiti (Lahja Kuwaitiyya) · Syllable-Stress Phonetics</span>
       </div>
 
       <!-- Compact Metrics Row -->
@@ -192,24 +168,9 @@
       </div>
     </header>
 
-    <!-- Honest Audio Notice Banner (disappears once >= 4 native clips recorded) -->
-    <div id="audio-honesty-banner" class="bg-[var(--card)] border border-[var(--warning)] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
-      <div class="min-w-0">
-        <div class="text-xs font-bold text-[var(--warning)]">🎙️ Authentic Kuwaiti Audio Upgrade Ready</div>
-        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">
-          Standard AI Arabic TTS reads formal MSA (turning Kuwaiti <code class="font-mono">ch/g</code> into wrong sounds). Open <strong>Voice Studio</strong> so your girlfriend can record real Kuwaiti clips in 2 minutes—they automatically replace AI audio across all devices!
-        </p>
-      </div>
-      <button type="button" onclick="switchTab('voice')"
-        class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0">
-        Open Voice Studio 🎙️
-      </button>
-    </div>
-
-    <!-- Scrollable 7-Tab Navigation -->
+    <!-- Scrollable 6-Tab Navigation -->
     <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" aria-label="Main sections">
       <button type="button" data-tab="today" onclick="switchTab('today')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Today</button>
-      <button type="button" data-tab="voice" onclick="switchTab('voice')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">🎙️ Voice Studio</button>
       <button type="button" data-tab="games" onclick="switchTab('games')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Games &amp; Test</button>
       <button type="button" data-tab="watch" onclick="switchTab('watch')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Watch &amp; Immerse</button>
       <button type="button" data-tab="dialogues" onclick="switchTab('dialogues')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Dialogues</button>
@@ -235,7 +196,7 @@
           <select id="srs-mode" onchange="renderTodayCard()"
             class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
             <option value="speak">Speaking: English → Kuwaiti</option>
-            <option value="listen">Listening: Audio → English</option>
+            <option value="recognize">Recognition: Kuwaiti → English</option>
           </select>
           <span id="queue-badge" class="text-xs font-mono text-[var(--muted-foreground)]">Loading...</span>
         </div>
@@ -257,16 +218,17 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <h2 id="today-drip-title" class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Today's 4 Fresh Phrases</h2>
-          <span class="text-xs text-[var(--muted-foreground)]">Tap any to hear</span>
+          <span class="text-xs text-[var(--muted-foreground)]">CAPS = stressed syllable</span>
         </div>
         <div id="today-drip-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
       </div>
 
+      <!-- Daily Reflection & UX Feedback -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-bold text-[var(--foreground)]">Daily 15-Second Reflection &amp; Site Check-In</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Synced to your cloud profile so we refine your curriculum &amp; UX every week (+15 XP).</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Synced to your cloud profile so we refine translations, tough topics &amp; UX every week (+15 XP).</p>
           </div>
           <span id="refl-saved-badge" class="hidden text-xs font-semibold text-[var(--success)]">Saved to Cloud ✓</span>
         </div>
@@ -280,9 +242,9 @@
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="refl-win" type="text" required placeholder="Win or phrase you tried with your girlfriend today..."
+            <input id="refl-win" type="text" required placeholder="Phrase that clicked or win from today..."
               class="px-3 py-2 rounded-xl text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
-            <input id="refl-ux" type="text" placeholder="Any tricky topic, wrong pronunciation, or UI tweak?"
+            <input id="refl-ux" type="text" placeholder="Any tricky topic, translation question, or UI tweak?"
               class="px-3 py-2 rounded-xl text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
           </div>
           <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
@@ -292,56 +254,23 @@
       </div>
     </section>
 
-    <!-- TAB 2: NATIVE KUWAITI VOICE STUDIO (GF RECORDER + FAMILY VARIANT EDITOR) -->
-    <section id="tab-voice" class="hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-[var(--foreground)]">🎙️ Native Kuwaiti Voice Studio (Girlfriend Sprint Mode)</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">
-              Hand your phone to your girlfriend for 2 minutes! Tap <strong>Record</strong> to capture how <em>she and her family</em> actually say each phrase—or edit the wording below. Recordings sync straight to Firebase Cloud and automatically replace AI audio everywhere in the app!
-            </p>
-          </div>
-          <select id="voice-filter" onchange="resetVoiceStudio()"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
-            <option value="flagged">Flagged / Unrecorded First</option>
-            <option value="week1">Week 1 (28 phrases)</option>
-            <option value="week2">Week 2 (Gym &amp; Skating)</option>
-            <option value="week3">Week 3 (Her Family)</option>
-            <option value="week4">Week 4 (Verbs &amp; Dairy Tech)</option>
-            <option value="all">All 112 Phrases</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Rapid-Fire Recorder Stage -->
-      <div id="voice-stage" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5 text-center"></div>
-
-      <!-- Studio Nav -->
-      <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="stepVoice(-1)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] cursor-pointer">← Previous</button>
-        <span id="voice-counter" class="text-xs font-mono text-[var(--muted-foreground)]">1 / 112</span>
-        <button type="button" onclick="stepVoice(1)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Next Phrase →</button>
-      </div>
-    </section>
-
-    <!-- TAB 3: MINI-GAMES & KNOWLEDGE TEST -->
+    <!-- TAB 2: MINI-GAMES & KNOWLEDGE TEST -->
     <section id="tab-games" class="hidden space-y-4">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <button type="button" onclick="launchGame('gender')" class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-3.5 text-left space-y-1 cursor-pointer transition">
           <div class="text-xs font-bold text-[var(--primary)]">Game 1 · Reflex</div>
           <div class="text-sm font-bold text-[var(--foreground)]">-ak vs. -ich Sprint</div>
-          <div class="text-xs text-[var(--muted-foreground)]">Master talking to GF vs. guys</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Master Woman vs. Man endings</div>
         </button>
-        <button type="button" onclick="launchGame('ear')" class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-3.5 text-left space-y-1 cursor-pointer transition">
-          <div class="text-xs font-bold text-[var(--primary)]">Game 2 · Audio</div>
-          <div class="text-sm font-bold text-[var(--foreground)]">Ear-Match Challenge</div>
-          <div class="text-xs text-[var(--muted-foreground)]">Uses your native clips first!</div>
+        <button type="button" onclick="launchGame('match')" class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-3.5 text-left space-y-1 cursor-pointer transition">
+          <div class="text-xs font-bold text-[var(--primary)]">Game 2 · Speed</div>
+          <div class="text-sm font-bold text-[var(--foreground)]">Kuwaiti Match Sprint</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Fast meaning &amp; phonetic recall</div>
         </button>
         <button type="button" onclick="launchGame('chunks')" class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-3.5 text-left space-y-1 cursor-pointer transition">
           <div class="text-xs font-bold text-[var(--primary)]">Game 3 · Grammar</div>
           <div class="text-sm font-bold text-[var(--foreground)]">Chunk Builder</div>
-          <div class="text-xs text-[var(--muted-foreground)]">Assemble real Kuwaiti lines</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Assemble real Kuwaiti sentences</div>
         </button>
         <button type="button" onclick="launchGame('test')" class="bg-[var(--card)] border border-[var(--primary)] rounded-2xl p-3.5 text-left space-y-1 cursor-pointer transition">
           <div class="text-xs font-bold text-[var(--warning)]">Diagnostic · 10 Qs</div>
@@ -358,19 +287,19 @@
       </div>
     </section>
 
-    <!-- TAB 4: WATCH & IMMERSE -->
+    <!-- TAB 3: WATCH & IMMERSE -->
     <section id="tab-watch" class="hidden space-y-5">
       <div class="space-y-3">
         <div>
-          <h2 class="text-sm font-bold text-[var(--foreground)]">Embedded Kuwaiti Video Lessons &amp; Podcasts (100% Real Human Kuwaiti!)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Tap any card to play right here. Spot the target words &amp; mark watched for +20 XP!</p>
+          <h2 class="text-sm font-bold text-[var(--foreground)]">Embedded Kuwaiti Video Lessons &amp; Podcasts (Real Native Kuwaiti Speakers)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Tap any card to play right here—these are real Kuwaiti speakers for authentic ear training. Mark watched for +20 XP!</p>
         </div>
         <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
 
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
         <div>
-          <h2 class="text-sm font-bold text-[var(--foreground)]">Recommended Kuwaiti TV Shows &amp; Dramas (Great With Your Girlfriend!)</h2>
+          <h2 class="text-sm font-bold text-[var(--foreground)]">Recommended Kuwaiti TV Shows &amp; Dramas</h2>
           <p class="text-xs text-[var(--muted-foreground)]">Rule #1: Always watch in original Kuwaiti audio with English subtitles—never dubbed!</p>
         </div>
         <div id="shows-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -385,10 +314,10 @@
       </div>
     </section>
 
-    <!-- TAB 5: DIALOGUES -->
+    <!-- TAB 4: DIALOGUES -->
     <section id="tab-dialogues" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3">
-        <p class="text-xs text-[var(--muted-foreground)]">Practice these aloud with your girlfriend—tap 🎙️ on any line to record her real voice!</p>
+        <p class="text-xs text-[var(--muted-foreground)]">Read each realistic Kuwaiti dialogue aloud to build rhythm and conversational muscle memory.</p>
         <label class="flex items-center gap-2 text-xs font-medium cursor-pointer shrink-0">
           <input id="hide-english-toggle" type="checkbox" onchange="renderDialogues()" class="accent-[var(--primary)] w-3.5 h-3.5" />
           <span>Hide English</span>
@@ -397,15 +326,15 @@
       <div id="dialogues-list" class="space-y-4"></div>
     </section>
 
-    <!-- TAB 6: LIBRARY -->
+    <!-- TAB 5: LIBRARY -->
     <section id="tab-library" class="hidden space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button type="button" data-cat="unlocked" onclick="setLibCat('unlocked')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Unlocked</button>
           <button type="button" data-cat="all" onclick="setLibCat('all')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer shrink-0">All 112</button>
-          <button type="button" data-cat="gf" onclick="setLibCat('gf')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Girlfriend</button>
+          <button type="button" data-cat="warmth" onclick="setLibCat('warmth')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Everyday &amp; -ich</button>
           <button type="button" data-cat="lifestyle" onclick="setLibCat('lifestyle')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Gym &amp; Skating</button>
-          <button type="button" data-cat="family" onclick="setLibCat('family')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Her Family</button>
+          <button type="button" data-cat="family" onclick="setLibCat('family')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Family</button>
           <button type="button" data-cat="work" onclick="setLibCat('work')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Dairy &amp; Tech</button>
           <button type="button" data-cat="survival" onclick="setLibCat('survival')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer shrink-0">Survival</button>
         </div>
@@ -415,7 +344,7 @@
       <div id="library-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- TAB 7: PROGRESS, STREAK REWARDS & CLOUD PROFILE -->
+    <!-- TAB 6: PROGRESS, STREAK REWARDS & PERSONAL NOTES -->
     <section id="tab-progress" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -458,15 +387,16 @@
         </div>
       </div>
 
+      <!-- Personal Phrase Notes + Sound Cheat Sheet + Teacher Report -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
-        <h2 class="text-sm font-bold text-[var(--foreground)]">Girlfriend Phrase Log &amp; Cloud Profile</h2>
+        <h2 class="text-sm font-bold text-[var(--foreground)]">My Personal Phrase Notes</h2>
         <form id="log-form" onsubmit="addLogEntry(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input id="log-phrase" type="text" required placeholder="New phrase she taught you"
+          <input id="log-phrase" type="text" required placeholder="Kuwaiti word or phrase you heard"
             class="px-3 py-2 rounded-xl text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
           <input id="log-meaning" type="text" required placeholder="Meaning / context"
             class="px-3 py-2 rounded-xl text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
           <div class="flex gap-2">
-            <input id="log-note" type="text" placeholder="Accent / usage tip"
+            <input id="log-note" type="text" placeholder="Pronunciation or usage note"
               class="flex-1 min-w-0 px-3 py-2 rounded-xl text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
             <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0">Add</button>
           </div>
@@ -475,7 +405,7 @@
 
         <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs text-[var(--muted-foreground)]">
-            <strong class="text-[var(--success)]">☁️ Live Firebase Cloud Sync Active</strong> — progress &amp; native Kuwaiti recordings sync automatically across phone &amp; laptop.
+            <strong class="text-[var(--success)]">☁️ Live Firebase Cloud Sync Active</strong> — synced automatically across your phone &amp; laptop.
           </div>
           <button type="button" onclick="copyTeacherReport()" id="btn-copy-teacher"
             class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer shrink-0">
@@ -504,8 +434,7 @@
       getDatabase,
       ref,
       onValue,
-      set,
-      remove
+      set
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
 
     const firebaseConfig = {
@@ -528,17 +457,8 @@
     let CURRICULUM = null;
     let currentUser = null;
     let unsubscribeProgress = null;
-    let unsubscribeAudio = null;
     let hasLoadedInitialCloud = false;
-
-    // Native user-recorded Kuwaiti audio clips: clipId -> { dataUrl, recordedAt }
-    let nativeAudio = {};
-    // MediaRecorder state
-    let mediaRecorder = null;
-    let recordingChunks = [];
-    let recordingClipId = null;
-    let voiceList = [];
-    let voiceIdx = 0;
+    let loginInFlight = false;
 
     function defaultState() {
       return {
@@ -553,11 +473,7 @@
         watchedVideos: [],
         testScores: [],
         reflections: [],
-        flaggedAudio: [],       // clipIds flagged as wrong pronunciation
-        customVariants: {},     // phraseId -> { phonetic, arabic, tip }
-        logs: [
-          { id: "seed1", date: "2026-12-10", phrase: "walahān ʿalēch / mishtāg lich", meaning: "I miss you (to girlfriend)", note: "Ask her which one her family uses more!" }
-        ]
+        logs: []
       };
     }
 
@@ -577,19 +493,13 @@
         watchedVideos: toArr(raw.watchedVideos, []),
         testScores: toArr(raw.testScores, []),
         reflections: toArr(raw.reflections, []),
-        flaggedAudio: toArr(raw.flaggedAudio, []),
-        customVariants: raw.customVariants && typeof raw.customVariants === "object" ? raw.customVariants : {},
-        logs: raw.logs ? toArr(raw.logs, []) : base.logs
+        logs: toArr(raw.logs, [])
       };
     }
 
     let state = defaultState();
     let currentTab = "today";
     let libCat = "unlocked";
-    let playbackSpeed = 1.0;
-    let activeAudio = null;
-    let activeClipId = null;
-    let dialogueAbort = false;
     let sessionQueue = [];
     let sessionFlipped = false;
     let activeWeaknessTopic = null;
@@ -599,7 +509,7 @@
     const LEVELS = [
       { level: 1, minXp: 0, title: "First Hala (هلا)" },
       { level: 2, minXp: 150, title: "Gahwa Regular (راعي قهوة)" },
-      { level: 3, minXp: 400, title: "Girlfriend Approved (خوش كلام)" },
+      { level: 3, minXp: 400, title: "Smooth Talker (خوش كلام)" },
       { level: 4, minXp: 800, title: "Family Guest (حياك الله)" },
       { level: 5, minXp: 1400, title: "Diwaniya Fluent (كويتي أصلي)" }
     ];
@@ -612,14 +522,9 @@
       { days: 60, icon: "🐪", name: "Khōsh Kuwaiti" }
     ];
 
-    // Apply any family-specific edits over curriculum base
-    function getPhrase(p) {
-      const ov = state.customVariants && state.customVariants[p.id];
-      return ov ? { ...p, phonetic: ov.phonetic || p.phonetic, arabic: ov.arabic || p.arabic, tip: ov.tip || p.tip, isEdited: true } : p;
-    }
-
-    function hasNativeAudio(clipId) {
-      return Boolean(nativeAudio && nativeAudio[clipId] && nativeAudio[clipId].dataUrl);
+    function forvoLink(arabic) {
+      const firstWord = (arabic || "").split(/[،؟!\s]+/)[0].trim();
+      return `https://forvo.com/search/${encodeURIComponent(firstWord)}/afb/`;
     }
 
     function setSyncPill(text, tone) {
@@ -643,8 +548,6 @@
         setSyncPill("⚠ Sync error", "err");
       }
     }
-
-    let loginInFlight = false;
 
     async function handleGoogleLogin() {
       if (loginInFlight) return;
@@ -672,11 +575,7 @@
     async function handleGoogleRedirectLogin() {
       const errBox = document.getElementById("auth-error");
       errBox.classList.add("hidden");
-      try {
-        await signInWithRedirect(auth, provider);
-      } catch (err) {
-        showAuthError(err);
-      }
+      try { await signInWithRedirect(auth, provider); } catch (err) { showAuthError(err); }
     }
 
     function showAuthError(err) {
@@ -688,222 +587,13 @@
     }
 
     async function handleSignOut() {
-      stopAllAudio();
       if (unsubscribeProgress) { unsubscribeProgress(); unsubscribeProgress = null; }
-      if (unsubscribeAudio) { unsubscribeAudio(); unsubscribeAudio = null; }
       hasLoadedInitialCloud = false;
       currentUser = null;
-      nativeAudio = {};
       state = defaultState();
       await signOut(auth);
     }
 
-    // ==================== NATIVE KUWAITI VOICE RECORDER ====================
-    async function toggleRecord(clipId) {
-      if (recordingClipId === clipId && mediaRecorder && mediaRecorder.state === "recording") {
-        mediaRecorder.stop();
-        return;
-      }
-      if (mediaRecorder && mediaRecorder.state === "recording") {
-        mediaRecorder.stop();
-      }
-      stopAllAudio();
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert("Microphone recording is not supported in this browser.");
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", ""];
-        const mimeType = candidates.find(m => !m || (window.MediaRecorder && MediaRecorder.isTypeSupported(m))) || "";
-        const opts = mimeType ? { mimeType, audioBitsPerSecond: 24000 } : {};
-        mediaRecorder = new MediaRecorder(stream, opts);
-        recordingChunks = [];
-        recordingClipId = clipId;
-
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) recordingChunks.push(e.data);
-        };
-        mediaRecorder.onstop = () => {
-          stream.getTracks().forEach(t => t.stop());
-          const blob = new Blob(recordingChunks, { type: mimeType || "audio/webm" });
-          const reader = new FileReader();
-          reader.onloadend = async () => {
-            const dataUrl = reader.result;
-            const savedId = clipId;
-            recordingClipId = null;
-            if (!currentUser || !dataUrl) return;
-            setSyncPill("☁️ Saving voice…", "busy");
-            try {
-              const entry = { dataUrl, recordedAt: new Date().toISOString() };
-              nativeAudio[savedId] = entry;
-              await set(ref(db, `users/${currentUser.uid}/nativeAudio/${savedId}`), entry);
-              // Unflag if previously flagged
-              if (state.flaggedAudio && state.flaggedAudio.includes(savedId)) {
-                state.flaggedAudio = state.flaggedAudio.filter(x => x !== savedId);
-                await saveState();
-              }
-              setSyncPill("☁️ Voice Saved!", "ok");
-              renderAllViews();
-              playClip(savedId, "");
-            } catch (err) {
-              console.error("Failed to save voice clip:", err);
-              setSyncPill("⚠ Voice save err", "err");
-            }
-          };
-          reader.readAsDataURL(blob);
-        };
-
-        mediaRecorder.start();
-        // Auto-stop safety cap at 12 seconds
-        setTimeout(() => {
-          if (mediaRecorder && mediaRecorder.state === "recording" && recordingClipId === clipId) {
-            mediaRecorder.stop();
-          }
-        }, 12000);
-        renderVoiceStudio();
-        renderDialogues();
-      } catch (err) {
-        recordingClipId = null;
-        alert("Please allow microphone access to record real Kuwaiti pronunciation.");
-      }
-    }
-
-    async function deleteNativeVoice(clipId) {
-      if (!currentUser) return;
-      delete nativeAudio[clipId];
-      await remove(ref(db, `users/${currentUser.uid}/nativeAudio/${clipId}`));
-      renderAllViews();
-    }
-
-    function toggleFlagAudio(clipId) {
-      if (!state.flaggedAudio) state.flaggedAudio = [];
-      if (state.flaggedAudio.includes(clipId)) {
-        state.flaggedAudio = state.flaggedAudio.filter(x => x !== clipId);
-      } else {
-        state.flaggedAudio.push(clipId);
-      }
-      saveState();
-      renderAllViews();
-    }
-
-    function openInVoiceStudio(phraseId) {
-      document.getElementById("voice-filter").value = "all";
-      resetVoiceStudio(phraseId);
-      switchTab("voice");
-    }
-
-    function resetVoiceStudio(jumpToId) {
-      if (!CURRICULUM) return;
-      const f = document.getElementById("voice-filter").value;
-      const all = CURRICULUM.phrases;
-      if (f === "week1") voiceList = all.filter(p => p.week === 1);
-      else if (f === "week2") voiceList = all.filter(p => p.week === 2);
-      else if (f === "week3") voiceList = all.filter(p => p.week === 3);
-      else if (f === "week4") voiceList = all.filter(p => p.week === 4);
-      else if (f === "flagged") {
-        const flagged = all.filter(p => (state.flaggedAudio || []).includes(p.id));
-        const unrec = all.filter(p => !hasNativeAudio(p.id) && !(state.flaggedAudio || []).includes(p.id));
-        const rec = all.filter(p => hasNativeAudio(p.id));
-        voiceList = [...flagged, ...unrec, ...rec];
-      } else {
-        voiceList = [...all];
-      }
-      voiceIdx = 0;
-      if (jumpToId) {
-        const idx = voiceList.findIndex(p => p.id === jumpToId);
-        if (idx >= 0) voiceIdx = idx;
-      }
-      renderVoiceStudio();
-    }
-
-    function stepVoice(delta) {
-      if (!voiceList.length) return;
-      voiceIdx = (voiceIdx + delta + voiceList.length) % voiceList.length;
-      renderVoiceStudio();
-    }
-
-    function saveCustomVariant(e, phraseId) {
-      e.preventDefault();
-      const phonetic = document.getElementById("edit-phonetic").value.trim();
-      const arabic = document.getElementById("edit-arabic").value.trim();
-      const tip = document.getElementById("edit-tip").value.trim();
-      if (!state.customVariants) state.customVariants = {};
-      state.customVariants[phraseId] = { phonetic, arabic, tip };
-      saveState();
-      renderAllViews();
-    }
-
-    function renderVoiceStudio() {
-      const stage = document.getElementById("voice-stage");
-      const counter = document.getElementById("voice-counter");
-      if (!CURRICULUM || !voiceList.length) return;
-      const p = getPhrase(voiceList[voiceIdx]);
-      const isNative = hasNativeAudio(p.id);
-      const isRec = recordingClipId === p.id;
-      const isFlagged = (state.flaggedAudio || []).includes(p.id);
-      const forvoUrl = `https://forvo.com/search/${encodeURIComponent(p.arabic.split(/[،؟!]/)[0].trim())}/afb/`;
-
-      counter.textContent = `${voiceIdx + 1} / ${voiceList.length} · ${Object.keys(nativeAudio).length} recorded`;
-
-      stage.innerHTML = `
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span class="px-2.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">W${p.week} D${p.day} · ${p.badge}</span>
-            ${isNative
-              ? `<span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--accent)] text-[var(--success)] border border-[var(--success)]">✓ Real Kuwaiti Voice Recorded</span>`
-              : `<span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--content)] text-[var(--warning)] border border-[var(--warning)]">Needs Real Kuwaiti Recording</span>`}
-            ${isFlagged ? `<span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--content)] text-[var(--error)] border border-[var(--error)]">🚩 Flagged</span>` : ''}
-          </div>
-
-          <div class="space-y-1">
-            <div class="text-sm font-medium text-[var(--muted-foreground)]">${escapeHtml(p.english)}</div>
-            <div class="text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${escapeHtml(p.phonetic)}</div>
-            <div dir="rtl" class="text-2xl font-bold text-[var(--primary)]">${escapeHtml(p.arabic)}</div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-            <button type="button" onclick="toggleRecord('${p.id}')"
-              class="px-6 py-3 rounded-2xl text-sm font-bold cursor-pointer transition ${isRec ? 'bg-[var(--error)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
-              ${isRec ? `<span class="rec-dot inline-block mr-1.5">●</span> Stop &amp; Save Recording` : (isNative ? `🎙️ Re-Record Real Kuwaiti` : `🎙️ Tap to Record Real Kuwaiti`)}
-            </button>
-            ${isNative ? `
-              <button type="button" data-play-btn="${p.id}" onclick="playClip('${p.id}','')"
-                class="px-5 py-3 rounded-2xl text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
-                ▶ Listen
-              </button>
-              <button type="button" onclick="deleteNativeVoice('${p.id}')"
-                class="px-3.5 py-3 rounded-2xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--error)] cursor-pointer">
-                Delete
-              </button>
-            ` : `
-              <a href="${forvoUrl}" target="_blank" rel="noopener"
-                class="px-4 py-3 rounded-2xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--link)]">
-                Check Forvo Human Audio ↗
-              </a>
-            `}
-          </div>
-
-          <!-- Edit Family Dialect Variant -->
-          <details class="text-left bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-3.5 mt-2">
-            <summary class="text-xs font-semibold text-[var(--foreground)] cursor-pointer">✏️ Edit how her family says this phrase (optional)</summary>
-            <form onsubmit="saveCustomVariant(event, '${p.id}')" class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-3">
-              <input id="edit-phonetic" type="text" value="${escapeHtml(p.phonetic)}" placeholder="Phonetic spelling"
-                class="px-3 py-2 rounded-xl text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
-              <input id="edit-arabic" type="text" dir="rtl" value="${escapeHtml(p.arabic)}" placeholder="Arabic spelling"
-                class="px-3 py-2 rounded-xl text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
-              <div class="flex gap-2">
-                <input id="edit-tip" type="text" value="${escapeHtml(p.tip)}" placeholder="Family tip"
-                  class="flex-1 min-w-0 px-3 py-2 rounded-xl text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
-                <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0">Save</button>
-              </div>
-            </form>
-          </details>
-        </div>`;
-      highlightPlayingUI();
-    }
-
-    // ==================== CORE SM-2 & AUDIO PLAYBACK ====================
     function localDateStr(offsetDays = 0) {
       const d = new Date();
       d.setHours(0, 0, 0, 0);
@@ -981,12 +671,11 @@
       const maxDay = getUnlockedDay();
       if (activeWeaknessTopic) {
         const pool = CURRICULUM.phrases.filter(p => p.topic === activeWeaknessTopic && p.day <= Math.max(maxDay, 14));
-        return pool.sort(() => Math.random() - 0.5).slice(0, 5).map(p => ({ phrase: getPhrase(p), kind: "focus" }));
+        return pool.sort(() => Math.random() - 0.5).slice(0, 5).map(p => ({ phrase: p, kind: "focus" }));
       }
       const due = [], fresh = [];
-      for (const rawP of CURRICULUM.phrases) {
-        if (rawP.day > maxDay) continue;
-        const p = getPhrase(rawP);
+      for (const p of CURRICULUM.phrases) {
+        if (p.day > maxDay) continue;
         const c = state.cards[p.id];
         if (!c) fresh.push({ phrase: p, kind: "new" });
         else if (c.due <= today) due.push({ phrase: p, kind: "review", overdue: daysBetween(c.due, today) });
@@ -1043,70 +732,6 @@
       renderLibrary();
     }
 
-    function setSpeed(rate) {
-      playbackSpeed = rate;
-      if (activeAudio) activeAudio.playbackRate = rate;
-      const a = "bg-[var(--primary)] text-[var(--primary-foreground)]";
-      const i = "text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
-      document.getElementById("speed-normal").className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer " + (rate === 1.0 ? a : i);
-      document.getElementById("speed-slow").className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer " + (rate < 1.0 ? a : i);
-    }
-
-    function stopAllAudio() {
-      dialogueAbort = true;
-      if (activeAudio) { activeAudio.pause(); activeAudio.currentTime = 0; activeAudio = null; }
-      activeClipId = null;
-      highlightPlayingUI();
-    }
-
-    function playClip(clipId, _unused, overrideSpeed) {
-      stopAllAudio();
-      dialogueAbort = false;
-      const rate = overrideSpeed || playbackSpeed;
-      return new Promise((resolve) => {
-        const src = hasNativeAudio(clipId) ? nativeAudio[clipId].dataUrl : `audio/${clipId}.mp3`;
-        const audio = new Audio(src);
-        audio.playbackRate = rate;
-        activeAudio = audio;
-        activeClipId = clipId;
-        highlightPlayingUI();
-        audio.onended = () => { if (activeClipId === clipId) { activeClipId = null; activeAudio = null; highlightPlayingUI(); } resolve(); };
-        audio.onerror = () => { activeClipId = null; activeAudio = null; highlightPlayingUI(); resolve(); };
-        audio.play().catch(() => { activeClipId = null; activeAudio = null; highlightPlayingUI(); resolve(); });
-      });
-    }
-
-    async function playDialogue(dialogueId) {
-      const dlg = CURRICULUM.dialogues.find(d => d.id === dialogueId);
-      if (!dlg) return;
-      stopAllAudio();
-      dialogueAbort = false;
-      for (const line of dlg.lines) {
-        if (dialogueAbort) break;
-        await playClip(line.clipId, line.arabic);
-        if (dialogueAbort) break;
-        await new Promise(r => setTimeout(r, 420));
-      }
-    }
-
-    function highlightPlayingUI() {
-      document.querySelectorAll("[data-play-btn]").forEach(btn => {
-        const id = btn.getAttribute("data-play-btn");
-        const playing = id === activeClipId;
-        const native = hasNativeAudio(id);
-        btn.innerHTML = playing
-          ? `<span class="inline-flex items-end gap-0.5 h-3 mr-1"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span> Playing`
-          : (native ? `▶ Native Kuwaiti` : `▶ AI Draft (MSA)`);
-      });
-      document.querySelectorAll("[data-dlg-line]").forEach(el => {
-        const on = el.getAttribute("data-dlg-line") === activeClipId;
-        el.classList.toggle("border-[var(--primary)]", on);
-        el.classList.toggle("bg-[var(--accent)]", on);
-        el.classList.toggle("border-[var(--card-border)]", !on);
-        el.classList.toggle("bg-[var(--content)]", !on);
-      });
-    }
-
     function updateHeaderStats() {
       if (!CURRICULUM) return;
       const today = localDateStr(0);
@@ -1116,18 +741,14 @@
       const dueCount = unlocked.filter(p => state.cards[p.id] && state.cards[p.id].due <= today).length;
       const newCount = unlocked.filter(p => !state.cards[p.id]).length;
       const { cur } = getLevelInfo(state.xp || 0);
-      const nativeCount = Object.keys(nativeAudio || {}).length;
 
       document.getElementById("hdr-day").textContent = `Day ${dayNum} of ${maxDay}`;
       document.getElementById("hdr-streak").textContent = `🔥 ${state.streak || 0}d streak`;
       document.getElementById("hdr-xp").textContent = `${state.xp || 0} XP`;
-      document.getElementById("native-count-pill").textContent = `🎙️ ${nativeCount} Native`;
       document.getElementById("stat-due").textContent = dueCount;
       document.getElementById("stat-new").textContent = newCount;
       document.getElementById("stat-unlocked").textContent = `${unlocked.length}/${CURRICULUM.phrases.length}`;
       document.getElementById("stat-level").textContent = `Lvl ${cur.level}`;
-
-      document.getElementById("audio-honesty-banner").classList.toggle("hidden", nativeCount >= 4);
 
       const unlockBtn = document.getElementById("unlock-early-btn");
       if (dayNum >= maxDay) { unlockBtn.textContent = "All 28 Days Unlocked ✓"; unlockBtn.disabled = true; unlockBtn.classList.add("opacity-50"); }
@@ -1143,13 +764,7 @@
       document.getElementById("weakness-tip").textContent = w.tip;
     }
 
-    function revealTodayAndPlay(id, arabic) {
-      sessionFlipped = true;
-      renderTodayCard();
-      if (hasNativeAudio(id)) playClip(id, arabic);
-    }
-
-    function revealTodayOnly() {
+    function revealTodayCard() {
       sessionFlipped = true;
       renderTodayCard();
     }
@@ -1164,21 +779,22 @@
         badge.textContent = "0 remaining";
         stage.innerHTML = `
           <div class="py-5 space-y-3">
-            <div class="text-2xl font-bold text-[var(--success)]">شغل عدل! (shighil ʿadil!)</div>
+            <div class="text-2xl font-bold text-[var(--success)]">شغل عدل! (SHI-ghil A-dil!)</div>
             <div class="text-sm font-semibold text-[var(--foreground)]">${wasFocus ? 'Focus Weakness Drill Complete!' : 'All due reviews &amp; new phrases complete for today!'}</div>
+            <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">
+              ${wasFocus ? 'Strong work reinforcing that topic! Jump back to Today or test your mastery.' : 'Your progress is synced to Firebase Cloud. Try a 2-minute mini-game or watch a native Kuwaiti clip in Watch &amp; Immerse!'}
+            </p>
             <div class="pt-1 flex flex-wrap justify-center gap-2">
               ${wasFocus ? `<button type="button" onclick="exitWeaknessDrill()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Back to Today</button>` : ''}
-              <button type="button" onclick="switchTab('voice')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">🎙️ Record Native Audio</button>
-              <button type="button" onclick="switchTab('games')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Mini-Games / Test</button>
+              <button type="button" onclick="switchTab('games')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Games &amp; Test</button>
+              <button type="button" onclick="switchTab('watch')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Watch Native Kuwaiti</button>
             </div>
           </div>`;
         return;
       }
 
       const item = sessionQueue[0];
-      const p = getPhrase(item.phrase);
-      const isNative = hasNativeAudio(p.id);
-      const isFlagged = (state.flaggedAudio || []).includes(p.id);
+      const p = item.phrase;
       const mode = document.getElementById("srs-mode").value;
       const labelMap = { new: `New · Day ${p.day}`, review: "Spaced Review", relearn: "Re-learning", focus: "Weakness Focus Drill" };
       const kindColor = (item.kind === "new") ? "text-[var(--primary)]" : "text-[var(--warning)]";
@@ -1191,29 +807,32 @@
               <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
                 <span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--content)] border border-[var(--card-border)] ${kindColor}">${labelMap[item.kind]}</span>
                 <span class="px-2.5 py-0.5 rounded-md font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">${p.badge}</span>
-                ${isNative ? `<span class="px-2 py-0.5 rounded-md font-semibold text-[var(--success)] bg-[var(--content)] border border-[var(--success)]">✓ Native Audio</span>` : ''}
               </div>
               <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Say This Out Loud in Kuwaiti</div>
               <div class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">${escapeHtml(p.english)}</div>
               <div class="pt-2">
-                <button type="button" onclick="revealTodayAndPlay('${p.id}','')"
+                <button type="button" onclick="revealTodayCard()"
                   class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-                  ${isNative ? 'Reveal Kuwaiti &amp; Play Native Audio' : 'Reveal Kuwaiti'}
+                  Reveal Kuwaiti Pronunciation
                 </button>
               </div>
             </div>`;
         } else {
           stage.innerHTML = `
             <div class="space-y-4 py-2">
-              <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Listening Recall — Tap &amp; Translate</div>
-              <div class="flex items-center justify-center gap-2">
-                <button type="button" data-play-btn="${p.id}" onclick="playClip('${p.id}','')"
-                  class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Listen</button>
-                <button type="button" onclick="playClip('${p.id}','', 0.72)"
-                  class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">Slow</button>
+              <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--content)] border border-[var(--card-border)] ${kindColor}">${labelMap[item.kind]}</span>
+                <span class="px-2.5 py-0.5 rounded-md font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">${p.badge}</span>
               </div>
-              <button type="button" onclick="revealTodayOnly()"
-                class="px-5 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Reveal Answer</button>
+              <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">What Does This Kuwaiti Phrase Mean?</div>
+              <div class="text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${escapeHtml(p.sayIt || p.phonetic)}</div>
+              <div dir="rtl" class="text-xl font-semibold text-[var(--primary)]">${escapeHtml(p.arabic)}</div>
+              <div class="pt-2">
+                <button type="button" onclick="revealTodayCard()"
+                  class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                  Reveal Meaning
+                </button>
+              </div>
             </div>`;
         }
       } else {
@@ -1224,23 +843,20 @@
         stage.innerHTML = `
           <div class="space-y-4 py-1">
             <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(p.english)}</div>
-            <div class="space-y-1">
-              <div class="text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${escapeHtml(p.phonetic)}</div>
-              <div dir="rtl" class="text-xl font-semibold text-[var(--primary)]">${escapeHtml(p.arabic)}</div>
+            <div class="space-y-1.5">
+              <div class="text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${escapeHtml(p.sayIt || p.phonetic)}</div>
+              <div class="flex items-center justify-center gap-3 text-sm">
+                <span class="font-mono text-[var(--muted-foreground)]">${escapeHtml(p.phonetic)}</span>
+                <span>·</span>
+                <span dir="rtl" class="text-lg font-semibold text-[var(--primary)]">${escapeHtml(p.arabic)}</span>
+              </div>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto leading-relaxed">${escapeHtml(p.tip)}</p>
-            <div class="flex flex-wrap items-center justify-center gap-2">
-              <button type="button" data-play-btn="${p.id}" onclick="playClip('${p.id}','')"
-                class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer ${isNative ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] border border-[var(--warning)] text-[var(--warning)]'}">
-                ${isNative ? '▶ Native Kuwaiti' : '▶ AI Draft (MSA)'}
-              </button>
-              ${isNative ? `<button type="button" onclick="playClip('${p.id}','', 0.72)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">Slow</button>` : ''}
-              <button type="button" onclick="openInVoiceStudio('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
-                🎙️ ${isNative ? 'Edit / Re-Record' : 'Record Her Voice'}
-              </button>
-              <button type="button" onclick="toggleFlagAudio('${p.id}')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border ${isFlagged ? 'border-[var(--error)] text-[var(--error)]' : 'border-[var(--border)] text-[var(--muted-foreground)]'} cursor-pointer">
-                ${isFlagged ? '🚩 Flagged' : '🚩 Flag'}
-              </button>
+            <div>
+              <a href="${forvoLink(p.arabic)}" target="_blank" rel="noopener"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)] transition">
+                🔊 Hear Real Human Speakers on Forvo ↗
+              </a>
             </div>
             <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
               <div class="text-xs text-[var(--muted-foreground)] font-medium">Rate your recall (+10 XP):</div>
@@ -1253,29 +869,21 @@
             </div>
           </div>`;
       }
-      highlightPlayingUI();
     }
 
     function renderTodayDrip() {
       if (!CURRICULUM) return;
       const dayNum = getUnlockedDay();
-      const todays = CURRICULUM.phrases.filter(p => p.day === dayNum).map(getPhrase);
+      const todays = CURRICULUM.phrases.filter(p => p.day === dayNum);
       document.getElementById("today-drip-title").textContent = `Day ${dayNum} Fresh Unlocks (${todays.length} Phrases)`;
-      document.getElementById("today-drip-list").innerHTML = todays.map(p => {
-        const native = hasNativeAudio(p.id);
-        return `
-          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-[var(--foreground)] truncate">${escapeHtml(p.phonetic)} <span class="font-normal text-[var(--muted-foreground)]">· ${escapeHtml(p.arabic)}</span></div>
-              <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(p.english)}</div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${native
-                ? `<button type="button" onclick="playClip('${p.id}','')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Native</button>`
-                : `<button type="button" onclick="openInVoiceStudio('${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--primary)] cursor-pointer">🎙️ Record</button>`}
-            </div>
-          </div>`;
-      }).join("");
+      document.getElementById("today-drip-list").innerHTML = todays.map(p => `
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[var(--foreground)] truncate">${escapeHtml(p.sayIt || p.phonetic)} <span dir="rtl" class="font-normal text-[var(--primary)]">· ${escapeHtml(p.arabic)}</span></div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(p.english)}</div>
+          </div>
+          <a href="${forvoLink(p.arabic)}" target="_blank" rel="noopener" class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--link)] shrink-0">Forvo ↗</a>
+        </div>`).join("");
     }
 
     function pickMood(val) {
@@ -1306,12 +914,11 @@
         const items = [...CURRICULUM.genderSprint].sort(() => Math.random() - 0.5).slice(0, 8);
         gameState = { items, idx: 0, score: 0, answered: false };
         renderGenderSprint();
-      } else if (type === "ear") {
-        const nativePool = CURRICULUM.phrases.filter(p => hasNativeAudio(p.id)).map(getPhrase);
-        const pool = nativePool.length >= 4 ? nativePool : CURRICULUM.phrases.filter(p => p.day <= Math.max(getUnlockedDay(), 7)).map(getPhrase);
-        const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(8, pool.length));
-        gameState = { pool, items: picked, idx: 0, score: 0, answered: false, usingNative: nativePool.length >= 4 };
-        renderEarGame();
+      } else if (type === "match") {
+        const pool = CURRICULUM.phrases.filter(p => p.day <= Math.max(getUnlockedDay(), 7));
+        const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 8);
+        gameState = { pool, items: picked, idx: 0, score: 0, answered: false };
+        renderMatchGame();
       } else if (type === "chunks") {
         const items = [...CURRICULUM.chunkBuilder].sort(() => Math.random() - 0.5).slice(0, 6);
         gameState = { items, idx: 0, score: 0, built: [], shuffled: [] };
@@ -1356,23 +963,22 @@
       const ok = choice === q.correct;
       if (ok) gameState.score += 1;
       recordTopicOutcome("gender_ich", ok);
-      if (hasNativeAudio(q.clipId)) playClip(q.clipId, "");
       document.getElementById("gender-fb").innerHTML = ok
         ? `<span class="text-[var(--success)] font-bold">✓ Spot on! (${q.correct})</span>`
         : `<span class="text-[var(--error)] font-bold">✗ Use ${q.correct}</span>`;
-      setTimeout(() => { gameState.idx += 1; gameState.answered = false; renderGenderSprint(); }, 1050);
+      setTimeout(() => { gameState.idx += 1; gameState.answered = false; renderGenderSprint(); }, 950);
     }
 
-    function renderEarGame() {
+    function renderMatchGame() {
       const stage = document.getElementById("game-stage");
-      const { pool, items, idx, score, usingNative } = gameState;
+      const { pool, items, idx, score } = gameState;
       if (idx >= items.length) {
         recordActivity(score * 6);
         saveState();
         stage.innerHTML = `<div class="text-center py-4 space-y-3">
-          <div class="text-2xl font-bold text-[var(--primary)]">${score} / ${items.length} Heard Correctly!</div>
+          <div class="text-2xl font-bold text-[var(--primary)]">${score} / ${items.length} Matched!</div>
           <p class="text-xs text-[var(--muted-foreground)]">Earned <strong>+${score * 6} XP</strong> · Synced to cloud!</p>
-          <button type="button" onclick="launchGame('ear')" class="px-5 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Play Again</button>
+          <button type="button" onclick="launchGame('match')" class="px-5 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Play Again</button>
         </div>`;
         return;
       }
@@ -1381,32 +987,31 @@
       const choices = [p, ...distractors].sort(() => Math.random() - 0.5);
       stage.innerHTML = `<div class="space-y-4 text-center">
         <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-          <span class="font-bold text-[var(--primary)]">Ear-Match ${usingNative ? '(✓ Native Voice!)' : '(Record ≥4 Native Voices for Best Ear Training)'}</span>
+          <span class="font-bold text-[var(--primary)]">Kuwaiti Match Sprint</span>
           <span class="font-mono">Round ${idx + 1}/${items.length} · Score ${score}</span>
         </div>
-        <div class="flex items-center justify-center gap-2">
-          <button type="button" data-play-btn="${p.id}" onclick="playClip('${p.id}','')" class="px-6 py-3 rounded-2xl text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Play Sound</button>
-          <button type="button" onclick="playClip('${p.id}','', 0.72)" class="px-4 py-3 rounded-2xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">Slow</button>
+        <div class="space-y-1">
+          <div class="text-2xl font-bold text-[var(--foreground)]">${escapeHtml(p.sayIt || p.phonetic)}</div>
+          <div dir="rtl" class="text-lg font-semibold text-[var(--primary)]">${escapeHtml(p.arabic)}</div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-lg mx-auto">
-          ${choices.map(c => `<button type="button" onclick="answerEar('${c.id}')" class="p-3 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${escapeHtml(c.english)}</button>`).join("")}
+          ${choices.map(c => `<button type="button" onclick="answerMatch('${c.id}')" class="p-3 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${escapeHtml(c.english)}</button>`).join("")}
         </div>
-        <div id="ear-fb" class="text-xs min-h-[20px]"></div>
+        <div id="match-fb" class="text-xs min-h-[20px]"></div>
       </div>`;
-      playClip(p.id, "");
     }
 
-    function answerEar(chosenId) {
+    function answerMatch(chosenId) {
       if (gameState.answered) return;
       gameState.answered = true;
       const p = gameState.items[gameState.idx];
       const ok = chosenId === p.id;
       if (ok) gameState.score += 1;
       recordTopicOutcome(p.topic, ok);
-      document.getElementById("ear-fb").innerHTML = ok
-        ? `<span class="text-[var(--success)] font-bold">✓ Yes! ${escapeHtml(p.phonetic)} (${escapeHtml(p.arabic)})</span>`
-        : `<span class="text-[var(--error)] font-bold">✗ That was "${escapeHtml(p.english)}" — ${escapeHtml(p.phonetic)}</span>`;
-      setTimeout(() => { gameState.idx += 1; gameState.answered = false; renderEarGame(); }, 1250);
+      document.getElementById("match-fb").innerHTML = ok
+        ? `<span class="text-[var(--success)] font-bold">✓ Exact! ${escapeHtml(p.english)}</span>`
+        : `<span class="text-[var(--error)] font-bold">✗ Means: "${escapeHtml(p.english)}"</span>`;
+      setTimeout(() => { gameState.idx += 1; gameState.answered = false; renderMatchGame(); }, 1050);
     }
 
     function prepChunkRound() {
@@ -1463,20 +1068,19 @@
       const ok = attempt === target;
       if (ok) gameState.score += 1;
       recordTopicOutcome(q.topic, ok);
-      if (hasNativeAudio(q.clipId)) playClip(q.clipId, "");
       document.getElementById("chunk-fb").innerHTML = ok
         ? `<span class="text-[var(--success)] font-bold">✓ Perfect! ${target}</span>`
         : `<span class="text-[var(--error)] font-bold">✗ Correct order: ${target}</span>`;
-      setTimeout(() => { gameState.idx += 1; prepChunkRound(); }, 1250);
+      setTimeout(() => { gameState.idx += 1; prepChunkRound(); }, 1200);
     }
 
     function buildKnowledgeTest() {
       const maxDay = Math.max(getUnlockedDay(), 7);
-      const pool = CURRICULUM.phrases.filter(p => p.day <= maxDay).map(getPhrase);
+      const pool = CURRICULUM.phrases.filter(p => p.day <= maxDay);
       const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
-      const qs = picked.map((p) => {
+      const qs = picked.map((p, i) => {
         const distractors = pool.filter(x => x.id !== p.id).sort(() => Math.random() - 0.5).slice(0, 3);
-        const mode = hasNativeAudio(p.id) ? "listen" : "translate";
+        const mode = i % 2 === 0 ? "en_to_kw" : "kw_to_en";
         const options = [p, ...distractors].sort(() => Math.random() - 0.5);
         return { p, mode, options };
       });
@@ -1509,15 +1113,14 @@
           <span class="font-bold text-[var(--warning)]">Knowledge Test</span>
           <span class="font-mono">Q ${idx + 1} / ${qs.length}</span>
         </div>
-        ${q.mode === "listen"
-          ? `<div class="space-y-2"><div class="text-xs text-[var(--muted-foreground)]">Listen to the native clip and pick the meaning:</div><button type="button" onclick="playClip('${q.p.id}','')" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Play Native Clip</button></div>`
-          : `<div class="space-y-1"><div class="text-xs text-[var(--muted-foreground)]">How do you say this in Kuwaiti?</div><div class="text-lg font-bold text-[var(--foreground)]">${escapeHtml(q.p.english)}</div></div>`
+        ${q.mode === "en_to_kw"
+          ? `<div class="space-y-1"><div class="text-xs text-[var(--muted-foreground)]">Pick the authentic Kuwaiti phrase for:</div><div class="text-lg font-bold text-[var(--foreground)]">${escapeHtml(q.p.english)}</div></div>`
+          : `<div class="space-y-1"><div class="text-xs text-[var(--muted-foreground)]">What does this Kuwaiti phrase mean?</div><div class="text-xl font-bold text-[var(--foreground)]">${escapeHtml(q.p.sayIt || q.p.phonetic)}</div><div dir="rtl" class="text-lg font-semibold text-[var(--primary)]">${escapeHtml(q.p.arabic)}</div></div>`
         }
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-lg mx-auto">
-          ${q.options.map(o => `<button type="button" onclick="answerTest('${o.id}')" class="p-3 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${q.mode === "listen" ? escapeHtml(o.english) : `${escapeHtml(o.phonetic)} (${escapeHtml(o.arabic)})`}</button>`).join("")}
+          ${q.options.map(o => `<button type="button" onclick="answerTest('${o.id}')" class="p-3 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${q.mode === "en_to_kw" ? `${escapeHtml(o.sayIt || o.phonetic)} (${escapeHtml(o.arabic)})` : escapeHtml(o.english)}</button>`).join("")}
         </div>
       </div>`;
-      if (q.mode === "listen") playClip(q.p.id, "");
     }
 
     function answerTest(chosenId) {
@@ -1609,41 +1212,24 @@
       const hideEng = document.getElementById("hide-english-toggle").checked;
       document.getElementById("dialogues-list").innerHTML = CURRICULUM.dialogues.map(d => `
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
-            <div>
-              <div class="text-xs font-medium text-[var(--muted-foreground)]">Week ${d.week}</div>
-              <h2 class="text-sm font-bold text-[var(--foreground)]">${d.title}</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">${d.context}</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="playDialogue('${d.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Play Conversation</button>
-              <button type="button" onclick="stopAllAudio()" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">Stop</button>
-            </div>
+          <div class="pb-2 border-b border-[var(--card-border)]">
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">Week ${d.week}</div>
+            <h2 class="text-sm font-bold text-[var(--foreground)]">${d.title}</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">${d.context}</p>
           </div>
           <div class="space-y-2">
-            ${d.lines.map(l => {
-              const native = hasNativeAudio(l.clipId);
-              const isRec = recordingClipId === l.clipId;
-              return `
-              <div data-dlg-line="${l.clipId}" class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1.5 transition">
-                <div class="flex items-center justify-between gap-2 text-xs">
-                  <span class="font-bold ${l.gender === 'M' ? 'text-[var(--primary)]' : 'text-[var(--link)]'}">${l.speaker} ${native ? '· ✓ Native' : '· AI Draft'}</span>
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="playClip('${l.clipId}','')" class="px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] cursor-pointer">▶ Play</button>
-                    <button type="button" onclick="toggleRecord('${l.clipId}')" class="px-2 py-0.5 rounded-md cursor-pointer ${isRec ? 'bg-[var(--error)] text-white' : 'bg-[var(--card)] border border-[var(--border)]'}">${isRec ? '● Stop' : '🎙️ Rec'}</button>
-                  </div>
-                </div>
+            ${d.lines.map(l => `
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+                <div class="text-xs font-bold ${l.gender === 'M' ? 'text-[var(--primary)]' : 'text-[var(--link)]'}">${l.speaker}</div>
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <span class="text-sm font-semibold text-[var(--foreground)]">${l.phonetic}</span>
-                  <span dir="rtl" class="text-sm font-semibold text-[var(--foreground)]">${l.arabic}</span>
+                  <span class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(l.phonetic)}</span>
+                  <span dir="rtl" class="text-sm font-semibold text-[var(--primary)]">${escapeHtml(l.arabic)}</span>
                 </div>
-                ${hideEng ? '' : `<div class="text-xs text-[var(--muted-foreground)]">${l.english}</div>`}
-              </div>`;
-            }).join("")}
+                ${hideEng ? '' : `<div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(l.english)}</div>`}
+              </div>`).join("")}
           </div>
         </div>
       `).join("");
-      highlightPlayingUI();
     }
 
     function setLibCat(cat) {
@@ -1662,42 +1248,35 @@
       const maxDay = getUnlockedDay();
       const today = localDateStr(0);
       const q = (document.getElementById("lib-search").value || "").trim().toLowerCase();
-      const items = CURRICULUM.phrases.map(getPhrase).filter(p => {
+      const items = CURRICULUM.phrases.filter(p => {
         if (libCat === "unlocked" && p.day > maxDay) return false;
         if (libCat !== "unlocked" && libCat !== "all" && p.cat !== libCat) return false;
         if (!q) return true;
-        return p.phonetic.toLowerCase().includes(q) || p.english.toLowerCase().includes(q) || p.arabic.includes(q);
+        return (p.sayIt || "").toLowerCase().includes(q) || p.phonetic.toLowerCase().includes(q) || p.english.toLowerCase().includes(q) || p.arabic.includes(q);
       });
       document.getElementById("library-grid").innerHTML = items.map(p => {
         const c = state.cards[p.id];
-        const native = hasNativeAudio(p.id);
-        const flagged = (state.flaggedAudio || []).includes(p.id);
         const status = (p.day > maxDay && !c) ? `Day ${p.day}` : (!c ? "New" : (c.due <= today ? "Due" : `${c.interval}d`));
         return `
           <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col justify-between gap-2.5">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2 text-xs">
                 <span class="px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">W${p.week} D${p.day} · ${p.badge}</span>
-                <span class="font-mono font-semibold ${native ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${native ? '✓ Native · ' : ''}${status}</span>
+                <span class="font-mono font-semibold text-[var(--primary)]">${status}</span>
               </div>
               <div class="flex items-baseline justify-between gap-2">
-                <div class="text-base font-bold text-[var(--foreground)]">${escapeHtml(p.phonetic)}</div>
-                <div dir="rtl" class="text-base font-semibold text-[var(--foreground)] shrink-0">${escapeHtml(p.arabic)}</div>
+                <div class="text-base font-bold text-[var(--foreground)]">${escapeHtml(p.sayIt || p.phonetic)}</div>
+                <div dir="rtl" class="text-base font-semibold text-[var(--primary)] shrink-0">${escapeHtml(p.arabic)}</div>
               </div>
-              <div class="text-xs font-semibold text-[var(--primary)]">${escapeHtml(p.english)}</div>
-              <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(p.tip)}</p>
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(p.phonetic)}</div>
+              <div class="text-xs font-semibold text-[var(--foreground)]">${escapeHtml(p.english)}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(p.tip)}</p>
             </div>
-            <div class="flex items-center gap-1.5 pt-2 border-t border-[var(--card-border)]">
-              <button type="button" data-play-btn="${p.id}" onclick="playClip('${p.id}','')"
-                class="flex-1 px-2.5 py-2 rounded-xl text-xs font-semibold cursor-pointer ${native ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--content)] border border-[var(--warning)] text-[var(--warning)]'}">
-                ${native ? '▶ Native Kuwaiti' : '▶ AI Draft (MSA)'}
-              </button>
-              <button type="button" onclick="openInVoiceStudio('${p.id}')" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer" title="Record real Kuwaiti voice">🎙️</button>
-              <button type="button" onclick="toggleFlagAudio('${p.id}')" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border ${flagged ? 'border-[var(--error)] text-[var(--error)]' : 'border-[var(--border)] text-[var(--muted-foreground)]'} cursor-pointer" title="Flag pronunciation">🚩</button>
+            <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+              <a href="${forvoLink(p.arabic)}" target="_blank" rel="noopener" class="text-xs font-semibold text-[var(--link)] hover:underline">🔊 Forvo Native Human Audio ↗</a>
             </div>
           </article>`;
       }).join("");
-      highlightPlayingUI();
     }
 
     function renderProgress() {
@@ -1785,7 +1364,7 @@
       const meaning = document.getElementById("log-meaning").value.trim();
       const note = document.getElementById("log-note").value.trim();
       if (!phrase || !meaning) return;
-      state.logs.unshift({ id: "l" + Date.now(), date: localDateStr(0), phrase, meaning, note: note || "Learned live" });
+      state.logs.unshift({ id: "l" + Date.now(), date: localDateStr(0), phrase, meaning, note: note || "Personal note" });
       document.getElementById("log-form").reset();
       saveState();
       renderLogs();
@@ -1803,7 +1382,11 @@
 
     function renderLogs() {
       const el = document.getElementById("log-entries");
-      el.innerHTML = (state.logs || []).map(l => `
+      if (!state.logs || !state.logs.length) {
+        el.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] py-1">No personal notes yet—add any Kuwaiti phrase you pick up from shows, podcasts, or conversation above.</div>`;
+        return;
+      }
+      el.innerHTML = state.logs.map(l => `
         <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2.5 flex items-start justify-between gap-2 text-xs">
           <div class="min-w-0">
             <span class="font-bold text-[var(--foreground)]">${escapeHtml(l.phrase)}</span> — <span class="text-[var(--primary)] font-medium">${escapeHtml(l.meaning)}</span>
@@ -1821,20 +1404,19 @@
         const tot = s.hits + s.misses;
         return tot ? `${t.label}: ${Math.round((s.hits/tot)*100)}% (${s.hits}/${tot})` : null;
       }).filter(Boolean);
-      const flaggedNames = (state.flaggedAudio || []).map(id => CURRICULUM.phrases.find(p => p.id === id)?.phonetic || id);
       const latestRefl = (state.reflections || []).slice(0, 3).map(r => `  - [${r.date} | ${r.mood}/5] Win: ${r.win} | UX/Topic: ${r.ux}`);
       const latestTest = (state.testScores || [])[0];
       const report = [
-        `### Kuwaiti Q8 Weekly Teacher Check-In (${localDateStr(0)})`,
+        `### Kuwaiti Q8 Progress Check-In (${localDateStr(0)})`,
         `- **User:** ${currentUser?.displayName || currentUser?.email || "Learner"}`,
-        `- **Day Unlocked:** ${getUnlockedDay()}/28 | **Streak:** ${state.streak || 0}d | **XP:** ${state.xp || 0} | **Native Clips Recorded:** ${Object.keys(nativeAudio).length}`,
-        `- **Cards Studied:** ${reviewed}/${CURRICULUM.phrases.length} | **Flagged Audio:** ${flaggedNames.length ? flaggedNames.join(", ") : "None"}`,
+        `- **Day Unlocked:** ${getUnlockedDay()}/28 | **Streak:** ${state.streak || 0}d | **XP:** ${state.xp || 0}`,
+        `- **Cards Studied:** ${reviewed}/${CURRICULUM.phrases.length} | **Videos Watched:** ${(state.watchedVideos||[]).length}/${CURRICULUM.videos.length}`,
         `- **Latest Knowledge Test:** ${latestTest ? `${latestTest.pct}% (${latestTest.score}/${latestTest.total})` : "None yet"}`,
         `- **Linguistic Pillar Accuracy:** ${weakSummary.length ? weakSummary.join(" | ") : "Not enough data yet"}`,
         `- **Recent Reflections & UX Notes:**`,
         ...(latestRefl.length ? latestRefl : ["  - None yet"]),
-        `- **New Phrases From Girlfriend:**`,
-        ...(state.logs || []).map(l => `  - **${l.phrase}** — ${l.meaning} (${l.note})`)
+        `- **Personal Phrase Notes:**`,
+        ...((state.logs || []).length ? state.logs.map(l => `  - **${l.phrase}** — ${l.meaning} (${l.note})`) : ["  - None yet"])
       ].join("\n");
       navigator.clipboard.writeText(report).then(() => {
         const b = document.getElementById("btn-copy-teacher");
@@ -1845,7 +1427,7 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      ["today", "voice", "games", "watch", "dialogues", "library", "progress"].forEach(t => {
+      ["today", "games", "watch", "dialogues", "library", "progress"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1855,7 +1437,6 @@
                  : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
         );
       });
-      if (tab === "voice") renderVoiceStudio();
       if (tab === "watch") renderWatch();
       if (tab === "dialogues") renderDialogues();
       if (tab === "library") renderLibrary();
@@ -1867,7 +1448,6 @@
       renderWeaknessBanner();
       renderTodayCard();
       renderTodayDrip();
-      renderVoiceStudio();
       renderWatch();
       renderDialogues();
       renderLibrary();
@@ -1879,28 +1459,16 @@
       handleGoogleRedirectLogin,
       handleSignOut,
       switchTab,
-      setSpeed,
-      playClip,
-      playDialogue,
-      stopAllAudio,
-      revealTodayAndPlay,
-      revealTodayOnly,
+      revealTodayCard,
       rateCurrentCard,
       startWeaknessDrill,
       exitWeaknessDrill,
       unlockNextDayEarly,
       pickMood,
       saveDailyReflection,
-      toggleRecord,
-      deleteNativeVoice,
-      toggleFlagAudio,
-      openInVoiceStudio,
-      resetVoiceStudio,
-      stepVoice,
-      saveCustomVariant,
       launchGame,
       answerGender,
-      answerEar,
+      answerMatch,
       pickChunk,
       prepChunkRound,
       checkChunks,
@@ -1917,12 +1485,10 @@
     });
 
     async function boot() {
-      setSpeed(1.0);
       pickMood(3);
       setLibCat("unlocked");
       switchTab("today");
 
-      // Detect embedded in-app browsers where OAuth popups frequently blank out
       const ua = navigator.userAgent || "";
       if (/FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat|TikTok|wv\)/i.test(ua)) {
         const w = document.getElementById("inapp-warning");
@@ -1934,7 +1500,6 @@
         localStorage.removeItem("kuwaiti_wb_state_v1");
       } catch (_) {}
 
-      // Fail-safe so the loading spinner can never stay stuck on slow mobile connections
       const loadingGuard = setTimeout(() => {
         const loader = document.getElementById("auth-loading");
         if (loader && !loader.classList.contains("hidden") && !currentUser) {
@@ -1945,23 +1510,16 @@
 
       const res = await fetch("data/curriculum.json");
       CURRICULUM = await res.json();
-      voiceList = [...CURRICULUM.phrases];
 
-      try {
-        await getRedirectResult(auth);
-      } catch (err) {
-        if (err) showAuthError(err);
-      }
+      try { await getRedirectResult(auth); } catch (err) { if (err) showAuthError(err); }
 
       onAuthStateChanged(auth, (user) => {
         clearTimeout(loadingGuard);
         document.getElementById("auth-loading").classList.add("hidden");
         if (!user) {
           if (unsubscribeProgress) { unsubscribeProgress(); unsubscribeProgress = null; }
-          if (unsubscribeAudio) { unsubscribeAudio(); unsubscribeAudio = null; }
           currentUser = null;
           hasLoadedInitialCloud = false;
-          nativeAudio = {};
           document.getElementById("app-shell").classList.add("hidden");
           document.getElementById("auth-screen").classList.remove("hidden");
           return;
@@ -1992,7 +1550,6 @@
               hasLoadedInitialCloud = true;
               sessionQueue = buildTodayQueue();
               sessionFlipped = false;
-              resetVoiceStudio();
               if (!raw) saveState();
             } else if (!sessionFlipped && !activeWeaknessTopic) {
               sessionQueue = buildTodayQueue();
@@ -2001,16 +1558,6 @@
             renderAllViews();
           },
           (err) => { console.error(err); setSyncPill("⚠ Check DB Rules", "err"); }
-        );
-
-        if (unsubscribeAudio) unsubscribeAudio();
-        unsubscribeAudio = onValue(
-          ref(db, `users/${user.uid}/nativeAudio`),
-          (snap) => {
-            nativeAudio = snap.val() || {};
-            renderAllViews();
-          },
-          (err) => console.error("Native audio read error:", err)
         );
       });
     }
