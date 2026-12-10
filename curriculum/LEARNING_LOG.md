@@ -61,5 +61,6 @@
 
 ### 2026-12-10 — Onboarding & Week 1 Kickoff
 - **Setup Complete:** Customized 16-week plan to 15–20 min/day, zero-script-required phonetic entry, feminine `-ich` priority for girlfriend immersion, early Week 3 Family module, Gym/Inline-Skating vocab, and Phase 3 Dairy/Process Control/Automation track.
-- **Day 1 Mission Assigned:** Upload `Week01_Core_Survival_Kuwaiti.md` to NotebookLM + try 3 phrases live with girlfriend (`shlōnich?`, `sh-tsawwīn?`, `walahān ʿalēch` or `tabīn gahwa?`).
+- **Live Workbook Website Deployed:** `https://eluthe.github.io/kuwaiti-arabic-workbook/` (38 native Kuwaiti neural audio clips via Fahed & Noura, mobile & laptop responsive, backed by `eluthe/kuwaiti-arabic-workbook`).
+- **Day 1 Mission Assigned:** Open your live workbook on phone/laptop, upload `Week01_Core_Survival_Kuwaiti.md` to NotebookLM, and try 3 phrases live with girlfriend (`hala wallah`, `shlōnich?`, `sh-tsawwīn?`, `walahān ʿalēch`).
 - **Pending:** Connect Gmail + confirm email address & preferred weekly schedule for automated outline emails.
