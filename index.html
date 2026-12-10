@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0d9488" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Kuwaiti Q8" />
   <title>Kuwaiti Q8 — Daily Kuwaiti Arabic Studio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -105,19 +104,29 @@
         </div>
       </div>
 
-      <button id="google-signin-btn" type="button" onclick="handleGoogleLogin()"
-        class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold bg-[var(--card)] hover:bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] shadow-sm transition cursor-pointer">
-        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
-          <path fill="#FBBC05" d="M5.28 14.29A7.18 7.18 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z"/>
-          <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1C6.23 6.87 8.88 4.76 12 4.76z"/>
-        </svg>
-        <span>Continue with Google</span>
-      </button>
+      <div class="space-y-2.5">
+        <button id="google-signin-btn" type="button" onclick="handleGoogleLogin()"
+          class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold bg-[var(--card)] hover:bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] shadow-sm transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.29A7.18 7.18 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z"/>
+            <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1C6.23 6.87 8.88 4.76 12 4.76z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+        <button id="google-redirect-btn" type="button" onclick="handleGoogleRedirectLogin()"
+          class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
+          Popup blank or blocked? Try same-tab Google sign-in →
+        </button>
+      </div>
+
+      <div id="inapp-warning" class="hidden text-xs text-[var(--warning)] bg-[var(--content)] border border-[var(--warning)] rounded-xl p-3 text-left leading-relaxed">
+        Tip: You appear to be inside an in-app browser. Open this link in <strong>Safari</strong> or <strong>Chrome</strong> so Google Sign-In completes cleanly.
+      </div>
 
       <div id="auth-error" class="hidden text-xs text-[var(--error)] bg-[var(--content)] border border-[var(--error)] rounded-xl p-3 text-left leading-relaxed"></div>
-      <p class="text-xs text-[var(--muted-foreground)]">Cloud-backed via Firebase · Zero local-only lock-in</p>
+      <p class="text-xs text-[var(--muted-foreground)]">Stays signed in automatically · Cloud-backed via Firebase</p>
     </div>
   </main>
 
@@ -486,6 +495,8 @@
       signInWithPopup,
       signInWithRedirect,
       getRedirectResult,
+      setPersistence,
+      browserLocalPersistence,
       onAuthStateChanged,
       signOut
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
@@ -510,9 +521,9 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
     const db = getDatabase(app);
     const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
 
     let CURRICULUM = null;
     let currentUser = null;
@@ -633,7 +644,11 @@
       }
     }
 
+    let loginInFlight = false;
+
     async function handleGoogleLogin() {
+      if (loginInFlight) return;
+      loginInFlight = true;
       const errBox = document.getElementById("auth-error");
       const btn = document.getElementById("google-signin-btn");
       errBox.classList.add("hidden");
@@ -644,12 +659,23 @@
       } catch (err) {
         if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
           try { await signInWithRedirect(auth, provider); return; } catch (re) { showAuthError(re); }
-        } else if (err && err.code !== "auth/popup-closed-by-user") {
+        } else if (err && err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
           showAuthError(err);
         }
       } finally {
+        loginInFlight = false;
         btn.disabled = false;
         btn.classList.remove("opacity-60");
+      }
+    }
+
+    async function handleGoogleRedirectLogin() {
+      const errBox = document.getElementById("auth-error");
+      errBox.classList.add("hidden");
+      try {
+        await signInWithRedirect(auth, provider);
+      } catch (err) {
+        showAuthError(err);
       }
     }
 
@@ -657,7 +683,7 @@
       const errBox = document.getElementById("auth-error");
       errBox.textContent = err?.code === "auth/unauthorized-domain"
         ? "This domain (eluthe.github.io) is not authorized in Firebase → Authentication → Settings → Authorized domains."
-        : (err?.message || "Could not sign in with Google.");
+        : (err?.message || "Could not sign in with Google. Try refreshing or using same-tab sign-in below.");
       errBox.classList.remove("hidden");
     }
 
@@ -1850,6 +1876,7 @@
 
     Object.assign(window, {
       handleGoogleLogin,
+      handleGoogleRedirectLogin,
       handleSignOut,
       switchTab,
       setSpeed,
@@ -1895,18 +1922,39 @@
       setLibCat("unlocked");
       switchTab("today");
 
+      // Detect embedded in-app browsers where OAuth popups frequently blank out
+      const ua = navigator.userAgent || "";
+      if (/FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat|TikTok|wv\)/i.test(ua)) {
+        const w = document.getElementById("inapp-warning");
+        if (w) w.classList.remove("hidden");
+      }
+
       try {
         localStorage.removeItem("kuwaiti_q8_srs_v2");
         localStorage.removeItem("kuwaiti_wb_state_v1");
       } catch (_) {}
 
+      // Fail-safe so the loading spinner can never stay stuck on slow mobile connections
+      const loadingGuard = setTimeout(() => {
+        const loader = document.getElementById("auth-loading");
+        if (loader && !loader.classList.contains("hidden") && !currentUser) {
+          loader.classList.add("hidden");
+          document.getElementById("auth-screen").classList.remove("hidden");
+        }
+      }, 5000);
+
       const res = await fetch("data/curriculum.json");
       CURRICULUM = await res.json();
       voiceList = [...CURRICULUM.phrases];
 
-      getRedirectResult(auth).catch(err => { if (err) showAuthError(err); });
+      try {
+        await getRedirectResult(auth);
+      } catch (err) {
+        if (err) showAuthError(err);
+      }
 
       onAuthStateChanged(auth, (user) => {
+        clearTimeout(loadingGuard);
         document.getElementById("auth-loading").classList.add("hidden");
         if (!user) {
           if (unsubscribeProgress) { unsubscribeProgress(); unsubscribeProgress = null; }

@@ -1,9 +1,9 @@
 {
   "name": "Kuwaiti Arabic Workbook (Q8)",
   "short_name": "Kuwaiti Q8",
-  "description": "Daily spaced-repetition Kuwaiti Arabic workbook with native neural audio.",
+  "description": "Daily spaced-repetition Kuwaiti Arabic workbook with native Kuwaiti voice studio.",
   "start_url": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#0b1120",
   "theme_color": "#0d9488",
   "icons": [
