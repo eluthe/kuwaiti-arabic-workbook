@@ -2,151 +2,1496 @@
   "startDate": "2026-12-10",
   "dailyNewCount": 4,
   "weeks": [
-    { "week": 1, "title": "Week 1: Girlfriend (-ich) & Core Survival", "days": [1, 7] },
-    { "week": 2, "title": "Week 2: Pronouns, Gym & Inline-Skating", "days": [8, 14] },
-    { "week": 3, "title": "Week 3: Meeting Her Kuwaiti Family", "days": [15, 21] },
-    { "week": 4, "title": "Week 4: Power Verbs, Glue & Dairy Automation", "days": [22, 28] }
+    {
+      "week": 1,
+      "title": "Week 1: Girlfriend (-ich) & Core Survival",
+      "days": [
+        1,
+        7
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Week 2: Pronouns, Gym & Inline-Skating",
+      "days": [
+        8,
+        14
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Week 3: Meeting Her Kuwaiti Family",
+      "days": [
+        15,
+        21
+      ]
+    },
+    {
+      "week": 4,
+      "title": "Week 4: Power Verbs, Glue & Dairy Automation",
+      "days": [
+        22,
+        28
+      ]
+    }
   ],
   "phrases": [
-    { "id": "p01", "day": 1, "week": 1, "cat": "gf", "badge": "Girlfriend", "phonetic": "hala wallah", "arabic": "هلا والله", "tts": "هلا والله", "english": "Hey there! / Warm hello", "tip": "Answering her call or greeting her warmly (lit. Hello, by God)." },
-    { "id": "p02", "day": 1, "week": 1, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "shlōnich?", "arabic": "شلونج؟", "tts": "شلونج؟", "english": "How are you? (to a woman)", "tip": "Reply: zēn, il-ḥamdulillāh (good, praise God). To a man: shlōnak?" },
-    { "id": "p03", "day": 1, "week": 1, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "sh-tsawwīn?", "arabic": "شتسوّين؟", "tts": "شتسوّين؟", "english": "What are you doing? (to a woman)", "tip": "One of the most frequent daily texts/calls between Kuwaiti couples." },
-    { "id": "p04", "day": 1, "week": 1, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "walahān ʿalēch", "arabic": "ولهان عليج", "tts": "ولهان عليج", "english": "I miss you (man → woman)", "tip": "Iconic Kuwaiti phrase! Alternative she may use: mishtāg lich (مشتاق لج)." },
-
-    { "id": "p05", "day": 2, "week": 1, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "shakhbārich?", "arabic": "شخبارج؟", "tts": "شخبارج؟", "english": "What's your news? / How's your day?", "tip": "Natural follow-up right after shlōnich. To a man: shakhbārak?" },
-    { "id": "p06", "day": 2, "week": 1, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "aḥibbich wāyid", "arabic": "أحبج وايد", "tts": "أحبج وايد", "english": "I love you so much", "tip": "aḥibbich = I love you (to a woman); wāyid = very / a lot." },
-    { "id": "p07", "day": 2, "week": 1, "cat": "gf", "badge": "Girlfriend", "phonetic": "wāyid ḥilwa", "arabic": "وايد حلوة", "tts": "وايد حلوة", "english": "Very pretty / Very nice", "tip": "Great for her outfit, photo, or smile. Bonus: sh-ḥalātich! (How cute you are!)" },
-    { "id": "p08", "day": 2, "week": 1, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "tabīn gahwa?", "arabic": "تبين قهوة؟", "tts": "تبين قهوة؟", "english": "Do you want coffee? (to a woman)", "tip": "Swap in māy (water) or chāy (tea). Notice qaf → hard g in gahwa." },
-
-    { "id": "p09", "day": 3, "week": 1, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "yaʿṭīch il-ʿāfya", "arabic": "يعطيج العافية", "tts": "يعطيج العافية", "english": "Thank you / May God give you wellness", "tip": "Huge everyday kindness when she works or helps. Reply to yaʿṭīk: Allah yʿāfīch." },
-    { "id": "p10", "day": 3, "week": 1, "cat": "gf", "badge": "GF & Family", "phonetic": "tislam īdich", "arabic": "تسلم إيدج", "tts": "تسلم إيدج", "english": "Bless your hands!", "tip": "Say whenever she (or later her mom!) makes coffee, cooks, or hands you something." },
-    { "id": "p11", "day": 3, "week": 1, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "dīrī bālich", "arabic": "ديري بالج", "tts": "ديري بالج", "english": "Take care / Be careful (to a woman)", "tip": "When she's driving or heading out. To a man: dīr bālak." },
-    { "id": "p12", "day": 3, "week": 1, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "tiṣbiḥīn ʿala khēr", "arabic": "تصبحين على خير", "tts": "تصبحين على خير", "english": "Goodnight (to a woman)", "tip": "Good morning is ṣabāḥ il-khēr → reply: ṣabāḥ in-nūr." },
-
-    { "id": "p13", "day": 4, "week": 1, "cat": "survival", "badge": "Survival", "phonetic": "shaku māku?", "arabic": "شكو ماكو؟", "tts": "شكو ماكو؟", "english": "What's up? / What's going on?", "tip": "Distinctly Kuwaiti! Easy reply: māku shay (nothing much)." },
-    { "id": "p14", "day": 4, "week": 1, "cat": "survival", "badge": "Survival", "phonetic": "ī / laʾ", "arabic": "إي / لأ", "tts": "إي، لأ", "english": "Yes / No", "tip": "Kuwaitis say ī (or ē) constantly for yes." },
-    { "id": "p15", "day": 4, "week": 1, "cat": "survival", "badge": "Survival", "phonetic": "abī ... / mā abī ...", "arabic": "أبي قهوة، ما أبي جاي", "tts": "أبي قهوة، ما أبي جاي", "english": "I want coffee / I don't want tea", "tip": "Plug-and-play frame! Verb negation always uses mā." },
-    { "id": "p16", "day": 4, "week": 1, "cat": "survival", "badge": "Survival", "phonetic": "aku / māku shay", "arabic": "أكو، ماكو شي", "tts": "أكو، ماكو شي", "english": "There is / There's nothing", "tip": "Super Kuwaiti existence pair: aku (there is), māku (there isn't)." },
-
-    { "id": "p17", "day": 5, "week": 1, "cat": "survival", "badge": "Survival", "phonetic": "wāyid zēn", "arabic": "وايد زين", "tts": "وايد زين", "english": "Very good / Really great", "tip": "wāyid (very/a lot) is one of the #1 words you will hear in Kuwait." },
-    { "id": "p18", "day": 5, "week": 1, "cat": "survival", "badge": "Survival", "phonetic": "khōsh fikra", "arabic": "خوش فكرة", "tts": "خوش فكرة", "english": "Great idea!", "tip": "khōsh (awesome/great) always goes BEFORE the noun." },
-    { "id": "p19", "day": 5, "week": 1, "cat": "survival", "badge": "Survival", "phonetic": "mīkhālif", "arabic": "ميخالف", "tts": "ميخالف", "english": "No problem / It's okay / Never mind", "tip": "Short for mā yikhālif — sounds effortlessly local." },
-    { "id": "p20", "day": 5, "week": 1, "cat": "survival", "badge": "Survival", "phonetic": "ʿādi", "arabic": "عادي", "tts": "عادي", "english": "It's fine / No big deal / Normal", "tip": "Use to reassure someone warmly." },
-
-    { "id": "p21", "day": 6, "week": 1, "cat": "survival", "badge": "Questions", "phonetic": "shinu hādha? / wēn?", "arabic": "شنو هذا؟ وين؟", "tts": "شنو هذا؟ وين؟", "english": "What is this? / Where?", "tip": "shinu = what, wēn = where. Core survival questions." },
-    { "id": "p22", "day": 6, "week": 1, "cat": "survival", "badge": "Time", "phonetic": "il-ḥīn / baʿdēn / bāchir", "arabic": "الحين، بعدين، باجر", "tts": "الحين، بعدين، باجر", "english": "Now / Later / Tomorrow", "tip": "Notice the classic Kuwaiti ch sound in bāchir (tomorrow)!" },
-    { "id": "p23", "day": 6, "week": 1, "cat": "survival", "badge": "Lifesavers", "phonetic": "mā adrī / mā fahamt", "arabic": "ما أدري، ما فهمت", "tts": "ما أدري، ما فهمت", "english": "I don't know / I didn't understand", "tip": "Your best friends as a beginner—use them freely with her!" },
-    { "id": "p24", "day": 6, "week": 1, "cat": "survival", "badge": "Survival", "phonetic": "yalla", "arabic": "يلا", "tts": "يلا", "english": "Let's go! / Come on!", "tip": "Universal energy starter." },
-
-    { "id": "p25", "day": 7, "week": 1, "cat": "lifestyle", "badge": "Gym", "phonetic": "ba-rūḥ il-jim", "arabic": "بروح الجيم", "tts": "بروح الجيم", "english": "I'm going to the gym", "tip": "Kuwaitis naturally say il-jim or in-nādī (the club/gym)." },
-    { "id": "p26", "day": 7, "week": 1, "cat": "lifestyle", "badge": "Gym", "phonetic": "gāʿid atamarran", "arabic": "قاعد أتمرّن", "tts": "قاعد أتمرّن", "english": "I'm working out right now", "tip": "gāʿid marks an action happening right now (male speaker)." },
-    { "id": "p27", "day": 7, "week": 1, "cat": "lifestyle", "badge": "Inline-Skating", "phonetic": "ba-rūḥ alʿab skēt", "arabic": "بروح ألعب سكيت", "tts": "بروح ألعب سكيت", "english": "I'm going skating", "tip": "alʿab (play/do sport) + skēt — natural Kuwaiti code-switching!" },
-    { "id": "p28", "day": 7, "week": 1, "cat": "lifestyle", "badge": "Girlfriend · -ich", "phonetic": "ashūfich baʿdēn", "arabic": "أشوفج بعدين", "tts": "أشوفج بعدين", "english": "See you later! (to a woman)", "tip": "Perfect sign-off before hitting the gym or skating." },
-
-    { "id": "p29", "day": 8, "week": 2, "cat": "survival", "badge": "Pronouns", "phonetic": "ana / inta / intay", "arabic": "أنا، إنت، إنتي", "tts": "أنا، إنت، إنتي", "english": "I / You (m.) / You (f.)", "tip": "In Kuwaiti, feminine 'you' is intay (or intī)." },
-    { "id": "p30", "day": 8, "week": 2, "cat": "survival", "badge": "Pronouns", "phonetic": "ihwa / ihya", "arabic": "إهو، إهي", "tts": "إهو، إهي", "english": "He / She", "tip": "Distinctly Kuwaiti pronunciation of huwa/hiya!" },
-    { "id": "p31", "day": 8, "week": 2, "cat": "survival", "badge": "Pronouns", "phonetic": "iḥna / intaw / ihma", "arabic": "إحنا، إنتوا، إهم", "tts": "إحنا، إنتوا، إهم", "english": "We / You all / They", "tip": "Use iḥna when talking about you and your girlfriend together." },
-    { "id": "p32", "day": 8, "week": 2, "cat": "survival", "badge": "Basics", "phonetic": "hni / hnāk", "arabic": "هني، هناك", "tts": "هني، هناك", "english": "Here / There", "tip": "Kuwaiti says hni (not huna) for 'here'." },
-
-    { "id": "p33", "day": 9, "week": 2, "cat": "survival", "badge": "Possession", "phonetic": "ʿindī / mā ʿindī", "arabic": "عندي، ما عندي", "tts": "عندي، ما عندي", "english": "I have / I don't have", "tip": "e.g., ʿindī wagt (I have time), mā ʿindī wagt (I don't have time)." },
-    { "id": "p34", "day": 9, "week": 2, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "ʿindich wagt il-yōm?", "arabic": "عندج وقت اليوم؟", "tts": "عندج وقت اليوم؟", "english": "Do you have time today? (to a woman)", "tip": "Notice qaf → g in wagt (time) and feminine -ich in ʿindich!" },
-    { "id": "p35", "day": 9, "week": 2, "cat": "survival", "badge": "Basics", "phonetic": "hādha / hādhī", "arabic": "هذا، هذي", "tts": "هذا، هذي", "english": "This (m.) / This (f.)", "tip": "Use hādha for masculine nouns, hādhī for feminine nouns." },
-    { "id": "p36", "day": 9, "week": 2, "cat": "survival", "badge": "Questions", "phonetic": "lēsh? / mita? / minu?", "arabic": "ليش؟ متى؟ منو؟", "tts": "ليش؟ متى؟ منو؟", "english": "Why? / When? / Who?", "tip": "Completes your essential Kuwaiti question toolkit!" },
-
-    { "id": "p37", "day": 10, "week": 2, "cat": "lifestyle", "badge": "Gym", "phonetic": "il-yōm tamrīn rīl", "arabic": "اليوم تمرين ريل", "tts": "اليوم تمرين ريل", "english": "Today is leg day", "tip": "Kuwaitis often soften j → y in rijl → rīl (leg)!" },
-    { "id": "p38", "day": 10, "week": 2, "cat": "lifestyle", "badge": "Gym", "phonetic": "il-yōm ṣadir w-ẓahar", "arabic": "اليوم صدر وظهر", "tts": "اليوم صدر وظهر", "english": "Today is chest and back", "tip": "Great for telling your girlfriend what you're hitting at the gym." },
-    { "id": "p39", "day": 10, "week": 2, "cat": "lifestyle", "badge": "Gym", "phonetic": "taʿbān wāyid", "arabic": "تعبان وايد", "tts": "تعبان وايد", "english": "I'm really tired / sore (m.)", "tip": "To ask her if she's tired: taʿbāna? (تعبانة؟)." },
-    { "id": "p40", "day": 10, "week": 2, "cat": "lifestyle", "badge": "Gym", "phonetic": "abī brōtīn w-māy", "arabic": "أبي بروتين وماي", "tts": "أبي بروتين وماي", "english": "I want protein and water", "tip": "Post-workout essential in natural Kuwaiti." },
-
-    { "id": "p41", "day": 11, "week": 2, "cat": "lifestyle", "badge": "Gym", "phonetic": "it-tamrīn kān gawī", "arabic": "التمرين كان قوي", "tts": "التمرين كان قوي", "english": "The workout was intense / strong", "tip": "gawī (from qawī) = strong/awesome!" },
-    { "id": "p42", "day": 11, "week": 2, "cat": "lifestyle", "badge": "Gym", "phonetic": "khalāṣ, khallaṣt", "arabic": "خلاص، خلّصت", "tts": "خلاص، خلّصت", "english": "Done, I finished!", "tip": "Text her khallaṣt il-jim! when you wrap up." },
-    { "id": "p43", "day": 11, "week": 2, "cat": "lifestyle", "badge": "Gym", "phonetic": "laḥẓa, bākhidh rāḥa", "arabic": "لحظة، باخذ راحة", "tts": "لحظة، باخذ راحة", "english": "One sec, I'm taking a rest", "tip": "laḥẓa = one moment/sec; rāḥa = rest." },
-    { "id": "p44", "day": 11, "week": 2, "cat": "lifestyle", "badge": "Gym & GF", "phonetic": "yalla nitmarran maʿ baʿaẓ", "arabic": "يلا نتمرّن مع بعض", "tts": "يلا نتمرّن مع بعض", "english": "Let's work out together!", "tip": "maʿ baʿaẓ = together." },
-
-    { "id": "p45", "day": 12, "week": 2, "cat": "lifestyle", "badge": "Inline-Skating", "phonetic": "il-jaww ḥilū il-yōm", "arabic": "الجو حلو اليوم", "tts": "الجو حلو اليوم", "english": "The weather is nice today", "tip": "Perfect opener before suggesting skating outside!" },
-    { "id": "p46", "day": 12, "week": 2, "cat": "lifestyle", "badge": "Inline-Skating", "phonetic": "ba-rūḥ il-baḥar", "arabic": "بروح البحر", "tts": "بروح البحر", "english": "I'm going to the seafront / beach", "tip": "Kuwait's Gulf Road seafront (il-baḥar) is prime inline-skating territory." },
-    { "id": "p47", "day": 12, "week": 2, "cat": "lifestyle", "badge": "Inline-Skating", "phonetic": "iṭ-ṭarīg zēn l-is-skēt", "arabic": "الطريق زين للسكيت", "tts": "الطريق زين للسكيت", "english": "The path / road is good for skating", "tip": "Notice qaf → g in ṭarīg (road/path)." },
-    { "id": "p48", "day": 12, "week": 2, "cat": "lifestyle", "badge": "Inline-Skating", "phonetic": "yawāsh yawāsh", "arabic": "يواش يواش", "tts": "يواش يواش", "english": "Slowly / Easy does it", "tip": "Beloved Kuwaiti Turkish-origin phrase for slowing down!" },
-
-    { "id": "p49", "day": 13, "week": 2, "cat": "lifestyle", "badge": "Inline-Skating", "phonetic": "b-surʿa", "arabic": "بسرعة", "tts": "بسرعة", "english": "Fast / Quickly", "tip": "Opposite of yawāsh yawāsh." },
-    { "id": "p50", "day": 13, "week": 2, "cat": "lifestyle", "badge": "Directions", "phonetic": "sīda", "arabic": "سيدة", "tts": "سيدة", "english": "Straight ahead", "tip": "Used constantly in Kuwait (from Hindi seedha) for driving and skating!" },
-    { "id": "p51", "day": 13, "week": 2, "cat": "lifestyle", "badge": "Directions", "phonetic": "yamīn / yasār", "arabic": "يمين، يسار", "tts": "يمين، يسار", "english": "Right / Left", "tip": "Essential for navigating anywhere in Kuwait." },
-    { "id": "p52", "day": 13, "week": 2, "cat": "lifestyle", "badge": "Inline-Skating", "phonetic": "mā ṭiḥt, il-ḥamdulillāh", "arabic": "ما طحت، الحمد لله", "tts": "ما طحت، الحمد لله", "english": "I didn't fall, thank God!", "tip": "Guaranteed laugh from your girlfriend after a skating session!" },
-
-    { "id": "p53", "day": 14, "week": 2, "cat": "gf", "badge": "Daily Life", "phonetic": "yōʿān wāyid", "arabic": "يوعان وايد", "tts": "يوعان وايد", "english": "I'm really hungry (m.)", "tip": "Classic Kuwaiti sound shift: MSA jūʿān becomes yōʿān!" },
-    { "id": "p54", "day": 14, "week": 2, "cat": "gf", "badge": "Daily Life", "phonetic": "ʿaṭshān", "arabic": "عطشان", "tts": "عطشان", "english": "I'm thirsty (m.)", "tip": "For a woman: ʿaṭshāna." },
-    { "id": "p55", "day": 14, "week": 2, "cat": "gf", "badge": "Girlfriend · -ich", "phonetic": "fīch nōm?", "arabic": "فيج نوم؟", "tts": "فيج نوم؟", "english": "Are you sleepy? (to a woman)", "tip": "Literally 'is there sleep in you?' — super natural late-night phrase." },
-    { "id": "p56", "day": 14, "week": 2, "cat": "gf", "badge": "Daily Life", "phonetic": "abī anām", "arabic": "أبي أنام", "tts": "أبي أنام", "english": "I want to sleep", "tip": "Pair with tiṣbiḥīn ʿala khēr (goodnight, f.)!" },
-
-    { "id": "p57", "day": 15, "week": 3, "cat": "family", "badge": "Family Respect", "phonetic": "ʿammī", "arabic": "عمي", "tts": "عمي", "english": "Uncle (respectful title for her dad / older men)", "tip": "Huge Kuwaiti sign of respect when addressing her father or elder male relatives." },
-    { "id": "p58", "day": 15, "week": 3, "cat": "family", "badge": "Family Respect", "phonetic": "khāltī", "arabic": "خالتي", "tts": "خالتي", "english": "Auntie (respectful title for her mom / older women)", "tip": "Warm, respectful Kuwaiti title for her mother and elder female relatives." },
-    { "id": "p59", "day": 15, "week": 3, "cat": "family", "badge": "Family Greeting", "phonetic": "as-salāmu ʿalaykum", "arabic": "السلام عليكم", "tts": "السلام عليكم", "english": "Peace be upon you (entering the room)", "tip": "Always open with this when entering a Kuwaiti family home or diwaniya." },
-    { "id": "p60", "day": 15, "week": 3, "cat": "family", "badge": "Family Greeting", "phonetic": "gawwākum Allah", "arabic": "قوّاكم الله", "tts": "قوّاكم الله", "english": "May God give you all strength!", "tip": "Iconic Kuwaiti group greeting. Reply if said to you: Allah yigawwīk / yigawwīkum." },
-
-    { "id": "p61", "day": 16, "week": 3, "cat": "family", "badge": "Introductions", "phonetic": "ismī ...", "arabic": "اسمي", "tts": "اسمي", "english": "My name is ...", "tip": "Simple, clean opener when meeting relatives." },
-    { "id": "p62", "day": 16, "week": 3, "cat": "family", "badge": "Introductions", "phonetic": "tisharrafna", "arabic": "تشرّفنا", "tts": "تشرّفنا", "english": "Honored to meet you!", "tip": "Polite, classy, and universally appreciated by Kuwaiti elders." },
-    { "id": "p63", "day": 16, "week": 3, "cat": "family", "badge": "Introductions", "phonetic": "furṣa saʿīda", "arabic": "فرصة سعيدة", "tts": "فرصة سعيدة", "english": "Nice to meet you (happy occasion)", "tip": "Great when wrapping up an introduction." },
-    { "id": "p64", "day": 16, "week": 3, "cat": "family", "badge": "Family Greeting", "phonetic": "shlōnkum? ʿasākum b-khēr?", "arabic": "شلونكم؟ عساكم بخير؟", "tts": "شلونكم؟ عساكم بخير؟", "english": "How are you all? Hope you're well!", "tip": "Adding ʿasākum b-khēr immediately sounds warm and culturally fluent." },
-
-    { "id": "p65", "day": 17, "week": 3, "cat": "family", "badge": "Hospitality", "phonetic": "ḥayyāk Allah / Allah yḥayyīk", "arabic": "حياك الله، الله يحييك", "tts": "حياك الله، الله يحييك", "english": "Welcome! / May God keep you well (reply)", "tip": "When her dad says ḥayyāk Allah, reply Allah yḥayyīk! (To her mom: Allah yḥayyīch!)" },
-    { "id": "p66", "day": 17, "week": 3, "cat": "family", "badge": "Hospitality", "phonetic": "il-bēt bētak", "arabic": "البيت بيتك", "tts": "البيت بيتك", "english": "Make yourself at home (lit. the house is your house)", "tip": "They will say this to welcome you—reply with mashkūr / mā gaṣṣart!" },
-    { "id": "p67", "day": 17, "week": 3, "cat": "family", "badge": "Hospitality", "phonetic": "tifaẓẓal", "arabic": "تفضّل", "tts": "تفضّل", "english": "Please go ahead / sit / eat", "tip": "You'll hear this constantly as they offer seats, coffee, and plates." },
-    { "id": "p68", "day": 17, "week": 3, "cat": "family", "badge": "Family Gratitude", "phonetic": "mā gaṣṣartaw", "arabic": "ما قصّرتوا", "tts": "ما قصّرتوا", "english": "Thank you all so much (you didn't fall short)", "tip": "The warmest plural thank-you in Kuwaiti hospitality!" },
-
-    { "id": "p69", "day": 18, "week": 3, "cat": "family", "badge": "Diwaniya", "phonetic": "gahwa ʿarabiyya", "arabic": "قهوة عربية", "tts": "قهوة عربية", "english": "Arabic coffee (cardamom-spiced)", "tip": "Always receive and hold the small cup (finjān) with your RIGHT hand!" },
-    { "id": "p70", "day": 18, "week": 3, "cat": "family", "badge": "Diwaniya", "phonetic": "chāy", "arabic": "جاي", "tts": "جاي", "english": "Tea", "tip": "Served in small glass cups (istikāna) right after Arabic coffee." },
-    { "id": "p71", "day": 18, "week": 3, "cat": "family", "badge": "Diwaniya Etiquette", "phonetic": "bas, mashkūr", "arabic": "بس، مشكور", "tts": "بس، مشكور", "english": "That's enough, thank you", "tip": "Gently tilt/shake your coffee cup side-to-side when handing it back so they stop refilling!" },
-    { "id": "p72", "day": 18, "week": 3, "cat": "family", "badge": "Dinner Etiquette", "phonetic": "bismillāh", "arabic": "بسم الله", "tts": "بسم الله", "english": "In God's name (before eating/drinking)", "tip": "Always appreciated when sitting down to a Kuwaiti family meal." },
-
-    { "id": "p73", "day": 19, "week": 3, "cat": "family", "badge": "Dinner Praise", "phonetic": "tislam īdkum", "arabic": "تسلم إيدكم", "tts": "تسلم إيدكم", "english": "Bless your hands (to the family/hosts)!", "tip": "To her mom directly: tislam īdich ya khāltī! (Instant favorite-guest status!)" },
-    { "id": "p74", "day": 19, "week": 3, "cat": "family", "badge": "Dinner Praise", "phonetic": "il-akil wāyid ladhīdh", "arabic": "الأكل وايد لذيذ", "tts": "الأكل وايد لذيذ", "english": "The food is really delicious!", "tip": "Simple, sincere, and guaranteed to make the whole table smile." },
-    { "id": "p75", "day": 19, "week": 3, "cat": "family", "badge": "Kuwaiti Praise", "phonetic": "shighil ʿadil!", "arabic": "شغل عدل!", "tts": "شغل عدل!", "english": "Top-notch / Proper job!", "tip": "A beloved Kuwaiti idiom praising anything done wonderfully—especially machbūs!" },
-    { "id": "p76", "day": 19, "week": 3, "cat": "family", "badge": "Dinner Etiquette", "phonetic": "shibaʿt, il-ḥamdulillāh", "arabic": "شبعت، الحمد لله", "tts": "شبعت، الحمد لله", "english": "I'm full, praise God!", "tip": "Kuwaiti hosts will still insist you eat one more spoonful—smile and repeat warmly!" },
-
-    { "id": "p77", "day": 20, "week": 3, "cat": "family", "badge": "Gold-Standard Thanks", "phonetic": "inʿam Allah ʿalēkum", "arabic": "أنعم الله عليكم", "tts": "أنعم الله عليكم", "english": "May God bless you for this meal!", "tip": "THE classic Gulf/Kuwaiti thank-you after eating at someone's house." },
-    { "id": "p78", "day": 20, "week": 3, "cat": "family", "badge": "Family Gratitude", "phonetic": "akramkum Allah", "arabic": "أكرمكم الله", "tts": "أكرمكم الله", "english": "May God honor your generosity", "tip": "Paired often with inʿam Allah ʿalēkum after a meal." },
-    { "id": "p79", "day": 20, "week": 3, "cat": "family", "badge": "Polite Leaving", "phonetic": "astaʾdhin il-ḥīn", "arabic": "أستأذن الحين", "tts": "أستأذن الحين", "english": "Excuse me, I'll take my leave now", "tip": "Very polite, respectful way to signal you're heading out." },
-    { "id": "p80", "day": 20, "week": 3, "cat": "family", "badge": "Goodbye", "phonetic": "fī amān Allah", "arabic": "في أمان الله", "tts": "في أمان الله", "english": "In God's protection (warm goodbye)", "tip": "Warmer and more traditional than plain maʿ is-salāma." },
-
-    { "id": "p81", "day": 21, "week": 3, "cat": "family", "badge": "About You", "phonetic": "ana atʿallam kuwaitī", "arabic": "أنا أتعلّم كويتي", "tts": "أنا أتعلّم كويتي", "english": "I'm learning Kuwaiti!", "tip": "Watch her family's eyes light up when you tell them this!" },
-    { "id": "p82", "day": 21, "week": 3, "cat": "family", "badge": "About You", "phonetic": "shway shway", "arabic": "شوي شوي", "tts": "شوي شوي", "english": "Little by little / Slowly", "tip": "Perfect follow-up to 'I'm learning Kuwaiti'!" },
-    { "id": "p83", "day": 21, "week": 3, "cat": "family", "badge": "Compliment", "phonetic": "il-kuwait wāyid ḥilwa", "arabic": "الكويت وايد حلوة", "tts": "الكويت وايد حلوة", "english": "Kuwait is really lovely", "tip": "Always a crowd-pleaser with Kuwaiti hosts." },
-    { "id": "p84", "day": 21, "week": 3, "cat": "family", "badge": "Essential", "phonetic": "inshāʾAllah", "arabic": "إن شاء الله", "tts": "إن شاء الله", "english": "God willing / Hopefully", "tip": "Used whenever mentioning any future plan." },
-
-    { "id": "p85", "day": 22, "week": 4, "cat": "survival", "badge": "Power Verbs", "phonetic": "ashūf / agūl", "arabic": "أشوف، أقول", "tts": "أشوف، أقول", "english": "I see / I say", "tip": "Notice qaf → g in agūl (I say)." },
-    { "id": "p86", "day": 22, "week": 4, "cat": "survival", "badge": "Power Verbs", "phonetic": "asawwī", "arabic": "أسوّي", "tts": "أسوّي", "english": "I do / I make", "tip": "e.g., asawwī gahwa (I make coffee)." },
-    { "id": "p87", "day": 22, "week": 4, "cat": "survival", "badge": "Power Verbs", "phonetic": "ākil / ashrab", "arabic": "آكل، أشرب", "tts": "آكل، أشرب", "english": "I eat / I drink", "tip": "Add gāʿid before them for 'right now': gāʿid ākil!" },
-    { "id": "p88", "day": 22, "week": 4, "cat": "survival", "badge": "Power Verbs", "phonetic": "arūḥ / ayī", "arabic": "أروح، أيي", "tts": "أروح، أيي", "english": "I go / I come", "tip": "Classic Kuwaiti j → y shift in ayī (I come)!" },
-
-    { "id": "p89", "day": 23, "week": 4, "cat": "survival", "badge": "Kuwaiti Verbs", "phonetic": "adish / aṭlaʿ", "arabic": "أدش، أطلع", "tts": "أدش، أطلع", "english": "I enter / I go out", "tip": "dish (enter) is unmistakably Kuwaiti/Gulf!" },
-    { "id": "p90", "day": 23, "week": 4, "cat": "survival", "badge": "Power Verbs", "phonetic": "ākhidh / aʿṭī", "arabic": "آخذ، أعطي", "tts": "آخذ، أعطي", "english": "I take / I give", "tip": "Super high-frequency daily verb pair." },
-    { "id": "p91", "day": 23, "week": 4, "cat": "survival", "badge": "Kuwaiti Verbs", "phonetic": "anṭir / inṭirī", "arabic": "أنطر، أنطري", "tts": "أنطر، أنطري", "english": "I wait / Wait! (to a woman)", "tip": "To a man: inṭir! Much more Kuwaiti than intaẓir." },
-    { "id": "p92", "day": 23, "week": 4, "cat": "survival", "badge": "Power Verbs", "phonetic": "asūg", "arabic": "أسوق", "tts": "أسوق", "english": "I drive", "tip": "e.g., gāʿid asūg il-ḥīn (I'm driving right now)!" },
-
-    { "id": "p93", "day": 24, "week": 4, "cat": "survival", "badge": "Kuwaiti Glue", "phonetic": "yaʿni", "arabic": "يعني", "tts": "يعني", "english": "I mean / Like / Sort of", "tip": "The #1 conversational filler across Kuwait." },
-    { "id": "p94", "day": 24, "week": 4, "cat": "survival", "badge": "Kuwaiti Glue", "phonetic": "tara", "arabic": "ترى", "tts": "ترى", "english": "By the way / Just so you know", "tip": "e.g., tara ana b-il-jim (FYI I'm at the gym)." },
-    { "id": "p95", "day": 24, "week": 4, "cat": "survival", "badge": "Kuwaiti Glue", "phonetic": "chidhī", "arabic": "جذي", "tts": "جذي", "english": "Like this / So", "tip": "One of the most recognizable Kuwaiti words in the Arab world!" },
-    { "id": "p96", "day": 24, "week": 4, "cat": "survival", "badge": "Kuwaiti Glue", "phonetic": "ṣij wallah?", "arabic": "صج والله؟", "tts": "صج والله؟", "english": "Really?! Honestly?!", "tip": "Kuwaiti for 'true/really?' — use when reacting to her stories!" },
-
-    { "id": "p97", "day": 25, "week": 4, "cat": "survival", "badge": "Numbers", "phonetic": "wāḥid, ithnēn, thalātha, arbaʿa, khamsa", "arabic": "واحد، اثنين، ثلاثة، أربعة، خمسة", "tts": "واحد، اثنين، ثلاثة، أربعة، خمسة", "english": "1, 2, 3, 4, 5", "tip": "Notice Kuwaiti keeps the clear 'th' sound in ithnēn and thalātha." },
-    { "id": "p98", "day": 25, "week": 4, "cat": "survival", "badge": "Shopping", "phonetic": "b-cham hādha?", "arabic": "بجم هذا؟", "tts": "بجم هذا؟", "english": "How much is this?", "tip": "Classic kaf → ch in cham (how much)." },
-    { "id": "p99", "day": 25, "week": 4, "cat": "survival", "badge": "Cafés", "phonetic": "law samaḥt, il-ḥisāb", "arabic": "لو سمحت، الحساب", "tts": "لو سمحت، الحساب", "english": "Excuse me, the bill please", "tip": "To a female server: law samaḥti, il-ḥisāb." },
-    { "id": "p100", "day": 25, "week": 4, "cat": "survival", "badge": "Money", "phonetic": "dīnār / nuṣ dīnār", "arabic": "دينار، نص دينار", "tts": "دينار، نص دينار", "english": "1 Kuwaiti Dinar / Half a Dinar", "tip": "1 KD = 1,000 fils; half a dinar is nuṣ dīnār (500 fils)." },
-
-    { "id": "p101", "day": 26, "week": 4, "cat": "work", "badge": "Career", "phonetic": "ana muhandis", "arabic": "أنا مهندس", "tts": "أنا مهندس", "english": "I'm an engineer", "tip": "Great when her family asks what you do for a living!" },
-    { "id": "p102", "day": 26, "week": 4, "cat": "work", "badge": "Automation", "phonetic": "ashtaghil b-il-automation", "arabic": "أشتغل بالأتمتة والأوتوميشن", "tts": "أشتغل بالأوتوميشن", "english": "I work in automation", "tip": "Kuwaiti engineers naturally say automation (or formal atmata)." },
-    { "id": "p103", "day": 26, "week": 4, "cat": "work", "badge": "Dairy Industry", "phonetic": "shighlī b-maṣāniʿ il-albān", "arabic": "شغلي بمصانع الألبان", "tts": "شغلي بمصانع الألبان", "english": "My work is in dairy factories", "tip": "maṣnaʿ (pl. maṣāniʿ) = factory; il-albān = dairy!" },
-    { "id": "p104", "day": 26, "week": 4, "cat": "work", "badge": "Process Control", "phonetic": "niẓām it-taḥakkum", "arabic": "نظام التحكم", "tts": "نظام التحكم", "english": "Control system / Process control", "tip": "niẓām = system; taḥakkum = control." },
-
-    { "id": "p105", "day": 27, "week": 4, "cat": "work", "badge": "Dairy Industry", "phonetic": "maṣnaʿ albān w-ḥalīb", "arabic": "مصنع ألبان وحليب", "tts": "مصنع ألبان وحليب", "english": "Dairy and milk factory", "tip": "Think Kuwait's famous KDD (Kuwait Danish Dairy)!" },
-    { "id": "p106", "day": 27, "week": 4, "cat": "work", "badge": "Process Control", "phonetic": "khuṭūṭ il-intāj", "arabic": "خطوط الإنتاج", "tts": "خطوط الإنتاج", "english": "Production lines", "tip": "khuṭūṭ = lines; intāj = production." },
-    { "id": "p107", "day": 27, "week": 4, "cat": "work", "badge": "Quality", "phonetic": "il-jawda w-is-salāma", "arabic": "الجودة والسلامة", "tts": "الجودة والسلامة", "english": "Quality and safety", "tip": "Two words every dairy & process plant director respects." },
-    { "id": "p108", "day": 27, "week": 4, "cat": "work", "badge": "Plant Floor", "phonetic": "il-makīna shaghghāla tamām", "arabic": "المكينة شغّالة تمام", "tts": "المكينة شغّالة تمام", "english": "The machine is running great", "tip": "makīna = machine; shaghghāla = running/working." },
-
-    { "id": "p109", "day": 28, "week": 4, "cat": "work", "badge": "Business", "phonetic": "ʿindī ijtimāʿ il-yōm", "arabic": "عندي اجتماع اليوم", "tts": "عندي اجتماع اليوم", "english": "I have a meeting today", "tip": "Use at work or when updating your girlfriend on your day." },
-    { "id": "p110", "day": 28, "week": 4, "cat": "work", "badge": "Troubleshooting", "phonetic": "aku mushkila b-is-system", "arabic": "أكو مشكلة بالسيستم", "tts": "أكو مشكلة بالسيستم", "english": "There's an issue in the system", "tip": "Authentic Kuwaiti workplace code-switching!" },
-    { "id": "p111", "day": 28, "week": 4, "cat": "work", "badge": "Troubleshooting", "phonetic": "nlāgī ḥall b-surʿa", "arabic": "نلاقي حل بسرعة", "tts": "نلاقي حل بسرعة", "english": "We'll find a solution fast", "tip": "ḥall = solution; qaf → g in nlāgī (we find)." },
-    { "id": "p112", "day": 28, "week": 4, "cat": "work", "badge": "Networking", "phonetic": "khōsh mashrūʿ, Allah ywaffigkum", "arabic": "خوش مشروع، الله يوفقكم", "tts": "خوش مشروع، الله يوفقكم", "english": "Great project, may God grant you success!", "tip": "Warm, respected Kuwaiti business closing phrase." }
+    {
+      "id": "p01",
+      "day": 1,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend",
+      "phonetic": "hala wallah",
+      "arabic": "هلا والله",
+      "tts": "هلا والله",
+      "english": "Hey there! / Warm hello",
+      "tip": "Answering her call or greeting her warmly (lit. Hello, by God).",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p02",
+      "day": 1,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "shlōnich?",
+      "arabic": "شلونج؟",
+      "tts": "شلونج؟",
+      "english": "How are you? (to a woman)",
+      "tip": "Reply: zēn, il-ḥamdulillāh (good, praise God). To a man: shlōnak?",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p03",
+      "day": 1,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "sh-tsawwīn?",
+      "arabic": "شتسوّين؟",
+      "tts": "شتسوّين؟",
+      "english": "What are you doing? (to a woman)",
+      "tip": "One of the most frequent daily texts/calls between Kuwaiti couples.",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p04",
+      "day": 1,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "walahān ʿalēch",
+      "arabic": "ولهان عليج",
+      "tts": "ولهان عليج",
+      "english": "I miss you (man → woman)",
+      "tip": "Iconic Kuwaiti phrase! Alternative she may use: mishtāg lich (مشتاق لج).",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p05",
+      "day": 2,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "shakhbārich?",
+      "arabic": "شخبارج؟",
+      "tts": "شخبارج؟",
+      "english": "What's your news? / How's your day?",
+      "tip": "Natural follow-up right after shlōnich. To a man: shakhbārak?",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p06",
+      "day": 2,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "aḥibbich wāyid",
+      "arabic": "أحبج وايد",
+      "tts": "أحبج وايد",
+      "english": "I love you so much",
+      "tip": "aḥibbich = I love you (to a woman); wāyid = very / a lot.",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p07",
+      "day": 2,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend",
+      "phonetic": "wāyid ḥilwa",
+      "arabic": "وايد حلوة",
+      "tts": "وايد حلوة",
+      "english": "Very pretty / Very nice",
+      "tip": "Great for her outfit, photo, or smile. Bonus: sh-ḥalātich! (How cute you are!)",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p08",
+      "day": 2,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "tabīn gahwa?",
+      "arabic": "تبين قهوة؟",
+      "tts": "تبين قهوة؟",
+      "english": "Do you want coffee? (to a woman)",
+      "tip": "Swap in māy (water) or chāy (tea). Notice qaf → hard g in gahwa.",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p09",
+      "day": 3,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "yaʿṭīch il-ʿāfya",
+      "arabic": "يعطيج العافية",
+      "tts": "يعطيج العافية",
+      "english": "Thank you / May God give you wellness",
+      "tip": "Huge everyday kindness when she works or helps. Reply to yaʿṭīk: Allah yʿāfīch.",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p10",
+      "day": 3,
+      "week": 1,
+      "cat": "gf",
+      "badge": "GF & Family",
+      "phonetic": "tislam īdich",
+      "arabic": "تسلم إيدج",
+      "tts": "تسلم إيدج",
+      "english": "Bless your hands!",
+      "tip": "Say whenever she (or later her mom!) makes coffee, cooks, or hands you something.",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p11",
+      "day": 3,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "dīrī bālich",
+      "arabic": "ديري بالج",
+      "tts": "ديري بالج",
+      "english": "Take care / Be careful (to a woman)",
+      "tip": "When she's driving or heading out. To a man: dīr bālak.",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p12",
+      "day": 3,
+      "week": 1,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "tiṣbiḥīn ʿala khēr",
+      "arabic": "تصبحين على خير",
+      "tts": "تصبحين على خير",
+      "english": "Goodnight (to a woman)",
+      "tip": "Good morning is ṣabāḥ il-khēr → reply: ṣabāḥ in-nūr.",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p13",
+      "day": 4,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Survival",
+      "phonetic": "shaku māku?",
+      "arabic": "شكو ماكو؟",
+      "tts": "شكو ماكو؟",
+      "english": "What's up? / What's going on?",
+      "tip": "Distinctly Kuwaiti! Easy reply: māku shay (nothing much).",
+      "topic": "negation_ma_mu"
+    },
+    {
+      "id": "p14",
+      "day": 4,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Survival",
+      "phonetic": "ī / laʾ",
+      "arabic": "إي / لأ",
+      "tts": "إي، لأ",
+      "english": "Yes / No",
+      "tip": "Kuwaitis say ī (or ē) constantly for yes.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p15",
+      "day": 4,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Survival",
+      "phonetic": "abī ... / mā abī ...",
+      "arabic": "أبي قهوة، ما أبي جاي",
+      "tts": "أبي قهوة، ما أبي جاي",
+      "english": "I want coffee / I don't want tea",
+      "tip": "Plug-and-play frame! Verb negation always uses mā.",
+      "topic": "negation_ma_mu"
+    },
+    {
+      "id": "p16",
+      "day": 4,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Survival",
+      "phonetic": "aku / māku shay",
+      "arabic": "أكو، ماكو شي",
+      "tts": "أكو، ماكو شي",
+      "english": "There is / There's nothing",
+      "tip": "Super Kuwaiti existence pair: aku (there is), māku (there isn't).",
+      "topic": "negation_ma_mu"
+    },
+    {
+      "id": "p17",
+      "day": 5,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Survival",
+      "phonetic": "wāyid zēn",
+      "arabic": "وايد زين",
+      "tts": "وايد زين",
+      "english": "Very good / Really great",
+      "tip": "wāyid (very/a lot) is one of the #1 words you will hear in Kuwait.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p18",
+      "day": 5,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Survival",
+      "phonetic": "khōsh fikra",
+      "arabic": "خوش فكرة",
+      "tts": "خوش فكرة",
+      "english": "Great idea!",
+      "tip": "khōsh (awesome/great) always goes BEFORE the noun.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p19",
+      "day": 5,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Survival",
+      "phonetic": "mīkhālif",
+      "arabic": "ميخالف",
+      "tts": "ميخالف",
+      "english": "No problem / It's okay / Never mind",
+      "tip": "Short for mā yikhālif — sounds effortlessly local.",
+      "topic": "negation_ma_mu"
+    },
+    {
+      "id": "p20",
+      "day": 5,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Survival",
+      "phonetic": "ʿādi",
+      "arabic": "عادي",
+      "tts": "عادي",
+      "english": "It's fine / No big deal / Normal",
+      "tip": "Use to reassure someone warmly.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p21",
+      "day": 6,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Questions",
+      "phonetic": "shinu hādha? / wēn?",
+      "arabic": "شنو هذا؟ وين؟",
+      "tts": "شنو هذا؟ وين؟",
+      "english": "What is this? / Where?",
+      "tip": "shinu = what, wēn = where. Core survival questions.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p22",
+      "day": 6,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Time",
+      "phonetic": "il-ḥīn / baʿdēn / bāchir",
+      "arabic": "الحين، بعدين، باجر",
+      "tts": "الحين، بعدين، باجر",
+      "english": "Now / Later / Tomorrow",
+      "tip": "Notice the classic Kuwaiti ch sound in bāchir (tomorrow)!",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p23",
+      "day": 6,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Lifesavers",
+      "phonetic": "mā adrī / mā fahamt",
+      "arabic": "ما أدري، ما فهمت",
+      "tts": "ما أدري، ما فهمت",
+      "english": "I don't know / I didn't understand",
+      "tip": "Your best friends as a beginner—use them freely with her!",
+      "topic": "negation_ma_mu"
+    },
+    {
+      "id": "p24",
+      "day": 6,
+      "week": 1,
+      "cat": "survival",
+      "badge": "Survival",
+      "phonetic": "yalla",
+      "arabic": "يلا",
+      "tts": "يلا",
+      "english": "Let's go! / Come on!",
+      "tip": "Universal energy starter.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p25",
+      "day": 7,
+      "week": 1,
+      "cat": "lifestyle",
+      "badge": "Gym",
+      "phonetic": "ba-rūḥ il-jim",
+      "arabic": "بروح الجيم",
+      "tts": "بروح الجيم",
+      "english": "I'm going to the gym",
+      "tip": "Kuwaitis naturally say il-jim or in-nādī (the club/gym).",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p26",
+      "day": 7,
+      "week": 1,
+      "cat": "lifestyle",
+      "badge": "Gym",
+      "phonetic": "gāʿid atamarran",
+      "arabic": "قاعد أتمرّن",
+      "tts": "قاعد أتمرّن",
+      "english": "I'm working out right now",
+      "tip": "gāʿid marks an action happening right now (male speaker).",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p27",
+      "day": 7,
+      "week": 1,
+      "cat": "lifestyle",
+      "badge": "Inline-Skating",
+      "phonetic": "ba-rūḥ alʿab skēt",
+      "arabic": "بروح ألعب سكيت",
+      "tts": "بروح ألعب سكيت",
+      "english": "I'm going skating",
+      "tip": "alʿab (play/do sport) + skēt — natural Kuwaiti code-switching!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p28",
+      "day": 7,
+      "week": 1,
+      "cat": "lifestyle",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "ashūfich baʿdēn",
+      "arabic": "أشوفج بعدين",
+      "tts": "أشوفج بعدين",
+      "english": "See you later! (to a woman)",
+      "tip": "Perfect sign-off before hitting the gym or skating.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p29",
+      "day": 8,
+      "week": 2,
+      "cat": "survival",
+      "badge": "Pronouns",
+      "phonetic": "ana / inta / intay",
+      "arabic": "أنا، إنت، إنتي",
+      "tts": "أنا، إنت، إنتي",
+      "english": "I / You (m.) / You (f.)",
+      "tip": "In Kuwaiti, feminine 'you' is intay (or intī).",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p30",
+      "day": 8,
+      "week": 2,
+      "cat": "survival",
+      "badge": "Pronouns",
+      "phonetic": "ihwa / ihya",
+      "arabic": "إهو، إهي",
+      "tts": "إهو، إهي",
+      "english": "He / She",
+      "tip": "Distinctly Kuwaiti pronunciation of huwa/hiya!",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p31",
+      "day": 8,
+      "week": 2,
+      "cat": "survival",
+      "badge": "Pronouns",
+      "phonetic": "iḥna / intaw / ihma",
+      "arabic": "إحنا، إنتوا، إهم",
+      "tts": "إحنا، إنتوا، إهم",
+      "english": "We / You all / They",
+      "tip": "Use iḥna when talking about you and your girlfriend together.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p32",
+      "day": 8,
+      "week": 2,
+      "cat": "survival",
+      "badge": "Basics",
+      "phonetic": "hni / hnāk",
+      "arabic": "هني، هناك",
+      "tts": "هني، هناك",
+      "english": "Here / There",
+      "tip": "Kuwaiti says hni (not huna) for 'here'.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p33",
+      "day": 9,
+      "week": 2,
+      "cat": "survival",
+      "badge": "Possession",
+      "phonetic": "ʿindī / mā ʿindī",
+      "arabic": "عندي، ما عندي",
+      "tts": "عندي، ما عندي",
+      "english": "I have / I don't have",
+      "tip": "e.g., ʿindī wagt (I have time), mā ʿindī wagt (I don't have time).",
+      "topic": "negation_ma_mu"
+    },
+    {
+      "id": "p34",
+      "day": 9,
+      "week": 2,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "ʿindich wagt il-yōm?",
+      "arabic": "عندج وقت اليوم؟",
+      "tts": "عندج وقت اليوم؟",
+      "english": "Do you have time today? (to a woman)",
+      "tip": "Notice qaf → g in wagt (time) and feminine -ich in ʿindich!",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p35",
+      "day": 9,
+      "week": 2,
+      "cat": "survival",
+      "badge": "Basics",
+      "phonetic": "hādha / hādhī",
+      "arabic": "هذا، هذي",
+      "tts": "هذا، هذي",
+      "english": "This (m.) / This (f.)",
+      "tip": "Use hādha for masculine nouns, hādhī for feminine nouns.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p36",
+      "day": 9,
+      "week": 2,
+      "cat": "survival",
+      "badge": "Questions",
+      "phonetic": "lēsh? / mita? / minu?",
+      "arabic": "ليش؟ متى؟ منو؟",
+      "tts": "ليش؟ متى؟ منو؟",
+      "english": "Why? / When? / Who?",
+      "tip": "Completes your essential Kuwaiti question toolkit!",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p37",
+      "day": 10,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Gym",
+      "phonetic": "il-yōm tamrīn rīl",
+      "arabic": "اليوم تمرين ريل",
+      "tts": "اليوم تمرين ريل",
+      "english": "Today is leg day",
+      "tip": "Kuwaitis often soften j → y in rijl → rīl (leg)!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p38",
+      "day": 10,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Gym",
+      "phonetic": "il-yōm ṣadir w-ẓahar",
+      "arabic": "اليوم صدر وظهر",
+      "tts": "اليوم صدر وظهر",
+      "english": "Today is chest and back",
+      "tip": "Great for telling your girlfriend what you're hitting at the gym.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p39",
+      "day": 10,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Gym",
+      "phonetic": "taʿbān wāyid",
+      "arabic": "تعبان وايد",
+      "tts": "تعبان وايد",
+      "english": "I'm really tired / sore (m.)",
+      "tip": "To ask her if she's tired: taʿbāna? (تعبانة؟).",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p40",
+      "day": 10,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Gym",
+      "phonetic": "abī brōtīn w-māy",
+      "arabic": "أبي بروتين وماي",
+      "tts": "أبي بروتين وماي",
+      "english": "I want protein and water",
+      "tip": "Post-workout essential in natural Kuwaiti.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p41",
+      "day": 11,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Gym",
+      "phonetic": "it-tamrīn kān gawī",
+      "arabic": "التمرين كان قوي",
+      "tts": "التمرين كان قوي",
+      "english": "The workout was intense / strong",
+      "tip": "gawī (from qawī) = strong/awesome!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p42",
+      "day": 11,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Gym",
+      "phonetic": "khalāṣ, khallaṣt",
+      "arabic": "خلاص، خلّصت",
+      "tts": "خلاص، خلّصت",
+      "english": "Done, I finished!",
+      "tip": "Text her khallaṣt il-jim! when you wrap up.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p43",
+      "day": 11,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Gym",
+      "phonetic": "laḥẓa, bākhidh rāḥa",
+      "arabic": "لحظة، باخذ راحة",
+      "tts": "لحظة، باخذ راحة",
+      "english": "One sec, I'm taking a rest",
+      "tip": "laḥẓa = one moment/sec; rāḥa = rest.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p44",
+      "day": 11,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Gym & GF",
+      "phonetic": "yalla nitmarran maʿ baʿaẓ",
+      "arabic": "يلا نتمرّن مع بعض",
+      "tts": "يلا نتمرّن مع بعض",
+      "english": "Let's work out together!",
+      "tip": "maʿ baʿaẓ = together.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p45",
+      "day": 12,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Inline-Skating",
+      "phonetic": "il-jaww ḥilū il-yōm",
+      "arabic": "الجو حلو اليوم",
+      "tts": "الجو حلو اليوم",
+      "english": "The weather is nice today",
+      "tip": "Perfect opener before suggesting skating outside!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p46",
+      "day": 12,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Inline-Skating",
+      "phonetic": "ba-rūḥ il-baḥar",
+      "arabic": "بروح البحر",
+      "tts": "بروح البحر",
+      "english": "I'm going to the seafront / beach",
+      "tip": "Kuwait's Gulf Road seafront (il-baḥar) is prime inline-skating territory.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p47",
+      "day": 12,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Inline-Skating",
+      "phonetic": "iṭ-ṭarīg zēn l-is-skēt",
+      "arabic": "الطريق زين للسكيت",
+      "tts": "الطريق زين للسكيت",
+      "english": "The path / road is good for skating",
+      "tip": "Notice qaf → g in ṭarīg (road/path).",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p48",
+      "day": 12,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Inline-Skating",
+      "phonetic": "yawāsh yawāsh",
+      "arabic": "يواش يواش",
+      "tts": "يواش يواش",
+      "english": "Slowly / Easy does it",
+      "tip": "Beloved Kuwaiti Turkish-origin phrase for slowing down!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p49",
+      "day": 13,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Inline-Skating",
+      "phonetic": "b-surʿa",
+      "arabic": "بسرعة",
+      "tts": "بسرعة",
+      "english": "Fast / Quickly",
+      "tip": "Opposite of yawāsh yawāsh.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p50",
+      "day": 13,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Directions",
+      "phonetic": "sīda",
+      "arabic": "سيدة",
+      "tts": "سيدة",
+      "english": "Straight ahead",
+      "tip": "Used constantly in Kuwait (from Hindi seedha) for driving and skating!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p51",
+      "day": 13,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Directions",
+      "phonetic": "yamīn / yasār",
+      "arabic": "يمين، يسار",
+      "tts": "يمين، يسار",
+      "english": "Right / Left",
+      "tip": "Essential for navigating anywhere in Kuwait.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p52",
+      "day": 13,
+      "week": 2,
+      "cat": "lifestyle",
+      "badge": "Inline-Skating",
+      "phonetic": "mā ṭiḥt, il-ḥamdulillāh",
+      "arabic": "ما طحت، الحمد لله",
+      "tts": "ما طحت، الحمد لله",
+      "english": "I didn't fall, thank God!",
+      "tip": "Guaranteed laugh from your girlfriend after a skating session!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p53",
+      "day": 14,
+      "week": 2,
+      "cat": "gf",
+      "badge": "Daily Life",
+      "phonetic": "yōʿān wāyid",
+      "arabic": "يوعان وايد",
+      "tts": "يوعان وايد",
+      "english": "I'm really hungry (m.)",
+      "tip": "Classic Kuwaiti sound shift: MSA jūʿān becomes yōʿān!",
+      "topic": "phonology_g_ch"
+    },
+    {
+      "id": "p54",
+      "day": 14,
+      "week": 2,
+      "cat": "gf",
+      "badge": "Daily Life",
+      "phonetic": "ʿaṭshān",
+      "arabic": "عطشان",
+      "tts": "عطشان",
+      "english": "I'm thirsty (m.)",
+      "tip": "For a woman: ʿaṭshāna.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p55",
+      "day": 14,
+      "week": 2,
+      "cat": "gf",
+      "badge": "Girlfriend · -ich",
+      "phonetic": "fīch nōm?",
+      "arabic": "فيج نوم؟",
+      "tts": "فيج نوم؟",
+      "english": "Are you sleepy? (to a woman)",
+      "tip": "Literally 'is there sleep in you?' — super natural late-night phrase.",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p56",
+      "day": 14,
+      "week": 2,
+      "cat": "gf",
+      "badge": "Daily Life",
+      "phonetic": "abī anām",
+      "arabic": "أبي أنام",
+      "tts": "أبي أنام",
+      "english": "I want to sleep",
+      "tip": "Pair with tiṣbiḥīn ʿala khēr (goodnight, f.)!",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p57",
+      "day": 15,
+      "week": 3,
+      "cat": "family",
+      "badge": "Family Respect",
+      "phonetic": "ʿammī",
+      "arabic": "عمي",
+      "tts": "عمي",
+      "english": "Uncle (respectful title for her dad / older men)",
+      "tip": "Huge Kuwaiti sign of respect when addressing her father or elder male relatives.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p58",
+      "day": 15,
+      "week": 3,
+      "cat": "family",
+      "badge": "Family Respect",
+      "phonetic": "khāltī",
+      "arabic": "خالتي",
+      "tts": "خالتي",
+      "english": "Auntie (respectful title for her mom / older women)",
+      "tip": "Warm, respectful Kuwaiti title for her mother and elder female relatives.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p59",
+      "day": 15,
+      "week": 3,
+      "cat": "family",
+      "badge": "Family Greeting",
+      "phonetic": "as-salāmu ʿalaykum",
+      "arabic": "السلام عليكم",
+      "tts": "السلام عليكم",
+      "english": "Peace be upon you (entering the room)",
+      "tip": "Always open with this when entering a Kuwaiti family home or diwaniya.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p60",
+      "day": 15,
+      "week": 3,
+      "cat": "family",
+      "badge": "Family Greeting",
+      "phonetic": "gawwākum Allah",
+      "arabic": "قوّاكم الله",
+      "tts": "قوّاكم الله",
+      "english": "May God give you all strength!",
+      "tip": "Iconic Kuwaiti group greeting. Reply if said to you: Allah yigawwīk / yigawwīkum.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p61",
+      "day": 16,
+      "week": 3,
+      "cat": "family",
+      "badge": "Introductions",
+      "phonetic": "ismī ...",
+      "arabic": "اسمي",
+      "tts": "اسمي",
+      "english": "My name is ...",
+      "tip": "Simple, clean opener when meeting relatives.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p62",
+      "day": 16,
+      "week": 3,
+      "cat": "family",
+      "badge": "Introductions",
+      "phonetic": "tisharrafna",
+      "arabic": "تشرّفنا",
+      "tts": "تشرّفنا",
+      "english": "Honored to meet you!",
+      "tip": "Polite, classy, and universally appreciated by Kuwaiti elders.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p63",
+      "day": 16,
+      "week": 3,
+      "cat": "family",
+      "badge": "Introductions",
+      "phonetic": "furṣa saʿīda",
+      "arabic": "فرصة سعيدة",
+      "tts": "فرصة سعيدة",
+      "english": "Nice to meet you (happy occasion)",
+      "tip": "Great when wrapping up an introduction.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p64",
+      "day": 16,
+      "week": 3,
+      "cat": "family",
+      "badge": "Family Greeting",
+      "phonetic": "shlōnkum? ʿasākum b-khēr?",
+      "arabic": "شلونكم؟ عساكم بخير؟",
+      "tts": "شلونكم؟ عساكم بخير؟",
+      "english": "How are you all? Hope you're well!",
+      "tip": "Adding ʿasākum b-khēr immediately sounds warm and culturally fluent.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p65",
+      "day": 17,
+      "week": 3,
+      "cat": "family",
+      "badge": "Hospitality",
+      "phonetic": "ḥayyāk Allah / Allah yḥayyīk",
+      "arabic": "حياك الله، الله يحييك",
+      "tts": "حياك الله، الله يحييك",
+      "english": "Welcome! / May God keep you well (reply)",
+      "tip": "When her dad says ḥayyāk Allah, reply Allah yḥayyīk! (To her mom: Allah yḥayyīch!)",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p66",
+      "day": 17,
+      "week": 3,
+      "cat": "family",
+      "badge": "Hospitality",
+      "phonetic": "il-bēt bētak",
+      "arabic": "البيت بيتك",
+      "tts": "البيت بيتك",
+      "english": "Make yourself at home (lit. the house is your house)",
+      "tip": "They will say this to welcome you—reply with mashkūr / mā gaṣṣart!",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p67",
+      "day": 17,
+      "week": 3,
+      "cat": "family",
+      "badge": "Hospitality",
+      "phonetic": "tifaẓẓal",
+      "arabic": "تفضّل",
+      "tts": "تفضّل",
+      "english": "Please go ahead / sit / eat",
+      "tip": "You'll hear this constantly as they offer seats, coffee, and plates.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p68",
+      "day": 17,
+      "week": 3,
+      "cat": "family",
+      "badge": "Family Gratitude",
+      "phonetic": "mā gaṣṣartaw",
+      "arabic": "ما قصّرتوا",
+      "tts": "ما قصّرتوا",
+      "english": "Thank you all so much (you didn't fall short)",
+      "tip": "The warmest plural thank-you in Kuwaiti hospitality!",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p69",
+      "day": 18,
+      "week": 3,
+      "cat": "family",
+      "badge": "Diwaniya",
+      "phonetic": "gahwa ʿarabiyya",
+      "arabic": "قهوة عربية",
+      "tts": "قهوة عربية",
+      "english": "Arabic coffee (cardamom-spiced)",
+      "tip": "Always receive and hold the small cup (finjān) with your RIGHT hand!",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p70",
+      "day": 18,
+      "week": 3,
+      "cat": "family",
+      "badge": "Diwaniya",
+      "phonetic": "chāy",
+      "arabic": "جاي",
+      "tts": "جاي",
+      "english": "Tea",
+      "tip": "Served in small glass cups (istikāna) right after Arabic coffee.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p71",
+      "day": 18,
+      "week": 3,
+      "cat": "family",
+      "badge": "Diwaniya Etiquette",
+      "phonetic": "bas, mashkūr",
+      "arabic": "بس، مشكور",
+      "tts": "بس، مشكور",
+      "english": "That's enough, thank you",
+      "tip": "Gently tilt/shake your coffee cup side-to-side when handing it back so they stop refilling!",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p72",
+      "day": 18,
+      "week": 3,
+      "cat": "family",
+      "badge": "Dinner Etiquette",
+      "phonetic": "bismillāh",
+      "arabic": "بسم الله",
+      "tts": "بسم الله",
+      "english": "In God's name (before eating/drinking)",
+      "tip": "Always appreciated when sitting down to a Kuwaiti family meal.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p73",
+      "day": 19,
+      "week": 3,
+      "cat": "family",
+      "badge": "Dinner Praise",
+      "phonetic": "tislam īdkum",
+      "arabic": "تسلم إيدكم",
+      "tts": "تسلم إيدكم",
+      "english": "Bless your hands (to the family/hosts)!",
+      "tip": "To her mom directly: tislam īdich ya khāltī! (Instant favorite-guest status!)",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p74",
+      "day": 19,
+      "week": 3,
+      "cat": "family",
+      "badge": "Dinner Praise",
+      "phonetic": "il-akil wāyid ladhīdh",
+      "arabic": "الأكل وايد لذيذ",
+      "tts": "الأكل وايد لذيذ",
+      "english": "The food is really delicious!",
+      "tip": "Simple, sincere, and guaranteed to make the whole table smile.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p75",
+      "day": 19,
+      "week": 3,
+      "cat": "family",
+      "badge": "Kuwaiti Praise",
+      "phonetic": "shighil ʿadil!",
+      "arabic": "شغل عدل!",
+      "tts": "شغل عدل!",
+      "english": "Top-notch / Proper job!",
+      "tip": "A beloved Kuwaiti idiom praising anything done wonderfully—especially machbūs!",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p76",
+      "day": 19,
+      "week": 3,
+      "cat": "family",
+      "badge": "Dinner Etiquette",
+      "phonetic": "shibaʿt, il-ḥamdulillāh",
+      "arabic": "شبعت، الحمد لله",
+      "tts": "شبعت، الحمد لله",
+      "english": "I'm full, praise God!",
+      "tip": "Kuwaiti hosts will still insist you eat one more spoonful—smile and repeat warmly!",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p77",
+      "day": 20,
+      "week": 3,
+      "cat": "family",
+      "badge": "Gold-Standard Thanks",
+      "phonetic": "inʿam Allah ʿalēkum",
+      "arabic": "أنعم الله عليكم",
+      "tts": "أنعم الله عليكم",
+      "english": "May God bless you for this meal!",
+      "tip": "THE classic Gulf/Kuwaiti thank-you after eating at someone's house.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p78",
+      "day": 20,
+      "week": 3,
+      "cat": "family",
+      "badge": "Family Gratitude",
+      "phonetic": "akramkum Allah",
+      "arabic": "أكرمكم الله",
+      "tts": "أكرمكم الله",
+      "english": "May God honor your generosity",
+      "tip": "Paired often with inʿam Allah ʿalēkum after a meal.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p79",
+      "day": 20,
+      "week": 3,
+      "cat": "family",
+      "badge": "Polite Leaving",
+      "phonetic": "astaʾdhin il-ḥīn",
+      "arabic": "أستأذن الحين",
+      "tts": "أستأذن الحين",
+      "english": "Excuse me, I'll take my leave now",
+      "tip": "Very polite, respectful way to signal you're heading out.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p80",
+      "day": 20,
+      "week": 3,
+      "cat": "family",
+      "badge": "Goodbye",
+      "phonetic": "fī amān Allah",
+      "arabic": "في أمان الله",
+      "tts": "في أمان الله",
+      "english": "In God's protection (warm goodbye)",
+      "tip": "Warmer and more traditional than plain maʿ is-salāma.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p81",
+      "day": 21,
+      "week": 3,
+      "cat": "family",
+      "badge": "About You",
+      "phonetic": "ana atʿallam kuwaitī",
+      "arabic": "أنا أتعلّم كويتي",
+      "tts": "أنا أتعلّم كويتي",
+      "english": "I'm learning Kuwaiti!",
+      "tip": "Watch her family's eyes light up when you tell them this!",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p82",
+      "day": 21,
+      "week": 3,
+      "cat": "family",
+      "badge": "About You",
+      "phonetic": "shway shway",
+      "arabic": "شوي شوي",
+      "tts": "شوي شوي",
+      "english": "Little by little / Slowly",
+      "tip": "Perfect follow-up to 'I'm learning Kuwaiti'!",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p83",
+      "day": 21,
+      "week": 3,
+      "cat": "family",
+      "badge": "Compliment",
+      "phonetic": "il-kuwait wāyid ḥilwa",
+      "arabic": "الكويت وايد حلوة",
+      "tts": "الكويت وايد حلوة",
+      "english": "Kuwait is really lovely",
+      "tip": "Always a crowd-pleaser with Kuwaiti hosts.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p84",
+      "day": 21,
+      "week": 3,
+      "cat": "family",
+      "badge": "Essential",
+      "phonetic": "inshāʾAllah",
+      "arabic": "إن شاء الله",
+      "tts": "إن شاء الله",
+      "english": "God willing / Hopefully",
+      "tip": "Used whenever mentioning any future plan.",
+      "topic": "family_diwaniya"
+    },
+    {
+      "id": "p85",
+      "day": 22,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Power Verbs",
+      "phonetic": "ashūf / agūl",
+      "arabic": "أشوف، أقول",
+      "tts": "أشوف، أقول",
+      "english": "I see / I say",
+      "tip": "Notice qaf → g in agūl (I say).",
+      "topic": "phonology_g_ch"
+    },
+    {
+      "id": "p86",
+      "day": 22,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Power Verbs",
+      "phonetic": "asawwī",
+      "arabic": "أسوّي",
+      "tts": "أسوّي",
+      "english": "I do / I make",
+      "tip": "e.g., asawwī gahwa (I make coffee).",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p87",
+      "day": 22,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Power Verbs",
+      "phonetic": "ākil / ashrab",
+      "arabic": "آكل، أشرب",
+      "tts": "آكل، أشرب",
+      "english": "I eat / I drink",
+      "tip": "Add gāʿid before them for 'right now': gāʿid ākil!",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p88",
+      "day": 22,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Power Verbs",
+      "phonetic": "arūḥ / ayī",
+      "arabic": "أروح، أيي",
+      "tts": "أروح، أيي",
+      "english": "I go / I come",
+      "tip": "Classic Kuwaiti j → y shift in ayī (I come)!",
+      "topic": "phonology_g_ch"
+    },
+    {
+      "id": "p89",
+      "day": 23,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Kuwaiti Verbs",
+      "phonetic": "adish / aṭlaʿ",
+      "arabic": "أدش، أطلع",
+      "tts": "أدش، أطلع",
+      "english": "I enter / I go out",
+      "tip": "dish (enter) is unmistakably Kuwaiti/Gulf!",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p90",
+      "day": 23,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Power Verbs",
+      "phonetic": "ākhidh / aʿṭī",
+      "arabic": "آخذ، أعطي",
+      "tts": "آخذ، أعطي",
+      "english": "I take / I give",
+      "tip": "Super high-frequency daily verb pair.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p91",
+      "day": 23,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Kuwaiti Verbs",
+      "phonetic": "anṭir / inṭirī",
+      "arabic": "أنطر، أنطري",
+      "tts": "أنطر، أنطري",
+      "english": "I wait / Wait! (to a woman)",
+      "tip": "To a man: inṭir! Much more Kuwaiti than intaẓir.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p92",
+      "day": 23,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Power Verbs",
+      "phonetic": "asūg",
+      "arabic": "أسوق",
+      "tts": "أسوق",
+      "english": "I drive",
+      "tip": "e.g., gāʿid asūg il-ḥīn (I'm driving right now)!",
+      "topic": "phonology_g_ch"
+    },
+    {
+      "id": "p93",
+      "day": 24,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Kuwaiti Glue",
+      "phonetic": "yaʿni",
+      "arabic": "يعني",
+      "tts": "يعني",
+      "english": "I mean / Like / Sort of",
+      "tip": "The #1 conversational filler across Kuwait.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p94",
+      "day": 24,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Kuwaiti Glue",
+      "phonetic": "tara",
+      "arabic": "ترى",
+      "tts": "ترى",
+      "english": "By the way / Just so you know",
+      "tip": "e.g., tara ana b-il-jim (FYI I'm at the gym).",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p95",
+      "day": 24,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Kuwaiti Glue",
+      "phonetic": "chidhī",
+      "arabic": "جذي",
+      "tts": "جذي",
+      "english": "Like this / So",
+      "tip": "One of the most recognizable Kuwaiti words in the Arab world!",
+      "topic": "phonology_g_ch"
+    },
+    {
+      "id": "p96",
+      "day": 24,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Kuwaiti Glue",
+      "phonetic": "ṣij wallah?",
+      "arabic": "صج والله؟",
+      "tts": "صج والله؟",
+      "english": "Really?! Honestly?!",
+      "tip": "Kuwaiti for 'true/really?' — use when reacting to her stories!",
+      "topic": "phonology_g_ch"
+    },
+    {
+      "id": "p97",
+      "day": 25,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Numbers",
+      "phonetic": "wāḥid, ithnēn, thalātha, arbaʿa, khamsa",
+      "arabic": "واحد، اثنين، ثلاثة، أربعة، خمسة",
+      "tts": "واحد، اثنين، ثلاثة، أربعة، خمسة",
+      "english": "1, 2, 3, 4, 5",
+      "tip": "Notice Kuwaiti keeps the clear 'th' sound in ithnēn and thalātha.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p98",
+      "day": 25,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Shopping",
+      "phonetic": "b-cham hādha?",
+      "arabic": "بجم هذا؟",
+      "tts": "بجم هذا؟",
+      "english": "How much is this?",
+      "tip": "Classic kaf → ch in cham (how much).",
+      "topic": "phonology_g_ch"
+    },
+    {
+      "id": "p99",
+      "day": 25,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Cafés",
+      "phonetic": "law samaḥt, il-ḥisāb",
+      "arabic": "لو سمحت، الحساب",
+      "tts": "لو سمحت، الحساب",
+      "english": "Excuse me, the bill please",
+      "tip": "To a female server: law samaḥti, il-ḥisāb.",
+      "topic": "gf_social"
+    },
+    {
+      "id": "p100",
+      "day": 25,
+      "week": 4,
+      "cat": "survival",
+      "badge": "Money",
+      "phonetic": "dīnār / nuṣ dīnār",
+      "arabic": "دينار، نص دينار",
+      "tts": "دينار، نص دينار",
+      "english": "1 Kuwaiti Dinar / Half a Dinar",
+      "tip": "1 KD = 1,000 fils; half a dinar is nuṣ dīnār (500 fils).",
+      "topic": "gender_ich"
+    },
+    {
+      "id": "p101",
+      "day": 26,
+      "week": 4,
+      "cat": "work",
+      "badge": "Career",
+      "phonetic": "ana muhandis",
+      "arabic": "أنا مهندس",
+      "tts": "أنا مهندس",
+      "english": "I'm an engineer",
+      "tip": "Great when her family asks what you do for a living!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p102",
+      "day": 26,
+      "week": 4,
+      "cat": "work",
+      "badge": "Automation",
+      "phonetic": "ashtaghil b-il-automation",
+      "arabic": "أشتغل بالأتمتة والأوتوميشن",
+      "tts": "أشتغل بالأوتوميشن",
+      "english": "I work in automation",
+      "tip": "Kuwaiti engineers naturally say automation (or formal atmata).",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p103",
+      "day": 26,
+      "week": 4,
+      "cat": "work",
+      "badge": "Dairy Industry",
+      "phonetic": "shighlī b-maṣāniʿ il-albān",
+      "arabic": "شغلي بمصانع الألبان",
+      "tts": "شغلي بمصانع الألبان",
+      "english": "My work is in dairy factories",
+      "tip": "maṣnaʿ (pl. maṣāniʿ) = factory; il-albān = dairy!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p104",
+      "day": 26,
+      "week": 4,
+      "cat": "work",
+      "badge": "Process Control",
+      "phonetic": "niẓām it-taḥakkum",
+      "arabic": "نظام التحكم",
+      "tts": "نظام التحكم",
+      "english": "Control system / Process control",
+      "tip": "niẓām = system; taḥakkum = control.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p105",
+      "day": 27,
+      "week": 4,
+      "cat": "work",
+      "badge": "Dairy Industry",
+      "phonetic": "maṣnaʿ albān w-ḥalīb",
+      "arabic": "مصنع ألبان وحليب",
+      "tts": "مصنع ألبان وحليب",
+      "english": "Dairy and milk factory",
+      "tip": "Think Kuwait's famous KDD (Kuwait Danish Dairy)!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p106",
+      "day": 27,
+      "week": 4,
+      "cat": "work",
+      "badge": "Process Control",
+      "phonetic": "khuṭūṭ il-intāj",
+      "arabic": "خطوط الإنتاج",
+      "tts": "خطوط الإنتاج",
+      "english": "Production lines",
+      "tip": "khuṭūṭ = lines; intāj = production.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p107",
+      "day": 27,
+      "week": 4,
+      "cat": "work",
+      "badge": "Quality",
+      "phonetic": "il-jawda w-is-salāma",
+      "arabic": "الجودة والسلامة",
+      "tts": "الجودة والسلامة",
+      "english": "Quality and safety",
+      "tip": "Two words every dairy & process plant director respects.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p108",
+      "day": 27,
+      "week": 4,
+      "cat": "work",
+      "badge": "Plant Floor",
+      "phonetic": "il-makīna shaghghāla tamām",
+      "arabic": "المكينة شغّالة تمام",
+      "tts": "المكينة شغّالة تمام",
+      "english": "The machine is running great",
+      "tip": "makīna = machine; shaghghāla = running/working.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p109",
+      "day": 28,
+      "week": 4,
+      "cat": "work",
+      "badge": "Business",
+      "phonetic": "ʿindī ijtimāʿ il-yōm",
+      "arabic": "عندي اجتماع اليوم",
+      "tts": "عندي اجتماع اليوم",
+      "english": "I have a meeting today",
+      "tip": "Use at work or when updating your girlfriend on your day.",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p110",
+      "day": 28,
+      "week": 4,
+      "cat": "work",
+      "badge": "Troubleshooting",
+      "phonetic": "aku mushkila b-is-system",
+      "arabic": "أكو مشكلة بالسيستم",
+      "tts": "أكو مشكلة بالسيستم",
+      "english": "There's an issue in the system",
+      "tip": "Authentic Kuwaiti workplace code-switching!",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p111",
+      "day": 28,
+      "week": 4,
+      "cat": "work",
+      "badge": "Troubleshooting",
+      "phonetic": "nlāgī ḥall b-surʿa",
+      "arabic": "نلاقي حل بسرعة",
+      "tts": "نلاقي حل بسرعة",
+      "english": "We'll find a solution fast",
+      "tip": "ḥall = solution; qaf → g in nlāgī (we find).",
+      "topic": "lifestyle_work"
+    },
+    {
+      "id": "p112",
+      "day": 28,
+      "week": 4,
+      "cat": "work",
+      "badge": "Networking",
+      "phonetic": "khōsh mashrūʿ, Allah ywaffigkum",
+      "arabic": "خوش مشروع، الله يوفقكم",
+      "tts": "خوش مشروع، الله يوفقكم",
+      "english": "Great project, may God grant you success!",
+      "tip": "Warm, respected Kuwaiti business closing phrase.",
+      "topic": "lifestyle_work"
+    }
   ],
   "dialogues": [
     {
@@ -155,9 +1500,30 @@
       "title": "Dialogue 1: Morning Text or Call",
       "context": "Warm morning check-in with your girlfriend",
       "lines": [
-        { "clipId": "d1_1", "speaker": "You", "gender": "M", "phonetic": "ṣabāḥ il-khēr! shlōnich?", "arabic": "صباح الخير! شلونج؟", "english": "Good morning! How are you?" },
-        { "clipId": "d1_2", "speaker": "Girlfriend", "gender": "F", "phonetic": "ṣabāḥ in-nūr! zēna il-ḥamdulillāh. inta shlōnak?", "arabic": "صباح النور! زينة الحمد لله. إنت شلونك؟", "english": "Good morning! Good praise God. How are you?" },
-        { "clipId": "d1_3", "speaker": "You", "gender": "M", "phonetic": "zēn il-ḥamdulillāh. walahān ʿalēch! sh-tsawwīn il-ḥīn?", "arabic": "زين الحمد لله. ولهان عليج! شتسوّين الحين؟", "english": "Good praise God. I miss you! What are you doing right now?" }
+        {
+          "clipId": "d1_1",
+          "speaker": "You",
+          "gender": "M",
+          "phonetic": "ṣabāḥ il-khēr! shlōnich?",
+          "arabic": "صباح الخير! شلونج؟",
+          "english": "Good morning! How are you?"
+        },
+        {
+          "clipId": "d1_2",
+          "speaker": "Girlfriend",
+          "gender": "F",
+          "phonetic": "ṣabāḥ in-nūr! zēna il-ḥamdulillāh. inta shlōnak?",
+          "arabic": "صباح النور! زينة الحمد لله. إنت شلونك؟",
+          "english": "Good morning! Good praise God. How are you?"
+        },
+        {
+          "clipId": "d1_3",
+          "speaker": "You",
+          "gender": "M",
+          "phonetic": "zēn il-ḥamdulillāh. walahān ʿalēch! sh-tsawwīn il-ḥīn?",
+          "arabic": "زين الحمد لله. ولهان عليج! شتسوّين الحين؟",
+          "english": "Good praise God. I miss you! What are you doing right now?"
+        }
       ]
     },
     {
@@ -166,10 +1532,38 @@
       "title": "Dialogue 2: Gym, Skating & Coffee Plans",
       "context": "Telling her your workout plans and inviting her for coffee",
       "lines": [
-        { "clipId": "d2_1", "speaker": "Girlfriend", "gender": "F", "phonetic": "shaku māku?", "arabic": "شكو ماكو؟", "english": "What's up?" },
-        { "clipId": "d2_2", "speaker": "You", "gender": "M", "phonetic": "māku shay. ba-rūḥ il-jim il-ḥīn, w-baʿdēn tabīn gahwa?", "arabic": "ماكو شي. بروح الجيم الحين، وبعدين تبين قهوة؟", "english": "Nothing much. I'm going to the gym now, and later do you want coffee?" },
-        { "clipId": "d2_3", "speaker": "Girlfriend", "gender": "F", "phonetic": "ī, khōsh fikra!", "arabic": "إي، خوش فكرة!", "english": "Yes, great idea!" },
-        { "clipId": "d2_4", "speaker": "You", "gender": "M", "phonetic": "tamām! ashūfich baʿdēn. dīrī bālich!", "arabic": "تمام! أشوفج بعدين. ديري بالج!", "english": "Awesome! See you later. Take care!" }
+        {
+          "clipId": "d2_1",
+          "speaker": "Girlfriend",
+          "gender": "F",
+          "phonetic": "shaku māku?",
+          "arabic": "شكو ماكو؟",
+          "english": "What's up?"
+        },
+        {
+          "clipId": "d2_2",
+          "speaker": "You",
+          "gender": "M",
+          "phonetic": "māku shay. ba-rūḥ il-jim il-ḥīn, w-baʿdēn tabīn gahwa?",
+          "arabic": "ماكو شي. بروح الجيم الحين، وبعدين تبين قهوة؟",
+          "english": "Nothing much. I'm going to the gym now, and later do you want coffee?"
+        },
+        {
+          "clipId": "d2_3",
+          "speaker": "Girlfriend",
+          "gender": "F",
+          "phonetic": "ī, khōsh fikra!",
+          "arabic": "إي، خوش فكرة!",
+          "english": "Yes, great idea!"
+        },
+        {
+          "clipId": "d2_4",
+          "speaker": "You",
+          "gender": "M",
+          "phonetic": "tamām! ashūfich baʿdēn. dīrī bālich!",
+          "arabic": "تمام! أشوفج بعدين. ديري بالج!",
+          "english": "Awesome! See you later. Take care!"
+        }
       ]
     },
     {
@@ -178,11 +1572,46 @@
       "title": "Dialogue 3: Meeting Her Parents for Dinner",
       "context": "Making an unforgettable first impression with her Kuwaiti family",
       "lines": [
-        { "clipId": "d3_1", "speaker": "You", "gender": "M", "phonetic": "as-salāmu ʿalaykum! gawwākum Allah, ʿammī w-khāltī.", "arabic": "السلام عليكم! قوّاكم الله، عمي وخالتي.", "english": "Peace be upon you! May God give you strength, Uncle and Auntie." },
-        { "clipId": "d3_2", "speaker": "Her Mom", "gender": "F", "phonetic": "wa ʿalaykum is-salām! ḥayyāk Allah, il-bēt bētak!", "arabic": "وعليكم السلام! حياك الله، البيت بيتك!", "english": "And upon you peace! Welcome, make yourself at home!" },
-        { "clipId": "d3_3", "speaker": "You", "gender": "M", "phonetic": "Allah yḥayyīch! tislam īdich ya khāltī, il-akil wāyid ladhīdh!", "arabic": "الله يحييج! تسلم إيدج يا خالتي، الأكل وايد لذيذ!", "english": "May God keep you well! Bless your hands Auntie, the food is really delicious!" },
-        { "clipId": "d3_4", "speaker": "Her Mom", "gender": "F", "phonetic": "b-il-ʿāfya! mā shāʾAllah titkallam kuwaitī!", "arabic": "بالعافية! ما شاء الله تتكلّم كويتي!", "english": "Bon appétit! Mashallah you speak Kuwaiti!" },
-        { "clipId": "d3_5", "speaker": "You", "gender": "M", "phonetic": "ana atʿallam kuwaitī shway shway. inʿam Allah ʿalēkum!", "arabic": "أنا أتعلّم كويتي شوي شوي. أنعم الله عليكم!", "english": "I'm learning Kuwaiti little by little. May God bless you for this meal!" }
+        {
+          "clipId": "d3_1",
+          "speaker": "You",
+          "gender": "M",
+          "phonetic": "as-salāmu ʿalaykum! gawwākum Allah, ʿammī w-khāltī.",
+          "arabic": "السلام عليكم! قوّاكم الله، عمي وخالتي.",
+          "english": "Peace be upon you! May God give you strength, Uncle and Auntie."
+        },
+        {
+          "clipId": "d3_2",
+          "speaker": "Her Mom",
+          "gender": "F",
+          "phonetic": "wa ʿalaykum is-salām! ḥayyāk Allah, il-bēt bētak!",
+          "arabic": "وعليكم السلام! حياك الله، البيت بيتك!",
+          "english": "And upon you peace! Welcome, make yourself at home!"
+        },
+        {
+          "clipId": "d3_3",
+          "speaker": "You",
+          "gender": "M",
+          "phonetic": "Allah yḥayyīch! tislam īdich ya khāltī, il-akil wāyid ladhīdh!",
+          "arabic": "الله يحييج! تسلم إيدج يا خالتي، الأكل وايد لذيذ!",
+          "english": "May God keep you well! Bless your hands Auntie, the food is really delicious!"
+        },
+        {
+          "clipId": "d3_4",
+          "speaker": "Her Mom",
+          "gender": "F",
+          "phonetic": "b-il-ʿāfya! mā shāʾAllah titkallam kuwaitī!",
+          "arabic": "بالعافية! ما شاء الله تتكلّم كويتي!",
+          "english": "Bon appétit! Mashallah you speak Kuwaiti!"
+        },
+        {
+          "clipId": "d3_5",
+          "speaker": "You",
+          "gender": "M",
+          "phonetic": "ana atʿallam kuwaitī shway shway. inʿam Allah ʿalēkum!",
+          "arabic": "أنا أتعلّم كويتي شوي شوي. أنعم الله عليكم!",
+          "english": "I'm learning Kuwaiti little by little. May God bless you for this meal!"
+        }
       ]
     },
     {
@@ -191,10 +1620,410 @@
       "title": "Dialogue 4: Talking About Your Dairy Automation Work",
       "context": "Explaining your career naturally to her family or a Kuwaiti colleague",
       "lines": [
-        { "clipId": "d4_1", "speaker": "Host", "gender": "M", "phonetic": "shinu shighlak? wēn tishtaghil?", "arabic": "شنو شغلك؟ وين تشتغل؟", "english": "What's your work? Where do you work?" },
-        { "clipId": "d4_2", "speaker": "You", "gender": "M", "phonetic": "ana muhandis, ashtaghil b-il-automation w-niẓām it-taḥakkum b-maṣāniʿ il-albān.", "arabic": "أنا مهندس، أشتغل بالأوتوميشن ونظام التحكم بمصانع الألبان.", "english": "I'm an engineer—I work in automation and process control for dairy factories." },
-        { "clipId": "d4_3", "speaker": "Host", "gender": "M", "phonetic": "mā shāʾAllah! khōsh shighil. Allah ywaffigak!", "arabic": "ما شاء الله! خوش شغل. الله يوفقك!", "english": "Mashallah! Awesome work. May God grant you success!" }
+        {
+          "clipId": "d4_1",
+          "speaker": "Host",
+          "gender": "M",
+          "phonetic": "shinu shighlak? wēn tishtaghil?",
+          "arabic": "شنو شغلك؟ وين تشتغل؟",
+          "english": "What's your work? Where do you work?"
+        },
+        {
+          "clipId": "d4_2",
+          "speaker": "You",
+          "gender": "M",
+          "phonetic": "ana muhandis, ashtaghil b-il-automation w-niẓām it-taḥakkum b-maṣāniʿ il-albān.",
+          "arabic": "أنا مهندس، أشتغل بالأوتوميشن ونظام التحكم بمصانع الألبان.",
+          "english": "I'm an engineer—I work in automation and process control for dairy factories."
+        },
+        {
+          "clipId": "d4_3",
+          "speaker": "Host",
+          "gender": "M",
+          "phonetic": "mā shāʾAllah! khōsh shighil. Allah ywaffigak!",
+          "arabic": "ما شاء الله! خوش شغل. الله يوفقك!",
+          "english": "Mashallah! Awesome work. May God grant you success!"
+        }
       ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "gender_ich",
+      "label": "Feminine -ich vs. -ak",
+      "tip": "Remember: to your girlfriend use -ich (shlōnich, dīrī bālich, ʿindich); to a guy use -ak (shlōnak, dīr bālak)."
+    },
+    {
+      "id": "phonology_g_ch",
+      "label": "Kuwaiti Sounds (g / ch / y)",
+      "tip": "Qaf becomes hard g (gahwa, wagt, agūl), kaf softens to ch (bāchir, b-cham), and j often becomes y (ayī, yōʿān, rīl)."
+    },
+    {
+      "id": "negation_ma_mu",
+      "label": "Negation (mā vs. mū)",
+      "tip": "Use mā before verbs (mā adrī, mā abī, mā ṭiḥt) and mū before nouns/adjectives (mū mushkila, mū il-ḥīn)."
+    },
+    {
+      "id": "gf_social",
+      "label": "Girlfriend & Social Glue",
+      "tip": "Use warm Kuwaiti social glue daily: hala wallah, wāyid, khōsh, mīkhālif, yaʿni, tara, ʿādi."
+    },
+    {
+      "id": "family_diwaniya",
+      "label": "Family & Diwaniya Etiquette",
+      "tip": "Address elders as ʿammī / khāltī, praise meals with tislam īdkum & inʿam Allah ʿalēkum, and shake the finjān gently to stop refills."
+    },
+    {
+      "id": "lifestyle_work",
+      "label": "Gym, Skating & Dairy Automation",
+      "tip": "Blend English tech & sport terms naturally inside Kuwaiti verb frames: ba-rūḥ il-jim, alʿab skēt, ashtaghil b-il-automation."
+    }
+  ],
+  "videos": [
+    {
+      "id": "v1",
+      "week": 1,
+      "youtubeId": "I1xdNiAssfY",
+      "title": "Sunsets in Kuwait — Asking Questions in Kuwaiti",
+      "channel": "Sunsets in Kuwait",
+      "type": "Guided Lesson",
+      "duration": "~8 min",
+      "spotWords": [
+        "shinu",
+        "wēn",
+        "shlōn",
+        "lēsh",
+        "mita"
+      ],
+      "why": "Crystal-clear beginner breakdown of authentic Kuwaiti question words—perfect alongside Week 1."
+    },
+    {
+      "id": "v2",
+      "week": 1,
+      "youtubeId": "in8P2-_y7ig",
+      "title": "Kuwaiti Arabic Dialect — How Does It Sound?",
+      "channel": "Alninio",
+      "type": "Dialect Breakdown",
+      "duration": "~10 min",
+      "spotWords": [
+        "wāyid",
+        "zēn",
+        "khōsh",
+        "shaku māku"
+      ],
+      "why": "Fun, native-paced ear training on what makes Kuwaiti sound distinctly Kuwaiti."
+    },
+    {
+      "id": "v3",
+      "week": 2,
+      "youtubeId": "LzD07m0BUmk",
+      "title": "Kuwaiti Verbs & Everyday Phrases (Podcast 2)",
+      "channel": "Sunsets in Kuwait",
+      "type": "Guided Lesson",
+      "duration": "~25 min (watch 5 min/day)",
+      "spotWords": [
+        "abī",
+        "arūḥ",
+        "ashūf",
+        "asawwī"
+      ],
+      "why": "Reinforces Week 2 & Week 4 action verbs with natural repetition."
+    },
+    {
+      "id": "v4",
+      "week": 3,
+      "youtubeId": "Q1-wOiTGg9Y",
+      "title": "Greeting With Confidence in Kuwaiti Arabic",
+      "channel": "Kuwaiti Simplified",
+      "type": "Culture & Politeness",
+      "duration": "~5 min",
+      "spotWords": [
+        "shlōnkum",
+        "il-ḥamdulillāh",
+        "yaʿṭīk il-ʿāfya"
+      ],
+      "why": "Essential cultural rhythm right before meeting her Kuwaiti family."
+    },
+    {
+      "id": "v5",
+      "week": 4,
+      "youtubeId": "-9W1W3qXnUk",
+      "title": "The Exchange (الصفقة) — Official Kuwaiti Drama Trailer",
+      "channel": "Netflix",
+      "type": "TV Immersion",
+      "duration": "2 min",
+      "spotWords": [
+        "bāchir",
+        "inshāʾAllah",
+        "wāyid",
+        "shinu"
+      ],
+      "why": "Real cinematic Kuwaiti speech—great teaser to watch with your girlfriend!"
+    },
+    {
+      "id": "v6",
+      "week": 4,
+      "youtubeId": "0z9RhzzpVBY",
+      "title": "Bidoon Waraq #110 — Sports Stories in Natural Kuwaiti",
+      "channel": "بودكاست بدون ورق",
+      "type": "Native Podcast",
+      "duration": "Watch 5-min chunks",
+      "spotWords": [
+        "yaʿni",
+        "gāʿid",
+        "ḥayyāk",
+        "khalāṣ"
+      ],
+      "why": "Kuwait's #1 conversational podcast—listen 5 min at a time just to catch rhythm and fillers."
+    }
+  ],
+  "shows": [
+    {
+      "title": "The Exchange (الصفقة)",
+      "platform": "Netflix (2 Seasons)",
+      "level": "All Levels (with EN subs)",
+      "vibe": "1980s Kuwait Stock Exchange drama. Watch in original Kuwaiti audio (never dubbed!) with your girlfriend."
+    },
+    {
+      "title": "The Cage (القفص)",
+      "platform": "Netflix",
+      "level": "Beginner–Intermediate",
+      "vibe": "8-episode Kuwaiti relationship dramedy—packed with modern everyday couple banter and -ak/-ich speech."
+    },
+    {
+      "title": "Darb Al-Zalaq (درب الزلق)",
+      "platform": "YouTube / Shahid",
+      "level": "Cultural Classic",
+      "vibe": "Kuwait's legendary comedy classic. Recognizing even 1 scene or quote wins huge smiles from her family!"
+    },
+    {
+      "title": "Khalti Qumasha (خالتي قماشة)",
+      "platform": "YouTube / Shahid",
+      "level": "Cultural Classic",
+      "vibe": "Beloved Kuwaiti household comedy about family life and a fierce mother-in-law—pure Kuwaiti wit."
+    },
+    {
+      "title": "Zowarat Al-Khamis (زوارة الخميس)",
+      "platform": "Shahid / YouTube clips",
+      "level": "Intermediate",
+      "vibe": "Modern Kuwaiti family drama centered on Thursday family gatherings—goldmine for family dinner phrases."
+    },
+    {
+      "title": "The Bamboo Stalk (ساق البامبو)",
+      "platform": "Shahid / Streaming",
+      "level": "Intermediate",
+      "vibe": "Critically acclaimed Kuwaiti family drama based on Saud Alsanousi's award-winning novel."
+    }
+  ],
+  "news": [
+    {
+      "title": "Al-Qabas (القبس)",
+      "url": "https://www.alqabas.com/",
+      "dialect": "MSA articles + Kuwaiti video interviews",
+      "tip": "Watch their YouTube street interviews—everyday Kuwaitis speak naturally on local topics."
+    },
+    {
+      "title": "ATV Kuwait (@atvkw)",
+      "url": "https://www.youtube.com/@atvkw",
+      "dialect": "Everyday & Educated Kuwaiti",
+      "tip": "Lively Kuwaiti talk shows, sports, and current affairs panels in authentic dialect."
+    },
+    {
+      "title": "Kuwait TV (KTV1 / تلفزيون الكويت)",
+      "url": "https://www.youtube.com/results?search_query=%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86+%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA",
+      "dialect": "MSA news + Educated Kuwaiti guests",
+      "tip": "Great for Phase 3–4 when bridging into formal Kuwaiti business & industrial news."
+    },
+    {
+      "title": "Kuwait Times (English Bridge)",
+      "url": "https://kuwaittimes.com/",
+      "dialect": "English companion",
+      "tip": "Read a 1-minute Kuwait headline in English first, then watch the same story on Al-Qabas so you already know the context!"
+    }
+  ],
+  "genderSprint": [
+    {
+      "prompt": "Ask your GIRLFRIEND: How are you?",
+      "target": "F",
+      "correct": "shlōnich?",
+      "wrong": "shlōnak?",
+      "clipId": "p02",
+      "topic": "gender_ich"
+    },
+    {
+      "prompt": "Ask her DAD / BROTHER: How are you?",
+      "target": "M",
+      "correct": "shlōnak?",
+      "wrong": "shlōnich?",
+      "clipId": "d1_2",
+      "topic": "gender_ich"
+    },
+    {
+      "prompt": "Tell your GIRLFRIEND: Take care!",
+      "target": "F",
+      "correct": "dīrī bālich",
+      "wrong": "dīr bālak",
+      "clipId": "p11",
+      "topic": "gender_ich"
+    },
+    {
+      "prompt": "Tell her BROTHER: Take care!",
+      "target": "M",
+      "correct": "dīr bālak",
+      "wrong": "dīrī bālich",
+      "clipId": "p11",
+      "topic": "gender_ich"
+    },
+    {
+      "prompt": "Tell your GIRLFRIEND: I miss you!",
+      "target": "F",
+      "correct": "walahān ʿalēch",
+      "wrong": "walahān ʿalēk",
+      "clipId": "p04",
+      "topic": "gender_ich"
+    },
+    {
+      "prompt": "Thank her MOM for dinner: Bless your hands!",
+      "target": "F",
+      "correct": "tislam īdich",
+      "wrong": "tislam īdak",
+      "clipId": "p10",
+      "topic": "gender_ich"
+    },
+    {
+      "prompt": "Ask your GIRLFRIEND: Do you have time today?",
+      "target": "F",
+      "correct": "ʿindich wagt il-yōm?",
+      "wrong": "ʿindak wagt il-yōm?",
+      "clipId": "p34",
+      "topic": "gender_ich"
+    },
+    {
+      "prompt": "Ask your GIRLFRIEND: Do you want coffee?",
+      "target": "F",
+      "correct": "tabīn gahwa?",
+      "wrong": "tabī gahwa?",
+      "clipId": "p08",
+      "topic": "gender_ich"
+    },
+    {
+      "prompt": "Tell your GIRLFRIEND: See you later!",
+      "target": "F",
+      "correct": "ashūfich baʿdēn",
+      "wrong": "ashūfak baʿdēn",
+      "clipId": "p28",
+      "topic": "gender_ich"
+    },
+    {
+      "prompt": "Thank your GIRLFRIEND: May God give you wellness!",
+      "target": "F",
+      "correct": "yaʿṭīch il-ʿāfya",
+      "wrong": "yaʿṭīk il-ʿāfya",
+      "clipId": "p09",
+      "topic": "gender_ich"
+    }
+  ],
+  "chunkBuilder": [
+    {
+      "english": "I'm going to the gym now",
+      "chunks": [
+        "ba-rūḥ",
+        "il-jim",
+        "il-ḥīn"
+      ],
+      "clipId": "p25",
+      "topic": "lifestyle_work"
+    },
+    {
+      "english": "Do you want coffee? (to girlfriend)",
+      "chunks": [
+        "tabīn",
+        "gahwa?"
+      ],
+      "clipId": "p08",
+      "topic": "gender_ich"
+    },
+    {
+      "english": "I'm going skating",
+      "chunks": [
+        "ba-rūḥ",
+        "alʿab",
+        "skēt"
+      ],
+      "clipId": "p27",
+      "topic": "lifestyle_work"
+    },
+    {
+      "english": "The food is really delicious!",
+      "chunks": [
+        "il-akil",
+        "wāyid",
+        "ladhīdh"
+      ],
+      "clipId": "p74",
+      "topic": "family_diwaniya"
+    },
+    {
+      "english": "I'm learning Kuwaiti little by little",
+      "chunks": [
+        "ana",
+        "atʿallam",
+        "kuwaitī",
+        "shway shway"
+      ],
+      "clipId": "p81",
+      "topic": "family_diwaniya"
+    },
+    {
+      "english": "Today is leg day",
+      "chunks": [
+        "il-yōm",
+        "tamrīn",
+        "rīl"
+      ],
+      "clipId": "p37",
+      "topic": "lifestyle_work"
+    },
+    {
+      "english": "My work is in dairy factories",
+      "chunks": [
+        "shighlī",
+        "b-maṣāniʿ",
+        "il-albān"
+      ],
+      "clipId": "p103",
+      "topic": "lifestyle_work"
+    },
+    {
+      "english": "There's an issue in the system",
+      "chunks": [
+        "aku",
+        "mushkila",
+        "b-is-system"
+      ],
+      "clipId": "p110",
+      "topic": "lifestyle_work"
+    },
+    {
+      "english": "I didn't fall, thank God!",
+      "chunks": [
+        "mā",
+        "ṭiḥt,",
+        "il-ḥamdulillāh"
+      ],
+      "clipId": "p52",
+      "topic": "negation_ma_mu"
+    },
+    {
+      "english": "Great project, may God grant you success!",
+      "chunks": [
+        "khōsh",
+        "mashrūʿ,",
+        "Allah",
+        "ywaffigkum"
+      ],
+      "clipId": "p112",
+      "topic": "lifestyle_work"
     }
   ]
 }
