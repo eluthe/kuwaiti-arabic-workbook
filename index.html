@@ -196,6 +196,7 @@
           <select id="srs-mode" onchange="renderTodayCard()"
             class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
             <option value="speak">Speaking: English → Kuwaiti</option>
+            <option value="listen">Listening: Kuwaiti Audio → English</option>
             <option value="recognize">Recognition: Kuwaiti → English</option>
           </select>
           <span id="queue-badge" class="text-xs font-mono text-[var(--muted-foreground)]">Loading...</span>
@@ -263,9 +264,9 @@
           <div class="text-xs text-[var(--muted-foreground)]">Master Woman vs. Man endings</div>
         </button>
         <button type="button" onclick="launchGame('match')" class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-3.5 text-left space-y-1 cursor-pointer transition">
-          <div class="text-xs font-bold text-[var(--primary)]">Game 2 · Speed</div>
+          <div class="text-xs font-bold text-[var(--primary)]">Game 2 · Ear &amp; Speed</div>
           <div class="text-sm font-bold text-[var(--foreground)]">Kuwaiti Match Sprint</div>
-          <div class="text-xs text-[var(--muted-foreground)]">Fast meaning &amp; phonetic recall</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Hear native audio &amp; match meaning</div>
         </button>
         <button type="button" onclick="launchGame('chunks')" class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-3.5 text-left space-y-1 cursor-pointer transition">
           <div class="text-xs font-bold text-[var(--primary)]">Game 3 · Grammar</div>
@@ -317,7 +318,7 @@
     <!-- TAB 4: DIALOGUES -->
     <section id="tab-dialogues" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3">
-        <p class="text-xs text-[var(--muted-foreground)]">Read each realistic Kuwaiti dialogue aloud to build rhythm and conversational muscle memory.</p>
+        <p class="text-xs text-[var(--muted-foreground)]">Tap <strong>Play Conversation</strong> to hear realistic two-speaker Kuwaiti audio, or tap any line to shadow at normal or 0.72× slow speed.</p>
         <label class="flex items-center gap-2 text-xs font-medium cursor-pointer shrink-0">
           <input id="hide-english-toggle" type="checkbox" onchange="renderDialogues()" class="accent-[var(--primary)] w-3.5 h-3.5" />
           <span>Hide English</span>
@@ -527,6 +528,78 @@
       return `https://forvo.com/search/${encodeURIComponent(firstWord)}/afb/`;
     }
 
+    const AUDIO_VERSION = "hamsa7";
+    let activeAudio = null;
+    let dialogueSeqToken = 0;
+
+    function clearPlayingHighlights() {
+      document.querySelectorAll(".audio-playing-ring").forEach(el => {
+        el.classList.remove("audio-playing-ring", "ring-2", "ring-[var(--primary)]");
+      });
+    }
+
+    function stopAudioPlayback() {
+      dialogueSeqToken += 1;
+      if (activeAudio) {
+        try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
+        activeAudio = null;
+      }
+      clearPlayingHighlights();
+    }
+
+    function playKuwaitiAudio(clipId, rate = 1.0, highlightElId = null) {
+      stopAudioPlayback();
+      const audio = new Audio(`audio/${encodeURIComponent(clipId)}.mp3?v=${AUDIO_VERSION}`);
+      audio.playbackRate = rate;
+      if ("preservesPitch" in audio) audio.preservesPitch = true;
+      activeAudio = audio;
+      if (highlightElId) {
+        const el = document.getElementById(highlightElId);
+        if (el) el.classList.add("audio-playing-ring", "ring-2", "ring-[var(--primary)]");
+      }
+      const cleanup = () => {
+        if (activeAudio === audio) activeAudio = null;
+        if (highlightElId) {
+          const el = document.getElementById(highlightElId);
+          if (el) el.classList.remove("audio-playing-ring", "ring-2", "ring-[var(--primary)]");
+        }
+      };
+      audio.addEventListener("ended", cleanup);
+      audio.addEventListener("error", cleanup);
+      audio.play().catch(() => cleanup());
+    }
+
+    async function playDialogueSequence(dlgId, rate = 1.0) {
+      if (!CURRICULUM) return;
+      const dlg = (CURRICULUM.dialogues || []).find(d => d.id === dlgId);
+      if (!dlg) return;
+      stopAudioPlayback();
+      const myToken = dialogueSeqToken;
+      for (let i = 0; i < dlg.lines.length; i++) {
+        if (myToken !== dialogueSeqToken) return;
+        const clipId = `${dlgId}_${i + 1}`;
+        const rowId = `dlg-row-${clipId}`;
+        clearPlayingHighlights();
+        const row = document.getElementById(rowId);
+        if (row) row.classList.add("audio-playing-ring", "ring-2", "ring-[var(--primary)]");
+        await new Promise((resolve) => {
+          const audio = new Audio(`audio/${encodeURIComponent(clipId)}.mp3?v=${AUDIO_VERSION}`);
+          audio.playbackRate = rate;
+          if ("preservesPitch" in audio) audio.preservesPitch = true;
+          activeAudio = audio;
+          const done = () => { if (activeAudio === audio) activeAudio = null; resolve(); };
+          audio.addEventListener("ended", done);
+          audio.addEventListener("error", done);
+          audio.play().catch(done);
+        });
+        if (myToken !== dialogueSeqToken) return;
+        if (i < dlg.lines.length - 1) {
+          await new Promise(r => setTimeout(r, 420));
+        }
+      }
+      if (myToken === dialogueSeqToken) clearPlayingHighlights();
+    }
+
     function setSyncPill(text, tone) {
       const el = document.getElementById("sync-pill");
       if (!el) return;
@@ -686,6 +759,7 @@
 
     function rateCurrentCard(quality) {
       if (!sessionQueue.length) return;
+      stopAudioPlayback();
       const item = sessionQueue.shift();
       const p = item.phrase;
       state.cards[p.id] = previewSM2(state.cards[p.id], quality);
@@ -767,6 +841,9 @@
     function revealTodayCard() {
       sessionFlipped = true;
       renderTodayCard();
+      if (sessionQueue.length) {
+        playKuwaitiAudio(sessionQueue[0].phrase.id, 1.0);
+      }
     }
 
     function renderTodayCard() {
@@ -813,10 +890,36 @@
               <div class="pt-2">
                 <button type="button" onclick="revealTodayCard()"
                   class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-                  Reveal Kuwaiti Pronunciation
+                  Reveal &amp; Hear Kuwaiti Audio
                 </button>
               </div>
             </div>`;
+        } else if (mode === "listen") {
+          stage.innerHTML = `
+            <div class="space-y-4 py-2">
+              <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--content)] border border-[var(--card-border)] ${kindColor}">${labelMap[item.kind]}</span>
+                <span class="px-2.5 py-0.5 rounded-md font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">${p.badge}</span>
+              </div>
+              <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Listen &amp; Recall What This Kuwaiti Phrase Means</div>
+              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)"
+                  class="px-6 py-3 rounded-xl text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shadow-sm">
+                  ▶ Play Native Kuwaiti
+                </button>
+                <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)"
+                  class="px-4 py-3 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+                  🐢 0.72× Slow
+                </button>
+              </div>
+              <div class="pt-1">
+                <button type="button" onclick="revealTodayCard()"
+                  class="px-5 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+                  Reveal Text &amp; Meaning
+                </button>
+              </div>
+            </div>`;
+          playKuwaitiAudio(p.id, 1.0);
         } else {
           stage.innerHTML = `
             <div class="space-y-4 py-2">
@@ -827,7 +930,17 @@
               <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">What Does This Kuwaiti Phrase Mean?</div>
               <div class="text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${escapeHtml(p.sayIt || p.phonetic)}</div>
               <div dir="rtl" class="text-xl font-semibold text-[var(--primary)]">${escapeHtml(p.arabic)}</div>
-              <div class="pt-2">
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)"
+                  class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+                  ▶ Listen (Kuwaiti)
+                </button>
+                <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] cursor-pointer">
+                  🐢 0.72× Slow
+                </button>
+              </div>
+              <div class="pt-1">
                 <button type="button" onclick="revealTodayCard()"
                   class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
                   Reveal Meaning
@@ -851,13 +964,21 @@
                 <span dir="rtl" class="text-lg font-semibold text-[var(--primary)]">${escapeHtml(p.arabic)}</span>
               </div>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto leading-relaxed">${escapeHtml(p.tip)}</p>
-            <div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                ▶ Listen (Kuwaiti)
+              </button>
+              <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+                🐢 0.72× Slow
+              </button>
               <a href="${forvoLink(p.arabic)}" target="_blank" rel="noopener"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)] transition">
-                🔊 Hear Real Human Speakers on Forvo ↗
+                class="px-3 py-2 rounded-xl text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)] transition">
+                Forvo ↗
               </a>
             </div>
+            <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto leading-relaxed">${escapeHtml(p.tip)}</p>
             <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
               <div class="text-xs text-[var(--muted-foreground)] font-medium">Rate your recall (+10 XP):</div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-lg mx-auto">
@@ -877,12 +998,15 @@
       const todays = CURRICULUM.phrases.filter(p => p.day === dayNum);
       document.getElementById("today-drip-title").textContent = `Day ${dayNum} Fresh Unlocks (${todays.length} Phrases)`;
       document.getElementById("today-drip-list").innerHTML = todays.map(p => `
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 flex items-center justify-between gap-2">
+        <div id="drip-${p.id}" class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 flex items-center justify-between gap-2 transition">
           <div class="min-w-0">
             <div class="text-xs font-bold text-[var(--foreground)] truncate">${escapeHtml(p.sayIt || p.phonetic)} <span dir="rtl" class="font-normal text-[var(--primary)]">· ${escapeHtml(p.arabic)}</span></div>
             <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(p.english)}</div>
           </div>
-          <a href="${forvoLink(p.arabic)}" target="_blank" rel="noopener" class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--link)] shrink-0">Forvo ↗</a>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0, 'drip-${p.id}')" title="Listen" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶</button>
+            <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72, 'drip-${p.id}')" title="Slow 0.72x" class="px-2 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">🐢</button>
+          </div>
         </div>`).join("");
     }
 
@@ -990,15 +1114,20 @@
           <span class="font-bold text-[var(--primary)]">Kuwaiti Match Sprint</span>
           <span class="font-mono">Round ${idx + 1}/${items.length} · Score ${score}</span>
         </div>
-        <div class="space-y-1">
+        <div class="space-y-1.5">
           <div class="text-2xl font-bold text-[var(--foreground)]">${escapeHtml(p.sayIt || p.phonetic)}</div>
           <div dir="rtl" class="text-lg font-semibold text-[var(--primary)]">${escapeHtml(p.arabic)}</div>
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Listen</button>
+            <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">🐢 Slow</button>
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-lg mx-auto">
           ${choices.map(c => `<button type="button" onclick="answerMatch('${c.id}')" class="p-3 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">${escapeHtml(c.english)}</button>`).join("")}
         </div>
         <div id="match-fb" class="text-xs min-h-[20px]"></div>
       </div>`;
+      playKuwaitiAudio(p.id, 1.0);
     }
 
     function answerMatch(chosenId) {
@@ -1212,21 +1341,46 @@
       const hideEng = document.getElementById("hide-english-toggle").checked;
       document.getElementById("dialogues-list").innerHTML = CURRICULUM.dialogues.map(d => `
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
-          <div class="pb-2 border-b border-[var(--card-border)]">
-            <div class="text-xs font-medium text-[var(--muted-foreground)]">Week ${d.week}</div>
-            <h2 class="text-sm font-bold text-[var(--foreground)]">${d.title}</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">${d.context}</p>
+          <div class="pb-2.5 border-b border-[var(--card-border)] flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Week ${d.week}</div>
+              <h2 class="text-sm font-bold text-[var(--foreground)]">${d.title}</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">${d.context}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="playDialogueSequence('${d.id}', 1.0)"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                ▶ Play Conversation
+              </button>
+              <button type="button" onclick="playDialogueSequence('${d.id}', 0.78)"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer" title="Play Slow">
+                🐢
+              </button>
+              <button type="button" onclick="stopAudioPlayback()"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer" title="Stop">
+                ⏹
+              </button>
+            </div>
           </div>
           <div class="space-y-2">
-            ${d.lines.map(l => `
-              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
-                <div class="text-xs font-bold ${l.gender === 'M' ? 'text-[var(--primary)]' : 'text-[var(--link)]'}">${l.speaker}</div>
+            ${d.lines.map((l, idx) => {
+              const clipId = `${d.id}_${idx + 1}`;
+              return `
+              <div id="dlg-row-${clipId}" class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1 transition">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-xs font-bold ${l.gender === 'M' ? 'text-[var(--primary)]' : 'text-[var(--link)]'}">${l.speaker}</div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="playKuwaitiAudio('${clipId}', 1.0, 'dlg-row-${clipId}')" class="px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">▶</button>
+                    <button type="button" onclick="playKuwaitiAudio('${clipId}', 0.72, 'dlg-row-${clipId}')" class="px-1.5 py-0.5 rounded-md text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] cursor-pointer" title="0.72x Slow">🐢</button>
+                  </div>
+                </div>
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                   <span class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(l.phonetic)}</span>
                   <span dir="rtl" class="text-sm font-semibold text-[var(--primary)]">${escapeHtml(l.arabic)}</span>
                 </div>
                 ${hideEng ? '' : `<div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(l.english)}</div>`}
-              </div>`).join("")}
+              </div>`;
+            }).join("")}
           </div>
         </div>
       `).join("");
@@ -1258,7 +1412,7 @@
         const c = state.cards[p.id];
         const status = (p.day > maxDay && !c) ? `Day ${p.day}` : (!c ? "New" : (c.due <= today ? "Due" : `${c.interval}d`));
         return `
-          <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+          <article id="lib-${p.id}" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col justify-between gap-2.5 transition">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2 text-xs">
                 <span class="px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">W${p.week} D${p.day} · ${p.badge}</span>
@@ -1272,8 +1426,12 @@
               <div class="text-xs font-semibold text-[var(--foreground)]">${escapeHtml(p.english)}</div>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(p.tip)}</p>
             </div>
-            <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between">
-              <a href="${forvoLink(p.arabic)}" target="_blank" rel="noopener" class="text-xs font-semibold text-[var(--link)] hover:underline">🔊 Forvo Native Human Audio ↗</a>
+            <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0, 'lib-${p.id}')" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Listen</button>
+                <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72, 'lib-${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">🐢 0.72×</button>
+              </div>
+              <a href="${forvoLink(p.arabic)}" target="_blank" rel="noopener" class="text-xs font-medium text-[var(--link)] hover:underline">Forvo ↗</a>
             </div>
           </article>`;
       }).join("");
@@ -1426,6 +1584,7 @@
     }
 
     function switchTab(tab) {
+      stopAudioPlayback();
       currentTab = tab;
       ["today", "games", "watch", "dialogues", "library", "progress"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
@@ -1479,6 +1638,9 @@
       renderLibrary,
       renderDialogues,
       renderTodayCard,
+      playKuwaitiAudio,
+      playDialogueSequence,
+      stopAudioPlayback,
       addLogEntry,
       deleteLog,
       copyTeacherReport

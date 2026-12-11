@@ -58,7 +58,7 @@
       "badge": "Everyday · -ich",
       "phonetic": "shlōnich?",
       "arabic": "شلونج؟",
-      "tts": "شلونج؟",
+      "tts": "شلونچ؟",
       "english": "How are you? (to a woman)",
       "tip": "End with a crisp 'ch' like 'chair' for a woman. To a man: shlo-NAK? (شلونك؟). Reply: ZAYN, il-ham-du-lil-LAAH.",
       "topic": "gender_ich",
@@ -86,7 +86,7 @@
       "badge": "Warmth · -ich",
       "phonetic": "walahān ʿalēch",
       "arabic": "ولهان عليج",
-      "tts": "ولهان عليج",
+      "tts": "ولهان عليچ",
       "english": "I miss you (man → woman)",
       "tip": "Iconic Kuwaiti 'I miss you' (man speaking to woman). Equally common synonym: mish-TAAG lich (مشتاق لج).",
       "topic": "gender_ich",
@@ -100,7 +100,7 @@
       "badge": "Everyday · -ich",
       "phonetic": "shakhbārich?",
       "arabic": "شخبارج؟",
-      "tts": "شخبارج؟",
+      "tts": "شخبارچ؟",
       "english": "What's your news? / How's your day?",
       "tip": "Natural follow-up after shlo-NICH ('What's your news?'). To a man: shakh-BAA-rak?",
       "topic": "gender_ich",
@@ -114,7 +114,7 @@
       "badge": "Warmth · -ich",
       "phonetic": "aḥibbich wāyid",
       "arabic": "أحبج وايد",
-      "tts": "أحبج وايد",
+      "tts": "أحبچ وايد",
       "english": "I love you so much",
       "tip": "a-HIB-bich = I love you (to a woman); WAA-yid = very / a lot. Notice the Kuwaiti -ich ending.",
       "topic": "gender_ich",
@@ -156,7 +156,7 @@
       "badge": "Politeness · -ich",
       "phonetic": "yaʿṭīch il-ʿāfya",
       "arabic": "يعطيج العافية",
-      "tts": "يعطيج العافية",
+      "tts": "يعطيچ العافية",
       "english": "Thank you / May God give you wellness",
       "tip": "Warm Kuwaiti thank-you ('May God give you wellness') to a woman. To a man: yaa-TEEK il-AAF-ya. Reply: AL-lah y-aa-FEECH / y-aa-FEEK.",
       "topic": "gender_ich",
@@ -170,7 +170,7 @@
       "badge": "Hospitality · -ich",
       "phonetic": "tislam īdich",
       "arabic": "تسلم إيدج",
-      "tts": "تسلم إيدج",
+      "tts": "تسلم إيدچ",
       "english": "Bless your hands!",
       "tip": "'Bless your hands!' Say whenever a woman cooks, pours coffee, or hands you something. To a man: tis-lam EE-dak.",
       "topic": "gender_ich",
@@ -184,7 +184,7 @@
       "badge": "Care · -ich",
       "phonetic": "dīrī bālich",
       "arabic": "ديري بالج",
-      "tts": "ديري بالج",
+      "tts": "ديري بالچ",
       "english": "Take care / Be careful (to a woman)",
       "tip": "'Take care / Be careful' to a woman. To a man: deer BAA-lak (دير بالك).",
       "topic": "gender_ich",
@@ -226,7 +226,7 @@
       "badge": "Survival",
       "phonetic": "ē / laʾ",
       "arabic": "إي / لا",
-      "tts": "إي، لأ",
+      "tts": "إي، لا",
       "english": "Yes / No",
       "tip": "Everyday Kuwaiti yes/no. Kuwaitis often say 'ē wallah' (إي والله — 'yes indeed!').",
       "topic": "gf_social",
@@ -240,7 +240,7 @@
       "badge": "Survival",
       "phonetic": "abī ... / mābī ...",
       "arabic": "أبي قهوة، مابي جاي",
-      "tts": "أبي قهوة، ما أبي جاي",
+      "tts": "أبي قهوة، مابي چاي",
       "english": "I want coffee / I don't want tea",
       "tip": "In real spoken Kuwaiti, 'mā abī' contracts smoothly to MAA-bee (مابي)!",
       "topic": "negation_ma_mu",
@@ -338,7 +338,7 @@
       "badge": "Time",
       "phonetic": "il-ḥīn / baʿdēn / bāchir",
       "arabic": "الحين، بعدين، باجر",
-      "tts": "الحين، بعدين، باجر",
+      "tts": "الحين، بعدين، باچر",
       "english": "Now / Later / Tomorrow",
       "tip": "Now / Later / Tomorrow. Notice the crisp Kuwaiti 'ch' in BAA-chir (from kāf)!",
       "topic": "gender_ich",
@@ -422,7 +422,7 @@
       "badge": "Everyday · -ich",
       "phonetic": "ashūfich baʿdēn",
       "arabic": "أشوفج بعدين",
-      "tts": "أشوفج بعدين",
+      "tts": "أشوفچ بعدين",
       "english": "See you later! (to a woman)",
       "tip": "'See you later' (to a woman). To a man: a-SHOO-fak ba-DAYN.",
       "topic": "lifestyle_work",
@@ -506,7 +506,7 @@
       "badge": "Everyday · -ich",
       "phonetic": "ʿindich wagt il-yōm?",
       "arabic": "عندج وقت اليوم؟",
-      "tts": "عندج وقت اليوم؟",
+      "tts": "عندچ وقت اليوم؟",
       "english": "Do you have time today? (to a woman)",
       "tip": "'Do you have time today?' (to a woman). Hard 'g' in WAGT and feminine -ich in IN-dich.",
       "topic": "gender_ich",
@@ -548,7 +548,7 @@
       "badge": "Gym",
       "phonetic": "il-yōm tamrīn ryūl",
       "arabic": "اليوم تمرين ريول",
-      "tts": "اليوم تمرين ريل",
+      "tts": "اليوم تمرين ريول",
       "english": "Today is leg day",
       "tip": "'Today is leg day!' Authentic Kuwaiti turns MSA 'rijl' (leg) into 'rīl', plural 'ryūl' (ريول)!",
       "topic": "lifestyle_work",
@@ -688,7 +688,7 @@
       "badge": "Inline-Skating",
       "phonetic": "il-mamsha zēn l-is-skēt",
       "arabic": "الممشى زين للسكيت",
-      "tts": "الطريق زين للسكيت",
+      "tts": "الممشى زين للسكيت",
       "english": "The path / road is good for skating",
       "tip": "'The promenade/track is great for skating!' Kuwaitis specifically call the seafront skating/walking track il-MAM-sha (الممشى)!",
       "topic": "lifestyle_work",
@@ -800,7 +800,7 @@
       "badge": "Everyday · -ich",
       "phonetic": "fīch nōm?",
       "arabic": "فيج نوم؟",
-      "tts": "فيج نوم؟",
+      "tts": "فيچ نوم؟",
       "english": "Are you sleepy? (to a woman)",
       "tip": "'Are you sleepy?' (to a woman — lit. 'is there sleep in you?'). To a man: feek NOM?",
       "topic": "gender_ich",
@@ -1010,7 +1010,7 @@
       "badge": "Diwaniya",
       "phonetic": "chāy",
       "arabic": "جاي",
-      "tts": "جاي",
+      "tts": "چاي",
       "english": "Tea",
       "tip": "Tea — pronounced with a crisp 'ch', served in small glasses (istikāna) after coffee.",
       "topic": "family_diwaniya",
@@ -1360,7 +1360,7 @@
       "badge": "Kuwaiti Glue",
       "phonetic": "chidhī",
       "arabic": "جذي",
-      "tts": "جذي",
+      "tts": "چذي",
       "english": "Like this / So",
       "tip": "'Like this / So.' Crisp 'ch' + soft 'th' (as in 'this'). Iconic Kuwaiti marker!",
       "topic": "phonology_g_ch",
@@ -1402,7 +1402,7 @@
       "badge": "Shopping",
       "phonetic": "b-cham hādha?",
       "arabic": "بجم هذا؟",
-      "tts": "بجم هذا؟",
+      "tts": "بچم هذا؟",
       "english": "How much is this?",
       "tip": "'How much is this?' Crisp 'ch' in CHAM (from kam).",
       "topic": "phonology_g_ch",
@@ -1584,7 +1584,7 @@
       "badge": "Troubleshooting",
       "phonetic": "nilga ḥall b-surʿa",
       "arabic": "نلقى حل بسرعة",
-      "tts": "نلاقي حل بسرعة",
+      "tts": "نلقى حل بسرعة",
       "english": "We'll find a solution fast",
       "tip": "'We'll find a solution fast.' Authentic Kuwaiti uses NIL-ga (hard 'g') rather than Levantine nlāgī!",
       "topic": "lifestyle_work",
@@ -1618,7 +1618,8 @@
           "gender": "M",
           "phonetic": "ṣabāḥ il-khēr! shlōnich?",
           "arabic": "صباح الخير! شلونج؟",
-          "english": "Good morning! How are you?"
+          "english": "Good morning! How are you?",
+          "tts": "صباح الخير! شلونچ؟"
         },
         {
           "clipId": "d1_2",
@@ -1626,7 +1627,8 @@
           "gender": "F",
           "phonetic": "ṣabāḥ in-nūr! zēna il-ḥamdulillāh. inta shlōnak?",
           "arabic": "صباح النور! زينة الحمد لله. إنت شلونك؟",
-          "english": "Good morning! Good praise God. How are you?"
+          "english": "Good morning! Good praise God. How are you?",
+          "tts": "صباح النور! زينة الحمد لله. إنت شلونك؟"
         },
         {
           "clipId": "d1_3",
@@ -1634,7 +1636,8 @@
           "gender": "M",
           "phonetic": "zēn il-ḥamdulillāh. walahān ʿalēch! sh-tsawwīn il-ḥīn?",
           "arabic": "زين الحمد لله. ولهان عليج! شتسوّين الحين؟",
-          "english": "Good praise God. I miss you! What are you doing right now?"
+          "english": "Good praise God. I miss you! What are you doing right now?",
+          "tts": "زين الحمد لله. ولهان عليچ! شتسوّين الحين؟"
         }
       ]
     },
@@ -1650,7 +1653,8 @@
           "gender": "F",
           "phonetic": "shaku māku?",
           "arabic": "شكو ماكو؟",
-          "english": "What's up?"
+          "english": "What's up?",
+          "tts": "شكو ماكو؟"
         },
         {
           "clipId": "d2_2",
@@ -1658,7 +1662,8 @@
           "gender": "M",
           "phonetic": "māku shay. ba-rūḥ il-jim il-ḥīn, w-baʿdēn tabīn gahwa?",
           "arabic": "ماكو شي. بروح الجيم الحين، وبعدين تبين قهوة؟",
-          "english": "Nothing much. I'm going to the gym now, and later do you want coffee?"
+          "english": "Nothing much. I'm going to the gym now, and later do you want coffee?",
+          "tts": "ماكو شي. بروح الجيم الحين، وبعدين تبين قهوة؟"
         },
         {
           "clipId": "d2_3",
@@ -1666,7 +1671,8 @@
           "gender": "F",
           "phonetic": "ī, khōsh fikra!",
           "arabic": "إي، خوش فكرة!",
-          "english": "Yes, great idea!"
+          "english": "Yes, great idea!",
+          "tts": "إي، خوش فكرة!"
         },
         {
           "clipId": "d2_4",
@@ -1674,7 +1680,8 @@
           "gender": "M",
           "phonetic": "tamām! ashūfich baʿdēn. dīrī bālich!",
           "arabic": "تمام! أشوفج بعدين. ديري بالج!",
-          "english": "Awesome! See you later. Take care!"
+          "english": "Awesome! See you later. Take care!",
+          "tts": "تمام! أشوفچ بعدين. ديري بالچ!"
         }
       ]
     },
@@ -1690,7 +1697,8 @@
           "gender": "M",
           "phonetic": "as-salāmu ʿalaykum! gawwākum Allah, ʿammī w-khāltī.",
           "arabic": "السلام عليكم! قوّاكم الله، عمي وخالتي.",
-          "english": "Peace be upon you! May God give you strength, Uncle and Auntie."
+          "english": "Peace be upon you! May God give you strength, Uncle and Auntie.",
+          "tts": "السلام عليكم! قوّاكم الله، عمي وخالتي."
         },
         {
           "clipId": "d3_2",
@@ -1698,7 +1706,8 @@
           "gender": "F",
           "phonetic": "wa ʿalaykum is-salām! ḥayyāk Allah, il-bēt bētak!",
           "arabic": "وعليكم السلام! حياك الله، البيت بيتك!",
-          "english": "And upon you peace! Welcome, make yourself at home!"
+          "english": "And upon you peace! Welcome, make yourself at home!",
+          "tts": "وعليكم السلام! حياك الله، البيت بيتك!"
         },
         {
           "clipId": "d3_3",
@@ -1706,7 +1715,8 @@
           "gender": "M",
           "phonetic": "Allah yḥayyīch! tislam īdich ya khāltī, il-akil wāyid ladhīdh!",
           "arabic": "الله يحييج! تسلم إيدج يا خالتي، الأكل وايد لذيذ!",
-          "english": "May God keep you well! Bless your hands Auntie, the food is really delicious!"
+          "english": "May God keep you well! Bless your hands Auntie, the food is really delicious!",
+          "tts": "الله يحييچ! تسلم إيدچ يا خالتي، الأكل وايد لذيذ!"
         },
         {
           "clipId": "d3_4",
@@ -1714,7 +1724,8 @@
           "gender": "F",
           "phonetic": "b-il-ʿāfya! mā shāʾAllah titkallam kuwaitī!",
           "arabic": "بالعافية! ما شاء الله تتكلّم كويتي!",
-          "english": "Bon appétit! Mashallah you speak Kuwaiti!"
+          "english": "Bon appétit! Mashallah you speak Kuwaiti!",
+          "tts": "بالعافية! ما شاء الله تتكلّم كويتي!"
         },
         {
           "clipId": "d3_5",
@@ -1722,7 +1733,8 @@
           "gender": "M",
           "phonetic": "ana atʿallam kuwaitī shway shway. inʿam Allah ʿalēkum!",
           "arabic": "أنا أتعلّم كويتي شوي شوي. أنعم الله عليكم!",
-          "english": "I'm learning Kuwaiti little by little. May God bless you for this meal!"
+          "english": "I'm learning Kuwaiti little by little. May God bless you for this meal!",
+          "tts": "أنا أتعلّم كويتي شوي شوي. أنعم الله عليكم!"
         }
       ]
     },
@@ -1738,7 +1750,8 @@
           "gender": "M",
           "phonetic": "shinu shighlak? wēn tishtaghil?",
           "arabic": "شنو شغلك؟ وين تشتغل؟",
-          "english": "What's your work? Where do you work?"
+          "english": "What's your work? Where do you work?",
+          "tts": "شنو شغلك؟ وين تشتغل؟"
         },
         {
           "clipId": "d4_2",
@@ -1746,7 +1759,8 @@
           "gender": "M",
           "phonetic": "ana muhandis, ashtaghil b-il-automation w-niẓām it-taḥakkum b-maṣāniʿ il-albān.",
           "arabic": "أنا مهندس، أشتغل بالأوتوميشن ونظام التحكم بمصانع الألبان.",
-          "english": "I'm an engineer—I work in automation and process control for dairy factories."
+          "english": "I'm an engineer—I work in automation and process control for dairy factories.",
+          "tts": "أنا مهندس، أشتغل بالأوتوميشن ونظام التحكم بمصانع الألبان."
         },
         {
           "clipId": "d4_3",
@@ -1754,7 +1768,8 @@
           "gender": "M",
           "phonetic": "mā shāʾAllah! khōsh shighil. Allah ywaffigak!",
           "arabic": "ما شاء الله! خوش شغل. الله يوفقك!",
-          "english": "Mashallah! Awesome work. May God grant you success!"
+          "english": "Mashallah! Awesome work. May God grant you success!",
+          "tts": "ما شاء الله! خوش شغل. الله يوفقك!"
         }
       ]
     }
