@@ -41,3 +41,22 @@ This living log tracks **why** we make every product, UX, and second-language-ac
 - Added **Listening Mode (`Kuwaiti Audio → English`)** alongside Speaking & Recognition in Today's SRS session.
 - Enabled **1-tap `▶ Listen` + `🐢 0.72× Slow`** across Today SRS cards (with auto-play on reveal), Today's 4 Fresh Unlocks, Kuwaiti Match Sprint, and all 112 Library cards, plus **▶ Play Conversation** with live turn highlighting in Dialogues (cache-busted with `?v=hamsa7`).
 
+---
+
+## 2026-12-15 — v8 Structured Daily Learning Blocks & Individual Letter Foundations
+
+### 1. Learner Feedback Addressed
+- Learner reported the previous layout felt like *"display all and learn all at once"* and asked for:
+  1. **Structured daily blocks** with a **checkable Learning Intention Checklist** for each day.
+  2. **More foundational basics** including **individual Arabic/Kuwaiti letters** to build real reading & sound understanding from the ground up.
+
+### 2. Pedagogical & UX Redesign
+- **Cognitive Load Reduction:** Removed the 4 KPI boxes from the top header and replaced the stacked Today view with a calm **2-card progressive flow**: (1) Day selector + **4-Block Learning Intention Checklist** (`0/4 → 4/4` progress bar, manually checkable OR auto-checked on block completion, synced to Firebase RTDB under `dailyChecklist`), and (2) **ONE active block workspace at a time** (auto-focusing on the first unchecked block on login).
+- **29-Letter Kuwaiti Alphabet (`Days 1–10`) + 18 Basics Building Blocks (`Days 11–28`):**
+  - Every day's **Block 1** teaches 2–3 individual letters grouped by visual shape family (Days 1–10: Isolated/Start/Middle/End joined forms, explicit non-connector warnings for `ا د ذ ر ز و`, Kuwaiti sound rules like `ق → G` and `چ → CH`, verified native Kuwaiti anchor word audio, and a 1-question letter spotter) followed by 18 bite-sized Kuwaiti grammar/script building blocks (Days 11–28).
+  - **Block 2** steps through today's 4 core phrases **one card at a time (`1/4 → 4/4`)** instead of dumping a grid.
+  - **Block 3** caps active recall calmly to the selected day's 4 phrases + up to 6 due spaced-repetition reviews (never an overwhelming backlog wall).
+  - **Block 4** pairs 1 contextual dialogue preview with a 15-second reflection & `+30 XP` full-day bonus.
+- **Dedicated `Letters & Basics` Tab:** Full filterable 29-letter reference (with cloud-synced `learnedLetters` progress), an 8-round interactive **Letter & Sound Quiz**, and all 18 Basics Lessons with native Kuwaiti audio.
+
+

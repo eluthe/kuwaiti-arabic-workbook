@@ -20,7 +20,7 @@
     },
     {
       "week": 3,
-      "title": "Week 3: Meeting Her Kuwaiti Family",
+      "title": "Week 3: Kuwaiti Family & Hospitality Etiquette",
       "days": [
         15,
         21
@@ -829,7 +829,7 @@
       "phonetic": "ʿammī",
       "arabic": "عمي",
       "tts": "عمي",
-      "english": "Uncle (respectful title for her dad / older men)",
+      "english": "Uncle (respectful title for an older man / family elder)",
       "tip": "'Uncle' — respectful Kuwaiti title for a father-in-law or older male relative.",
       "topic": "family_diwaniya",
       "sayIt": "AM-mee"
@@ -843,7 +843,7 @@
       "phonetic": "khāltī",
       "arabic": "خالتي",
       "tts": "خالتي",
-      "english": "Auntie (respectful title for her mom / older women)",
+      "english": "Auntie (respectful title for an older woman / family elder)",
       "tip": "'Auntie' — warm, respectful Kuwaiti title for a mother-in-law or older female relative.",
       "topic": "family_diwaniya",
       "sayIt": "KHAAL-tee"
@@ -2151,6 +2151,1166 @@
       ],
       "clipId": "p112",
       "topic": "lifestyle_work"
+    }
+  ],
+  "alphabet": [
+    {
+      "id": "l01",
+      "day": 1,
+      "letter": "ه",
+      "name": "Hāʾ",
+      "family": "Loops & Openers",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ه",
+        "init": "ه‍",
+        "med": "‍ه‍",
+        "fin": "‍ه"
+      },
+      "sound": "H (as in hello)",
+      "kuwaitiNote": "Soft, breathy 'h' just like English 'hello'. At the end of a word (like هلا / قهوة) it often marks a soft '-a' vowel.",
+      "anchorPhraseId": "p01",
+      "anchorWord": "هلا",
+      "anchorSayIt": "ha-la",
+      "anchorMeaning": "Hello"
+    },
+    {
+      "id": "l02",
+      "day": 1,
+      "letter": "ش",
+      "name": "Shīn",
+      "family": "Teeth & Bowls",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ش",
+        "init": "ش‍",
+        "med": "‍ش‍",
+        "fin": "‍ش"
+      },
+      "sound": "SH (as in shoe)",
+      "kuwaitiNote": "Super common in Kuwaiti! Short for 'what?' at the start of questions: sh-lōnich (how are you?), sh-tsawwīn (what are you doing?), shaku māku?",
+      "anchorPhraseId": "p02",
+      "anchorWord": "شلونج؟",
+      "anchorSayIt": "shlo-NICH?",
+      "anchorMeaning": "How are you? (to a woman)"
+    },
+    {
+      "id": "l03",
+      "day": 1,
+      "letter": "چ",
+      "name": "Chāʾ (Kuwaiti)",
+      "family": "Hook Family (3 dots)",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "چ",
+        "init": "چ‍",
+        "med": "‍چ‍",
+        "fin": "‍چ"
+      },
+      "sound": "CH (as in chair)",
+      "kuwaitiNote": "Kuwaiti signature sound! Kuwaitis often write this as ج or ك in texts (شلونج), but ALWAYS pronounce it crisp 'CH' (shlo-NICH, CHAAY, BAA-chir).",
+      "anchorPhraseId": "p70",
+      "anchorWord": "چاي",
+      "anchorSayIt": "CHAAY",
+      "anchorMeaning": "Tea"
+    },
+    {
+      "id": "l04",
+      "day": 2,
+      "letter": "ب",
+      "name": "Bāʾ",
+      "family": "Boat Family (Dots)",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ب",
+        "init": "ب‍",
+        "med": "‍ب‍",
+        "fin": "‍ب"
+      },
+      "sound": "B (as in book)",
+      "kuwaitiNote": "Boat shape with 1 dot BELOW. Think 'B = Below'. In Kuwaiti, putting 'ba-' at the start of a verb means 'I'm going to...' (ba-rūḥ = I'm going).",
+      "anchorPhraseId": "p25",
+      "anchorWord": "بروح",
+      "anchorSayIt": "ba-ROOH",
+      "anchorMeaning": "I'm going"
+    },
+    {
+      "id": "l05",
+      "day": 2,
+      "letter": "ت",
+      "name": "Tāʾ",
+      "family": "Boat Family (Dots)",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ت",
+        "init": "ت‍",
+        "med": "‍ت‍",
+        "fin": "‍ت"
+      },
+      "sound": "T (soft dental t)",
+      "kuwaitiNote": "Same boat shape as ب, with 2 dots ABOVE. Think 'T = Two on Top'. Starts 'you' verbs like tabīn (do you want?) and tamrīn (workout).",
+      "anchorPhraseId": "p08",
+      "anchorWord": "تبين",
+      "anchorSayIt": "ta-BEEN",
+      "anchorMeaning": "Do you want? (f.)"
+    },
+    {
+      "id": "l06",
+      "day": 2,
+      "letter": "ث",
+      "name": "Thāʾ",
+      "family": "Boat Family (Dots)",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ث",
+        "init": "ث‍",
+        "med": "‍ث‍",
+        "fin": "‍ث"
+      },
+      "sound": "TH (as in three)",
+      "kuwaitiNote": "Same boat shape with 3 dots ABOVE. Think 'TH = Three dots'. Unlike Egyptian/Levantine, Kuwaitis keep the crisp 'th' sound!",
+      "anchorPhraseId": "p97",
+      "anchorWord": "ثلاثة",
+      "anchorSayIt": "tha-LAA-tha",
+      "anchorMeaning": "Three (3)"
+    },
+    {
+      "id": "l07",
+      "day": 3,
+      "letter": "ج",
+      "name": "Jīm",
+      "family": "Hook Family (Dots)",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ج",
+        "init": "ج‍",
+        "med": "‍ج‍",
+        "fin": "‍ج"
+      },
+      "sound": "J (or Kuwaiti Y / CH)",
+      "kuwaitiNote": "Hook with 1 dot INSIDE. In Urban Kuwaiti, ج often softens to 'Y' in everyday words (ريول ryūl = legs, يوعان yōʿān = hungry), or stands in for '-ich' at the end of words!",
+      "anchorPhraseId": "p45",
+      "anchorWord": "الجو",
+      "anchorSayIt": "il-JAWW",
+      "anchorMeaning": "The weather"
+    },
+    {
+      "id": "l08",
+      "day": 3,
+      "letter": "ح",
+      "name": "Ḥāʾ",
+      "family": "Hook Family (Dots)",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ح",
+        "init": "ح‍",
+        "med": "‍ح‍",
+        "fin": "‍ح"
+      },
+      "sound": "Ḥ (deep breathy H)",
+      "kuwaitiNote": "Same hook with ZERO dots. Pronounced like fogging up a cold glass ('hhhha') from the middle of your throat. Heard in ḥilwa (pretty) and ḥayyāk Allah (welcome).",
+      "anchorPhraseId": "p07",
+      "anchorWord": "حلوة",
+      "anchorSayIt": "HIL-wa",
+      "anchorMeaning": "Pretty / Nice"
+    },
+    {
+      "id": "l09",
+      "day": 3,
+      "letter": "خ",
+      "name": "Khāʾ",
+      "family": "Hook Family (Dots)",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "خ",
+        "init": "خ‍",
+        "med": "‍خ‍",
+        "fin": "‍خ"
+      },
+      "sound": "KH (as in Bach / loch)",
+      "kuwaitiNote": "Same hook with 1 dot ABOVE. Gently scrape the back of your throat—used in iconic Kuwaiti words like khōsh (awesome!) and khāltī (Auntie).",
+      "anchorPhraseId": "p18",
+      "anchorWord": "خوش فكرة",
+      "anchorSayIt": "KHOSH FIK-ra",
+      "anchorMeaning": "Great idea!"
+    },
+    {
+      "id": "l10",
+      "day": 4,
+      "letter": "ا",
+      "name": "Alif",
+      "family": "Long Vowels",
+      "connectsLeft": false,
+      "forms": {
+        "iso": "ا",
+        "init": "ا",
+        "med": "‍ا",
+        "fin": "‍ا"
+      },
+      "sound": "AA (long 'a' as in father)",
+      "kuwaitiNote": "A straight vertical stick. NON-CONNECTOR: it joins from the right, NEVER to the left—so it creates a visual gap inside words (like آنا / وايد).",
+      "anchorPhraseId": "p29",
+      "anchorWord": "آنا",
+      "anchorSayIt": "AA-na",
+      "anchorMeaning": "I / Me"
+    },
+    {
+      "id": "l11",
+      "day": 4,
+      "letter": "و",
+      "name": "Wāw",
+      "family": "Long Vowels",
+      "connectsLeft": false,
+      "forms": {
+        "iso": "و",
+        "init": "و",
+        "med": "‍و",
+        "fin": "‍و"
+      },
+      "sound": "W / OO / OH",
+      "kuwaitiNote": "NON-CONNECTOR (never joins left). Acts as 'W' (wāyid = very), long 'OO' (shlōnich / ba-rūḥ), and stands alone as the word 'and' (w-).",
+      "anchorPhraseId": "p17",
+      "anchorWord": "وايد",
+      "anchorSayIt": "WAA-yid",
+      "anchorMeaning": "Very / A lot"
+    },
+    {
+      "id": "l12",
+      "day": 4,
+      "letter": "ي",
+      "name": "Yāʾ",
+      "family": "Long Vowels",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ي",
+        "init": "ي‍",
+        "med": "‍ي‍",
+        "fin": "‍ي"
+      },
+      "sound": "Y / EE / AY",
+      "kuwaitiNote": "Two dots BELOW when joined. Acts as 'Y' (yalla!), long 'EE' (abī = I want), or 'my' when attached to the end of a noun (ismī = my name, shighlī = my work).",
+      "anchorPhraseId": "p24",
+      "anchorWord": "يلا",
+      "anchorSayIt": "YAL-la",
+      "anchorMeaning": "Let's go!"
+    },
+    {
+      "id": "l13",
+      "day": 5,
+      "letter": "د",
+      "name": "Dāl",
+      "family": "Curved Non-Connectors",
+      "connectsLeft": false,
+      "forms": {
+        "iso": "د",
+        "init": "د",
+        "med": "‍د",
+        "fin": "‍د"
+      },
+      "sound": "D (as in day)",
+      "kuwaitiNote": "A clean little angle, no dots. NON-CONNECTOR (never joins left). Heard in dīnār (Kuwaiti Dinar) and dīrī bālich (take care).",
+      "anchorPhraseId": "p100",
+      "anchorWord": "دينار",
+      "anchorSayIt": "dee-NAAR",
+      "anchorMeaning": "1 Kuwaiti Dinar"
+    },
+    {
+      "id": "l14",
+      "day": 5,
+      "letter": "ذ",
+      "name": "Dhāl",
+      "family": "Curved Non-Connectors",
+      "connectsLeft": false,
+      "forms": {
+        "iso": "ذ",
+        "init": "ذ",
+        "med": "‍ذ",
+        "fin": "‍ذ"
+      },
+      "sound": "TH (voiced, as in 'this')",
+      "kuwaitiNote": "Exact same shape as د with 1 dot ABOVE. NON-CONNECTOR. Kuwaitis always pronounce this clearly (hādha = this, ladhīdh = delicious, chidhī = like this).",
+      "anchorPhraseId": "p35",
+      "anchorWord": "هذا",
+      "anchorSayIt": "HAA-dha",
+      "anchorMeaning": "This (m.)"
+    },
+    {
+      "id": "l15",
+      "day": 5,
+      "letter": "ر",
+      "name": "Rāʾ",
+      "family": "Curved Non-Connectors",
+      "connectsLeft": false,
+      "forms": {
+        "iso": "ر",
+        "init": "ر",
+        "med": "‍ر",
+        "fin": "‍ر"
+      },
+      "sound": "R (light tapped/rolled r)",
+      "kuwaitiNote": "Drops below the line like a banana slide. NON-CONNECTOR. Tap the tip of your tongue once behind your top teeth (ryūl = legs, rāḥa = rest).",
+      "anchorPhraseId": "p43",
+      "anchorWord": "راحة",
+      "anchorSayIt": "RAA-ha",
+      "anchorMeaning": "Rest / Break"
+    },
+    {
+      "id": "l16",
+      "day": 6,
+      "letter": "ز",
+      "name": "Zāy",
+      "family": "Curved Non-Connectors",
+      "connectsLeft": false,
+      "forms": {
+        "iso": "ز",
+        "init": "ز",
+        "med": "‍ز",
+        "fin": "‍ز"
+      },
+      "sound": "Z (as in zoo)",
+      "kuwaitiNote": "Same banana-slide shape as ر with 1 dot ABOVE. NON-CONNECTOR. Gives you one of Kuwait's #1 words: zēn (good/fine)!",
+      "anchorPhraseId": "p17",
+      "anchorWord": "زين",
+      "anchorSayIt": "ZAYN",
+      "anchorMeaning": "Good / Great"
+    },
+    {
+      "id": "l17",
+      "day": 6,
+      "letter": "س",
+      "name": "Sīn",
+      "family": "Teeth & Bowls",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "س",
+        "init": "س‍",
+        "med": "‍س‍",
+        "fin": "‍س"
+      },
+      "sound": "S (as in sun)",
+      "kuwaitiNote": "Exact twin of ش (shīn), just with ZERO dots! Three little teeth—used in sīda (straight ahead) and salām (peace).",
+      "anchorPhraseId": "p50",
+      "anchorWord": "سيدة",
+      "anchorSayIt": "SEE-da",
+      "anchorMeaning": "Straight ahead"
+    },
+    {
+      "id": "l18",
+      "day": 6,
+      "letter": "ل",
+      "name": "Lām",
+      "family": "Tall Connectors",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ل",
+        "init": "ل‍",
+        "med": "‍ل‍",
+        "fin": "‍ل"
+      },
+      "sound": "L (light L as in lamp)",
+      "kuwaitiNote": "Tall like Alif ا, EXCEPT it hooks and CONNECTS to the left! Paired with Alif as ال (il- = 'the') at the start of hundreds of Kuwaiti nouns.",
+      "anchorPhraseId": "p36",
+      "anchorWord": "ليش؟",
+      "anchorSayIt": "LAYSH?",
+      "anchorMeaning": "Why?"
+    },
+    {
+      "id": "l19",
+      "day": 7,
+      "letter": "م",
+      "name": "Mīm",
+      "family": "Loops & Openers",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "م",
+        "init": "م‍",
+        "med": "‍م‍",
+        "fin": "‍م"
+      },
+      "sound": "M (as in moon)",
+      "kuwaitiNote": "A compact little loop. Starts super common Kuwaiti words like mīkhālif (no problem), māku (nothing), and mamsha (skating walkway).",
+      "anchorPhraseId": "p19",
+      "anchorWord": "ميخالف",
+      "anchorSayIt": "mee-KHAA-lif",
+      "anchorMeaning": "No problem / It's okay"
+    },
+    {
+      "id": "l20",
+      "day": 7,
+      "letter": "ن",
+      "name": "Nūn",
+      "family": "Boat Family (Dots)",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ن",
+        "init": "ن‍",
+        "med": "‍ن‍",
+        "fin": "‍ن"
+      },
+      "sound": "N (as in noon)",
+      "kuwaitiNote": "Deep bowl with 1 dot ABOVE (when joined, looks like ب/ت with 1 dot on top). Starts 'we' verbs like nilga (we find) and nitmarran (we work out).",
+      "anchorPhraseId": "p111",
+      "anchorWord": "نلقى حل",
+      "anchorSayIt": "NIL-ga HALL",
+      "anchorMeaning": "We'll find a solution"
+    },
+    {
+      "id": "l21",
+      "day": 7,
+      "letter": "ك",
+      "name": "Kāf",
+      "family": "Tall Connectors",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ك",
+        "init": "ك‍",
+        "med": "‍ك‍",
+        "fin": "‍ك"
+      },
+      "sound": "K (or Kuwaiti CH at feminine ends)",
+      "kuwaitiNote": "Pronounced crisp 'K' in words like kuwaitī and shlōnak (to a man). When addressing a woman, Kuwaiti shifts final '-ak' to '-ich' (often written ج or چ).",
+      "anchorPhraseId": "p83",
+      "anchorWord": "الكويت",
+      "anchorSayIt": "il-k-WAYT",
+      "anchorMeaning": "Kuwait"
+    },
+    {
+      "id": "l22",
+      "day": 8,
+      "letter": "ق",
+      "name": "Qāf (Kuwaiti Gāf)",
+      "family": "Loop & Dot Twins",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ق",
+        "init": "ق‍",
+        "med": "‍ق‍",
+        "fin": "‍ق"
+      },
+      "sound": "Hard G (as in 'go') in Kuwaiti!",
+      "kuwaitiNote": "HUGE KUWAITI KEY! Even though books call it 'Qāf', Kuwaitis almost always pronounce ق as a hard 'G' (gahwa = coffee, gawwākum Allah, gāʿid, nilga).",
+      "anchorPhraseId": "p69",
+      "anchorWord": "قهوة",
+      "anchorSayIt": "GAH-wa",
+      "anchorMeaning": "Coffee"
+    },
+    {
+      "id": "l23",
+      "day": 8,
+      "letter": "ف",
+      "name": "Fāʾ",
+      "family": "Loop & Dot Twins",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ف",
+        "init": "ف‍",
+        "med": "‍ف‍",
+        "fin": "‍ف"
+      },
+      "sound": "F (as in fun)",
+      "kuwaitiNote": "Same loop head as ق, but with 1 dot ABOVE instead of 2, and sits flatter on the line. Heard in fīch nōm? (are you sleepy?) and furṣa saʿīda.",
+      "anchorPhraseId": "p63",
+      "anchorWord": "فرصة سعيدة",
+      "anchorSayIt": "FUR-sa sa-EE-da",
+      "anchorMeaning": "Nice to meet you"
+    },
+    {
+      "id": "l24",
+      "day": 8,
+      "letter": "ع",
+      "name": "ʿAyn",
+      "family": "Throat Twins",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ع",
+        "init": "ع‍",
+        "med": "‍ع‍",
+        "fin": "‍ع"
+      },
+      "sound": "ʿ (deep voiced throat squeeze)",
+      "kuwaitiNote": "Looks like a backwards '3' (that's why Arabizi uses '3' for it!). Gently tighten the back of your throat while voicing 'a'—heard in ʿādī (it's fine) and ʿammī (Uncle).",
+      "anchorPhraseId": "p20",
+      "anchorWord": "عادي",
+      "anchorSayIt": "AA-dee",
+      "anchorMeaning": "It's fine / No big deal"
+    },
+    {
+      "id": "l25",
+      "day": 9,
+      "letter": "غ",
+      "name": "Ghayn",
+      "family": "Throat Twins",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "غ",
+        "init": "غ‍",
+        "med": "‍غ‍",
+        "fin": "‍غ"
+      },
+      "sound": "GH (like French 'r' in Paris)",
+      "kuwaitiNote": "Exact same shape as ع with 1 dot ABOVE. Gentle voiced gargle sound—super useful in shighil (work) and shighil ʿadil! (top-notch!).",
+      "anchorPhraseId": "p75",
+      "anchorWord": "شغل عدل!",
+      "anchorSayIt": "SHI-ghil A-dil!",
+      "anchorMeaning": "Top-notch / Proper job!"
+    },
+    {
+      "id": "l26",
+      "day": 9,
+      "letter": "ص",
+      "name": "Ṣād",
+      "family": "Emphatic Heavy Letters",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ص",
+        "init": "ص‍",
+        "med": "‍ص‍",
+        "fin": "‍ص"
+      },
+      "sound": "Ṣ (heavy/deep 'S' as in saw)",
+      "kuwaitiNote": "Lower the back of your tongue to make a deeper, darker 'S'—notice how the vowel after it sounds like 'aw/ah' (ṣij wallah? = really?!, ṣadir = chest).",
+      "anchorPhraseId": "p96",
+      "anchorWord": "صج والله؟",
+      "anchorSayIt": "SIJ WAL-lah?",
+      "anchorMeaning": "Really?! Honestly?!"
+    },
+    {
+      "id": "l27",
+      "day": 9,
+      "letter": "ض",
+      "name": "Ḍād",
+      "family": "Emphatic Heavy Letters",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ض",
+        "init": "ض‍",
+        "med": "‍ض‍",
+        "fin": "‍ض"
+      },
+      "sound": "Ḍ / DH (heavy Kuwaiti 'DH')",
+      "kuwaitiNote": "Exact same shape as ص with 1 dot ABOVE. In Kuwaiti speech, ض merges with ظ into a rich, heavy 'DH' sound (like maʿ baʿaḍ = together).",
+      "anchorPhraseId": "p44",
+      "anchorWord": "مع بعض",
+      "anchorSayIt": "ma BA-adh",
+      "anchorMeaning": "Together"
+    },
+    {
+      "id": "l28",
+      "day": 10,
+      "letter": "ط",
+      "name": "Ṭāʾ",
+      "family": "Emphatic Heavy Letters",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ط",
+        "init": "ط‍",
+        "med": "‍ط‍",
+        "fin": "‍ط"
+      },
+      "sound": "Ṭ (heavy/deep 'T' as in tall)",
+      "kuwaitiNote": "Loop with a vertical chimney. Heavy 'T' with tongue flattened—heard in mā ṭiḥt (I didn't fall!) and khuṭūṭ il-intāj (production lines).",
+      "anchorPhraseId": "p52",
+      "anchorWord": "ما طحت",
+      "anchorSayIt": "maa TIHT",
+      "anchorMeaning": "I didn't fall"
+    },
+    {
+      "id": "l29",
+      "day": 10,
+      "letter": "ظ",
+      "name": "Ẓāʾ",
+      "family": "Emphatic Heavy Letters",
+      "connectsLeft": true,
+      "forms": {
+        "iso": "ظ",
+        "init": "ظ‍",
+        "med": "‍ظ‍",
+        "fin": "‍ظ"
+      },
+      "sound": "Ẓ / DH (heavy 'TH' as in 'though')",
+      "kuwaitiNote": "Same chimney shape as ط with 1 dot ABOVE. Heavy voiced 'TH'—heard in niẓām it-taḥakkum (control system) and ẓahar (back workout).",
+      "anchorPhraseId": "p104",
+      "anchorWord": "نظام التحكم",
+      "anchorSayIt": "ni-DHAAM it-ta-HAK-kum",
+      "anchorMeaning": "Control system"
+    }
+  ],
+  "basicsLessons": [
+    {
+      "day": 11,
+      "title": "The 3 Invisible Short Vowels",
+      "tag": "Reading Basics",
+      "intention": "Understand why Arabic texts hide short 'a / i / u' vowels and how to hear them",
+      "explanation": "Arabic only writes LONG vowels (ا ā, و ū, ي ī) as full letters. Short vowels (a, i, u) are tiny marks above/below letters—usually omitted in everyday texting! That's why pairing native audio + syllable-stress guides makes reading click fast.",
+      "examples": [
+        {
+          "arabic": "شُغْل",
+          "plain": "شغل",
+          "sayIt": "SHI-ghil",
+          "meaning": "Work / Job (short i vowels hidden in normal text)",
+          "audioId": "p75"
+        },
+        {
+          "arabic": "بَسْ",
+          "plain": "بس",
+          "sayIt": "BAS",
+          "meaning": "Enough / Just (short 'a' hidden between ب and س)",
+          "audioId": "p71"
+        }
+      ],
+      "quiz": {
+        "prompt": "Which vowels are normally written as full letters in everyday Kuwaiti texting?",
+        "options": [
+          "Long vowels (ا و ي)",
+          "Only short vowels",
+          "No vowels at all"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 12,
+      "title": "The 6 Non-Connecting Letters",
+      "tag": "Script Mechanics",
+      "intention": "Spot the 6 letters (ا د ذ ر ز و) that break a word visually without starting a new word",
+      "explanation": "Arabic flows right-to-left in cursive, EXCEPT 6 letters NEVER connect to the letter after them: ا د ذ ر ز و. A small gap inside an Arabic word doesn't mean two words—it just means one of these 6 letters appeared!",
+      "examples": [
+        {
+          "arabic": "وايد",
+          "plain": "و + ا + يـد",
+          "sayIt": "WAA-yid",
+          "meaning": "Very (breaks after و and ا, then ي joins د!)",
+          "audioId": "p17"
+        },
+        {
+          "arabic": "دينار",
+          "plain": "د + يـنـا + ر",
+          "sayIt": "dee-NAAR",
+          "meaning": "Dinar (breaks after د and ا)",
+          "audioId": "p100"
+        }
+      ],
+      "quiz": {
+        "prompt": "Why is there a visual gap inside the single word وايد (wāyid)?",
+        "options": [
+          "و and ا are non-connectors that never join left",
+          "It is actually three separate words",
+          "It marks a question"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 13,
+      "title": "Shadda (ّ) — Holding Double Consonants",
+      "tag": "Pronunciation Key",
+      "intention": "Hear and hold doubled consonants clearly (like 'book-keeper')",
+      "explanation": "A tiny 'w'-shaped mark (ّ) above a letter means hold that consonant twice as long! In Kuwaiti, holding the double letter makes you sound instantly authentic (gaw-WAA-kum, khal-LAST, sh-tsaw-WEEN).",
+      "examples": [
+        {
+          "arabic": "قوّاكم الله",
+          "plain": "قوّاكم",
+          "sayIt": "gaw-WAA-kum AL-lah",
+          "meaning": "Double 'w' held cleanly",
+          "audioId": "p60"
+        },
+        {
+          "arabic": "خلاص، خلّصت",
+          "plain": "خلّصت",
+          "sayIt": "kha-LAAS, khal-LAST",
+          "meaning": "Double 'l' in khal-LAST (I finished)",
+          "audioId": "p42"
+        }
+      ],
+      "quiz": {
+        "prompt": "What does a Shadda (ّ) tell you to do when speaking?",
+        "options": [
+          "Hold / double that consonant sound cleanly",
+          "Skip the letter silently",
+          "Make the word plural"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 14,
+      "title": "Tāʾ Marbūṭa (ة) — The Feminine '-a' Ending",
+      "tag": "Word Patterns",
+      "intention": "Recognize ة at the end of nouns & adjectives as a soft '-a' sound",
+      "explanation": "When you see ة (a loop with 2 dots) at the end of a word, pronounce it as a soft '-a' (gahwa, ḥilwa, fikra, rāḥa). It almost always signals a feminine noun or adjective!",
+      "examples": [
+        {
+          "arabic": "قهوة عربية",
+          "plain": "قهوة",
+          "sayIt": "GAH-wa a-ra-BIY-ya",
+          "meaning": "Both words end in ة (-a)",
+          "audioId": "p69"
+        },
+        {
+          "arabic": "خوش فكرة",
+          "plain": "فكرة",
+          "sayIt": "KHOSH FIK-ra",
+          "meaning": "Great idea (fikra ends in ة)",
+          "audioId": "p18"
+        }
+      ],
+      "quiz": {
+        "prompt": "How is the final letter ة normally pronounced in Kuwaiti words like فكرة (idea)?",
+        "options": [
+          "Soft '-a' (FIK-ra)",
+          "Hard '-k'",
+          "Silent"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 15,
+      "title": "Kuwaiti Sound Shift #1: ق → Hard G",
+      "tag": "Kuwaiti Accent",
+      "intention": "Automatically turn written ق into a Kuwaiti hard 'G' when speaking",
+      "explanation": "The #1 accent giveaway between textbook Arabic and real Kuwaiti: textbooks say 'qahwa' and 'qawī', while Kuwaitis say GAH-wa, GA-wee, GAA-id, and NIL-ga!",
+      "examples": [
+        {
+          "arabic": "التمرين كان قوي",
+          "plain": "قوي → GA-wee",
+          "sayIt": "it-tam-REEN kaan GA-wee",
+          "meaning": "The workout was intense",
+          "audioId": "p41"
+        },
+        {
+          "arabic": "قاعد أتمرّن",
+          "plain": "قاعد → GAA-id",
+          "sayIt": "GAA-id a-ta-MAR-ran",
+          "meaning": "I'm working out right now",
+          "audioId": "p26"
+        }
+      ],
+      "quiz": {
+        "prompt": "How do Kuwaitis pronounce قوي (strong/intense)?",
+        "options": [
+          "GA-wee (hard G)",
+          "QA-wee (classical Q)",
+          "A-wee (glottal stop)"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 16,
+      "title": "Kuwaiti Sound Shift #2: Crisp 'CH' (-ich & Words)",
+      "tag": "Kuwaiti Accent",
+      "intention": "Recognize when written ج or ك is pronounced 'CH' in Kuwaiti",
+      "explanation": "Whenever you address a woman with '-you / your', Kuwaiti uses crisp '-ich' (shlōnich, aḥibbich, ʿindich). Also key daily words use 'ch': chāy (tea), bāchir (tomorrow), chidhī (like this), b-cham (how much?).",
+      "examples": [
+        {
+          "arabic": "الحين، بعدين، باجر",
+          "plain": "باجر → BAA-chir",
+          "sayIt": "il-HEEN / ba-DAYN / BAA-chir",
+          "meaning": "Now / Later / Tomorrow",
+          "audioId": "p22"
+        },
+        {
+          "arabic": "بجم هذا؟",
+          "plain": "بجم → b-CHAM",
+          "sayIt": "b-CHAM HAA-dha?",
+          "meaning": "How much is this?",
+          "audioId": "p98"
+        }
+      ],
+      "quiz": {
+        "prompt": "How is باجر ('tomorrow') pronounced in everyday Kuwaiti?",
+        "options": [
+          "BAA-chir",
+          "BAA-jir",
+          "BAA-kir"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 17,
+      "title": "Kuwaiti Sound Shift #3: ج → Soft 'Y'",
+      "tag": "Kuwaiti Accent",
+      "intention": "Recognize Kuwaiti Urban 'Y' in common everyday words",
+      "explanation": "In Urban Kuwaiti (Hadari), many classical 'J' sounds soften smoothly into 'Y': rijūl → ryūl (legs), jūʿān → yōʿān (hungry), wājid → wāyid (very), ajī → ayī (I come).",
+      "examples": [
+        {
+          "arabic": "اليوم تمرين ريول",
+          "plain": "ريول → RYOOL",
+          "sayIt": "il-YOM tam-REEN RYOOL",
+          "meaning": "Today is leg day",
+          "audioId": "p37"
+        },
+        {
+          "arabic": "يوعان وايد",
+          "plain": "يوعان → yo-AAN",
+          "sayIt": "yo-AAN WAA-yid",
+          "meaning": "I'm really hungry",
+          "audioId": "p53"
+        }
+      ],
+      "quiz": {
+        "prompt": "What does 'ryūl' (ريول) mean in Kuwaiti gym talk?",
+        "options": [
+          "Legs (from classical rijūl)",
+          "Arms",
+          "Shoulders"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 18,
+      "title": "Saying 'The' — ال (il-) & Sun Letters",
+      "tag": "Grammar Basics",
+      "intention": "Attach ال (il-) smoothly and double 'sun' letters like S, T, R, N",
+      "explanation": "Arabic sticks 'the' (ال = il-) directly onto the front of nouns: il-jim (the gym), il-mamsha (the walkway). Before tongue-tip 'Sun letters' (س ت ش ر ن د), the 'L' blends into the next letter: is-skayt (the skate), it-tamrīn (the workout)!",
+      "examples": [
+        {
+          "arabic": "الممشى زين للسكيت",
+          "plain": "الـممشى / للـسكيت",
+          "sayIt": "il-MAM-sha ZAYN l-is-SKAYT",
+          "meaning": "Moon letter 'M' keeps L; Sun letter 'S' blends to is-SKAYT",
+          "audioId": "p47"
+        },
+        {
+          "arabic": "الأكل وايد لذيذ",
+          "plain": "الـأكل",
+          "sayIt": "il-A-kil WAA-yid la-THEETH",
+          "meaning": "The food is really delicious",
+          "audioId": "p74"
+        }
+      ],
+      "quiz": {
+        "prompt": "Why does السكيت sound like 'is-SKAYT' instead of 'il-SKAYT'?",
+        "options": [
+          "س (S) is a Sun letter that absorbs the 'L' sound",
+          "The word has no 'the'",
+          "It's plural"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 19,
+      "title": "Gender Switch: -ak (Man) vs. -ich (Woman)",
+      "tag": "Grammar Basics",
+      "intention": "Swap final -ak / -ich effortlessly depending on who you're speaking to",
+      "explanation": "Just swap the ending of the same base word! To a man: -ak (shlōnak, ʿindak, bētak). To a woman: -ich (shlōnich, ʿindich, tislam īdich). To a group/family: -kum (shlōnkum, tislam īdkum).",
+      "examples": [
+        {
+          "arabic": "تسلم إيدج",
+          "plain": "إيد + ج (-ich)",
+          "sayIt": "tis-lam EE-dich",
+          "meaning": "Bless your hands (to a woman)",
+          "audioId": "p10"
+        },
+        {
+          "arabic": "تسلم إيدكم",
+          "plain": "إيد + كم (-kum)",
+          "sayIt": "tis-lam EED-kum",
+          "meaning": "Bless your hands (to a family/group)",
+          "audioId": "p73"
+        }
+      ],
+      "quiz": {
+        "prompt": "Which ending turns 'tislam īd-' into polite plural for a whole Kuwaiti family?",
+        "options": [
+          "-kum (tislam īdkum)",
+          "-ak",
+          "-ī"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 20,
+      "title": "Instant Negation: mā (Verbs) vs. mū (Adjectives)",
+      "tag": "Grammar Basics",
+      "intention": "Negate any Kuwaiti verb with mā and any noun/adjective with mū",
+      "explanation": "Two tiny words handle 95% of negation: put mā before VERBS (mā adrī = I don't know, mā fahamt = I didn't understand, mābī = I don't want). Put mū before ADJECTIVES/NOUNS (mū zēn = not good, mū mushkila = no problem).",
+      "examples": [
+        {
+          "arabic": "ما أدري، ما فهمت",
+          "plain": "ما + verb",
+          "sayIt": "maa AD-ree / maa fa-HAMT",
+          "meaning": "I don't know / I didn't understand",
+          "audioId": "p23"
+        },
+        {
+          "arabic": "ما قصّرتوا",
+          "plain": "ما + verb",
+          "sayIt": "maa gas-SAR-taw",
+          "meaning": "You didn't fall short (deep thanks)",
+          "audioId": "p68"
+        }
+      ],
+      "quiz": {
+        "prompt": "How do you say 'not good' (negating the adjective zēn)?",
+        "options": [
+          "mū zēn",
+          "mā zēn",
+          "lā zēn"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 21,
+      "title": "Kuwaiti Power Pair: aku & māku",
+      "tag": "Kuwaiti Essentials",
+      "intention": "Use aku ('there is') and māku ('there isn't') across social and work talk",
+      "explanation": "Unmistakably Kuwaiti! 'aku' = there is/are; 'māku' = there isn't/aren't. Works everywhere—from casual 'shaku māku?' (what's up?) to engineering 'aku mushkila b-is-system' (there's an issue in the system).",
+      "examples": [
+        {
+          "arabic": "أكو، ماكو شي",
+          "plain": "أكو / ماكو",
+          "sayIt": "A-ku / MAA-ku SHAY",
+          "meaning": "There is / There's nothing",
+          "audioId": "p16"
+        },
+        {
+          "arabic": "أكو مشكلة بالسيستم",
+          "plain": "أكو + noun",
+          "sayIt": "A-ku MUSH-ki-la b-is-SYS-tem",
+          "meaning": "There's an issue in the system",
+          "audioId": "p110"
+        }
+      ],
+      "quiz": {
+        "prompt": "What does 'māku shay' mean?",
+        "options": [
+          "There is nothing / Nothing much",
+          "Everything is ready",
+          "Wait a second"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 22,
+      "title": "Happening Right Now: gāʿid + Verb",
+      "tag": "Verb Engine",
+      "intention": "Say what you are doing right this second using gāʿid",
+      "explanation": "Literally meaning 'sitting', Kuwaitis put gāʿid (m.) / gāʿda (f.) right before a present verb to mean '-ing right now': gāʿid atamarran = I'm working out right now!",
+      "examples": [
+        {
+          "arabic": "قاعد أتمرّن",
+          "plain": "قاعد + أتمرّن",
+          "sayIt": "GAA-id a-ta-MAR-ran",
+          "meaning": "I'm working out right now",
+          "audioId": "p26"
+        },
+        {
+          "arabic": "آنا أتعلّم كويتي",
+          "plain": "أتعلّم",
+          "sayIt": "AA-na at-AL-lam k-WAY-tee",
+          "meaning": "I'm learning Kuwaiti",
+          "audioId": "p81"
+        }
+      ],
+      "quiz": {
+        "prompt": "Putting 'gāʿid' before a present verb means:",
+        "options": [
+          "The action is happening right now (-ing)",
+          "It happened yesterday",
+          "It is forbidden"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 23,
+      "title": "Instant Future: ba- + Verb",
+      "tag": "Verb Engine",
+      "intention": "Express quick plans with the Kuwaiti ba- prefix",
+      "explanation": "Glue 'ba-' onto the front of an 'I' verb to say 'I'm going to...': ba-rūḥ (I'm going to go), bā-khidh (I'll take). Super fast and natural in daily texts!",
+      "examples": [
+        {
+          "arabic": "بروح البحر",
+          "plain": "بـ + روح",
+          "sayIt": "ba-ROOH il-BA-har",
+          "meaning": "I'm going to the seafront",
+          "audioId": "p46"
+        },
+        {
+          "arabic": "لحظة، باخذ راحة",
+          "plain": "بـ + آخذ",
+          "sayIt": "LAH-dha, BAA-khidh RAA-ha",
+          "meaning": "One sec, I'll take a rest",
+          "audioId": "p43"
+        }
+      ],
+      "quiz": {
+        "prompt": "What does 'ba-rūḥ il-jim' mean?",
+        "options": [
+          "I'm going to the gym",
+          "I came from the gym",
+          "Where is the gym?"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 24,
+      "title": "The 6 Kuwaiti Question Words",
+      "tag": "Conversation Glue",
+      "intention": "Ask any everyday question with shinu, wēn, lēsh, mita, minu, b-cham",
+      "explanation": "Master these 6 words and you can keep any conversation going: shinu (what), wēn (where), lēsh (why), mita (when), minu (who), b-cham (how much).",
+      "examples": [
+        {
+          "arabic": "شنو هذا؟ وين؟",
+          "plain": "شنو / وين",
+          "sayIt": "shi-nu HAA-dha? / WAYN?",
+          "meaning": "What is this? / Where?",
+          "audioId": "p21"
+        },
+        {
+          "arabic": "ليش؟ متى؟ منو؟",
+          "plain": "ليش / متى / منو",
+          "sayIt": "LAYSH? / MI-ta? / MI-nu?",
+          "meaning": "Why? / When? / Who?",
+          "audioId": "p36"
+        }
+      ],
+      "quiz": {
+        "prompt": "Which Kuwaiti word asks 'Who?'",
+        "options": [
+          "minu (منو)",
+          "shinu (شنو)",
+          "mita (متى)"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 25,
+      "title": "Saying 'I Have / Do You Have': ʿind-",
+      "tag": "Verb Engine",
+      "intention": "Combine ʿind- with -ī, -ak, -ich to express having time, meetings, or things",
+      "explanation": "Arabic has no verb 'to have'—instead use ʿind ('at/with') + pronoun ending: ʿindī (I have), mā ʿindī (I don't have), ʿindich (you f. have), ʿindak (you m. have).",
+      "examples": [
+        {
+          "arabic": "عندج وقت اليوم؟",
+          "plain": "عند + ج",
+          "sayIt": "IN-dich WAGT il-YOM?",
+          "meaning": "Do you have time today? (f.)",
+          "audioId": "p34"
+        },
+        {
+          "arabic": "عندي اجتماع اليوم",
+          "plain": "عند + ي",
+          "sayIt": "IN-dee ij-ti-MAA il-YOM",
+          "meaning": "I have a meeting today",
+          "audioId": "p109"
+        }
+      ],
+      "quiz": {
+        "prompt": "How do you say 'I have a meeting today'?",
+        "options": [
+          "ʿindī ijtimāʿ il-yōm",
+          "ʿindak ijtimāʿ il-yōm",
+          "māku ijtimāʿ"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 26,
+      "title": "Kuwaiti Family & Hospitality Grammar",
+      "tag": "Cultural Basics",
+      "intention": "Use ʿammī, khāltī, and respectful plural -kum naturally",
+      "explanation": "In Kuwaiti homes, addressing elders as ʿammī (Uncle) and khāltī (Auntie) and using the warm group plural -kum (gawwākum Allah, inʿam Allah ʿalēkum) instantly signals warmth and respect.",
+      "examples": [
+        {
+          "arabic": "قوّاكم الله",
+          "plain": "-كم (-kum)",
+          "sayIt": "gaw-WAA-kum AL-lah",
+          "meaning": "May God give you all strength!",
+          "audioId": "p60"
+        },
+        {
+          "arabic": "أنعم الله عليكم",
+          "plain": "عليـكم",
+          "sayIt": "in-am AL-lah a-LAY-kum",
+          "meaning": "May God bless you for this meal!",
+          "audioId": "p77"
+        }
+      ],
+      "quiz": {
+        "prompt": "When should you say 'inʿam Allah ʿalēkum'?",
+        "options": [
+          "After finishing a meal at someone's home",
+          "Before entering the gym",
+          "When asking the price"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 27,
+      "title": "Word Decoding Workshop",
+      "tag": "Reading Fluency",
+      "intention": "Decode multi-letter Kuwaiti words right-to-left using the letters you learned",
+      "explanation": "Put your alphabet together! Read right-to-left, spotting prefixes like ال (il-) and بـ (b- = in/at) and suffixes like ي (-ī = my) and ـة (-a).",
+      "examples": [
+        {
+          "arabic": "شغلي بمصانع الألبان",
+          "plain": "شغل+ي | بـ+مصانع | الـ+ألبان",
+          "sayIt": "SHIGH-lee b-ma-SAA-ni il-al-BAAN",
+          "meaning": "My work is in dairy factories",
+          "audioId": "p103"
+        },
+        {
+          "arabic": "المكينة شغّالة تمام",
+          "plain": "الـ+مكينة | شغّال+ة",
+          "sayIt": "il-ma-KEE-na shagh-GHAA-la ta-MAAM",
+          "meaning": "The machine is running great",
+          "audioId": "p108"
+        }
+      ],
+      "quiz": {
+        "prompt": "In شغلي (shighlī = my work), what does the final ي (-ī) mean?",
+        "options": [
+          "My",
+          "The",
+          "Not"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "day": 28,
+      "title": "Kuwaiti–English Engineering Code-Switching",
+      "tag": "Career & Business",
+      "intention": "Blend Kuwaiti sentence frames cleanly with English engineering terms",
+      "explanation": "In Kuwaiti plants and offices, engineers naturally drop English technical words (automation, PLC, SCADA, system, line, quality) right into Kuwaiti grammar frames with 'il-' or 'b-is-'!",
+      "examples": [
+        {
+          "arabic": "أشتغل بالأتمتة والأوتوميشن",
+          "plain": "بـ+الـ+أوتوميشن",
+          "sayIt": "ash-TA-ghil b-il-au-to-MAY-shun",
+          "meaning": "I work in automation",
+          "audioId": "p102"
+        },
+        {
+          "arabic": "خوش مشروع، الله يوفقكم",
+          "plain": "خوش + noun",
+          "sayIt": "KHOSH mash-ROO, AL-lah y-waf-FIG-kum",
+          "meaning": "Great project, may God grant you success!",
+          "audioId": "p112"
+        }
+      ],
+      "quiz": {
+        "prompt": "How do Kuwaiti engineers naturally say 'in the system'?",
+        "options": [
+          "b-is-system (بالسيستم)",
+          "fī system-un",
+          "system māku"
+        ],
+        "answer": 0
+      }
     }
   ]
 }

@@ -137,122 +137,87 @@
         </button>
       </div>
 
-      <!-- User + Cloud Sync Strip -->
+      <!-- Slim User + Cloud Sync Strip -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
         <div class="flex items-center gap-2 min-w-0">
           <img id="user-avatar" src="" alt="" class="hidden w-6 h-6 rounded-full border border-[var(--border)] shrink-0" />
           <span id="user-name" class="font-semibold text-[var(--foreground)] truncate">Signed in</span>
           <span id="sync-pill" class="px-2 py-0.5 rounded-md font-mono bg-[var(--content)] border border-[var(--card-border)] text-[var(--success)] shrink-0">☁️ Synced</span>
         </div>
-        <span class="text-[var(--muted-foreground)]">Urban Kuwaiti (Lahja Kuwaitiyya) · Syllable-Stress Phonetics</span>
-      </div>
-
-      <!-- Compact Metrics Row -->
-      <div class="grid grid-cols-4 gap-2 pt-1 text-center">
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl py-1.5 px-1.5">
-          <div id="stat-due" class="text-sm sm:text-base font-bold font-mono tabular-nums text-[var(--warning)]">0</div>
-          <div class="text-xs text-[var(--muted-foreground)]">Reviews</div>
-        </div>
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl py-1.5 px-1.5">
-          <div id="stat-new" class="text-sm sm:text-base font-bold font-mono tabular-nums text-[var(--primary)]">0</div>
-          <div class="text-xs text-[var(--muted-foreground)]">New</div>
-        </div>
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl py-1.5 px-1.5">
-          <div id="stat-unlocked" class="text-sm sm:text-base font-bold font-mono tabular-nums text-[var(--foreground)]">0/112</div>
-          <div class="text-xs text-[var(--muted-foreground)]">Unlocked</div>
-        </div>
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl py-1.5 px-1.5">
-          <div id="stat-level" class="text-sm sm:text-base font-bold font-mono tabular-nums text-[var(--success)]">Lvl 1</div>
-          <div class="text-xs text-[var(--muted-foreground)]">Rank</div>
-        </div>
+        <span class="text-[var(--muted-foreground)]">15 min/day · Guided Kuwaiti Blocks</span>
       </div>
     </header>
 
-    <!-- Scrollable 6-Tab Navigation -->
+    <!-- Clean Navigation Strip -->
     <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" aria-label="Main sections">
-      <button type="button" data-tab="today" onclick="switchTab('today')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Today</button>
-      <button type="button" data-tab="games" onclick="switchTab('games')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Games &amp; Test</button>
-      <button type="button" data-tab="watch" onclick="switchTab('watch')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Watch &amp; Immerse</button>
+      <button type="button" data-tab="today" onclick="switchTab('today')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Today's Lesson</button>
+      <button type="button" data-tab="basics" onclick="switchTab('basics')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Letters &amp; Basics</button>
+      <button type="button" data-tab="games" onclick="switchTab('games')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Practice &amp; Test</button>
       <button type="button" data-tab="dialogues" onclick="switchTab('dialogues')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Dialogues</button>
+      <button type="button" data-tab="watch" onclick="switchTab('watch')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Watch</button>
       <button type="button" data-tab="library" onclick="switchTab('library')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Library</button>
-      <button type="button" data-tab="progress" onclick="switchTab('progress')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Progress &amp; Rewards</button>
+      <button type="button" data-tab="progress" onclick="switchTab('progress')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0">Progress</button>
     </nav>
 
-    <!-- TAB 1: TODAY -->
+    <!-- TAB 1: TODAY'S STRUCTURED DAILY LESSON (4 CHECKABLE BLOCKS, ONE ACTIVE AT A TIME) -->
     <section id="tab-today" class="space-y-4">
-      <div id="weakness-banner" class="hidden bg-[var(--card)] border border-[var(--warning)] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="min-w-0">
-          <div class="text-xs font-bold text-[var(--warning)]" id="weakness-title">Weakness Focus Detected</div>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5" id="weakness-tip"></p>
+      <!-- Card 1: Day Selector & Daily Learning Intention Checklist -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div id="lesson-week-label" class="text-xs font-semibold text-[var(--primary)]">Week 1 · Core Survival</div>
+            <h2 id="lesson-day-title" class="text-base sm:text-lg font-bold text-[var(--foreground)]">Day 1 Learning Intentions</h2>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="day-prev-btn" onclick="stepLessonDay(-1)"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">‹ Prev</button>
+            <span id="day-pill" class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)]">Day 1</span>
+            <button type="button" id="day-next-btn" onclick="stepLessonDay(1)"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Next ›</button>
+            <button type="button" onclick="unlockNextDayEarly()" id="unlock-early-btn"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer" title="Unlock next day early">+ Unlock</button>
+          </div>
         </div>
-        <button type="button" onclick="startWeaknessDrill()"
-          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0">
-          Start 5-Card Drill
-        </button>
+
+        <!-- Daily Progress Bar -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span id="checklist-progress-label" class="font-semibold text-[var(--muted-foreground)]">0 of 4 learning intentions checked</span>
+            <span class="font-mono text-[var(--muted-foreground)]">~15 min total</span>
+          </div>
+          <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden">
+            <div id="checklist-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 4 Checkable Learning Intention Blocks -->
+        <div id="daily-checklist-rows" class="space-y-2"></div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="srs-mode" onchange="renderTodayCard()"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
-            <option value="speak">Speaking: English → Kuwaiti</option>
-            <option value="listen">Listening: Kuwaiti Audio → English</option>
-            <option value="recognize">Recognition: Kuwaiti → English</option>
-          </select>
-          <span id="queue-badge" class="text-xs font-mono text-[var(--muted-foreground)]">Loading...</span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="exit-drill-btn" onclick="exitWeaknessDrill()" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
-            Exit Focus Drill
-          </button>
-          <button type="button" onclick="unlockNextDayEarly()" id="unlock-early-btn"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
-            + Unlock Next 4 Early
-          </button>
-        </div>
+      <!-- Card 2: Focused Active Block Workspace (ONLY 1 Block Displayed at a Time) -->
+      <div id="daily-block-stage" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5">
+        <div class="text-xs text-center text-[var(--muted-foreground)]">Loading today's learning block…</div>
       </div>
+    </section>
 
-      <div id="today-stage" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 text-center space-y-5">
-        <div class="text-xs text-[var(--muted-foreground)]">Loading your cloud-synced session…</div>
-      </div>
-
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 id="today-drip-title" class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Today's 4 Fresh Phrases</h2>
-          <span class="text-xs text-[var(--muted-foreground)]">CAPS = stressed syllable</span>
-        </div>
-        <div id="today-drip-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-      </div>
-
-      <!-- Daily Reflection & UX Feedback -->
+    <!-- TAB 2: LETTERS & BASICS (29 KUWAITI LETTERS + LETTER QUIZ + BASICS CHEAT-SHEET) -->
+    <section id="tab-basics" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-[var(--foreground)]">Daily 15-Second Reflection &amp; Site Check-In</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Synced to your cloud profile so we refine translations, tough topics &amp; UX every week (+15 XP).</p>
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">Kuwaiti Letters &amp; Building Blocks</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Master individual Arabic letters, how they connect, and the exact sounds Kuwaitis actually pronounce.</p>
           </div>
-          <span id="refl-saved-badge" class="hidden text-xs font-semibold text-[var(--success)]">Saved to Cloud ✓</span>
+          <span id="letters-learned-badge" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-[var(--content)] border border-[var(--card-border)] text-[var(--primary)]">0 / 29 letters</span>
         </div>
-        <form id="reflection-form" onsubmit="saveDailyReflection(event)" class="space-y-2.5">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="text-[var(--muted-foreground)] font-medium">How did today feel?</span>
-            <div class="flex gap-1.5">
-              <button type="button" data-mood="1" onclick="pickMood(1)" class="mood-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">1 Tough</button>
-              <button type="button" data-mood="3" onclick="pickMood(3)" class="mood-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">3 Solid</button>
-              <button type="button" data-mood="5" onclick="pickMood(5)" class="mood-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">5 Flowing!</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="refl-win" type="text" required placeholder="Phrase that clicked or win from today..."
-              class="px-3 py-2 rounded-xl text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
-            <input id="refl-ux" type="text" placeholder="Any tricky topic, translation question, or UI tweak?"
-              class="px-3 py-2 rounded-xl text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
-          </div>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-            Save Daily Reflection (+15 XP)
-          </button>
-        </form>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-bview="letters" onclick="setBasicsView('letters')" class="bview-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition">29 Kuwaiti Letters</button>
+          <button type="button" data-bview="quiz" onclick="setBasicsView('quiz')" class="bview-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition">Letter Sound Quiz</button>
+          <button type="button" data-bview="rules" onclick="setBasicsView('rules')" class="bview-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition">18 Basics Lessons</button>
+        </div>
       </div>
+
+      <div id="basics-stage" class="space-y-3"></div>
     </section>
 
     <!-- TAB 2: MINI-GAMES & KNOWLEDGE TEST -->
@@ -474,7 +439,9 @@
         watchedVideos: [],
         testScores: [],
         reflections: [],
-        logs: []
+        logs: [],
+        dailyChecklist: {},
+        learnedLetters: []
       };
     }
 
@@ -482,6 +449,13 @@
       const base = defaultState();
       if (!raw || typeof raw !== "object") return base;
       const toArr = (v, fallback) => Array.isArray(v) ? v : (v && typeof v === "object" ? Object.values(v) : fallback);
+      const rawCl = raw.dailyChecklist && typeof raw.dailyChecklist === "object" ? raw.dailyChecklist : {};
+      const cleanCl = {};
+      for (const [k, v] of Object.entries(rawCl)) {
+        if (v && typeof v === "object") {
+          cleanCl[k] = { b1: !!v.b1, b2: !!v.b2, b3: !!v.b3, b4: !!v.b4, bonusAwarded: !!v.bonusAwarded };
+        }
+      }
       return {
         cards: raw.cards && typeof raw.cards === "object" ? raw.cards : {},
         bonusDays: Number(raw.bonusDays || 0),
@@ -494,13 +468,24 @@
         watchedVideos: toArr(raw.watchedVideos, []),
         testScores: toArr(raw.testScores, []),
         reflections: toArr(raw.reflections, []),
-        logs: toArr(raw.logs, [])
+        logs: toArr(raw.logs, []),
+        dailyChecklist: cleanCl,
+        learnedLetters: toArr(raw.learnedLetters, [])
       };
     }
 
     let state = defaultState();
     let currentTab = "today";
     let libCat = "unlocked";
+    let selectedDay = null;
+    let activeBlock = 1;
+    let block1Step = 0;
+    let block1QuizResult = null;
+    let block2Step = 0;
+    let block3Mode = "speak";
+    let basicsView = "letters";
+    let basicsFamily = "all";
+    let letterQuizState = null;
     let sessionQueue = [];
     let sessionFlipped = false;
     let activeWeaknessTopic = null;
@@ -738,23 +723,174 @@
       return { reps, interval, ease: Number(ease.toFixed(2)), lapses, due: localDateStr(interval), lastReviewed: localDateStr(0) };
     }
 
+    function getActiveDay() {
+      if (!CURRICULUM) return 1;
+      const unlocked = getUnlockedDay();
+      if (selectedDay === null || selectedDay < 1) selectedDay = unlocked;
+      if (selectedDay > unlocked) selectedDay = unlocked;
+      return selectedDay;
+    }
+
+    function getDayChecklist(dayNum) {
+      const key = `d${dayNum}`;
+      if (!state.dailyChecklist) state.dailyChecklist = {};
+      if (!state.dailyChecklist[key]) {
+        state.dailyChecklist[key] = { b1: false, b2: false, b3: false, b4: false, bonusAwarded: false };
+      }
+      return state.dailyChecklist[key];
+    }
+
+    function markBlockDone(dayNum, blockNum, silent = false) {
+      const cl = getDayChecklist(dayNum);
+      const bk = `b${blockNum}`;
+      const wasDone = !!cl[bk];
+      cl[bk] = true;
+      if (!wasDone) {
+        recordActivity(15);
+      }
+      if (blockNum === 1 && CURRICULUM && CURRICULUM.alphabet) {
+        const dayLetters = CURRICULUM.alphabet.filter(l => l.day === dayNum);
+        if (!state.learnedLetters) state.learnedLetters = [];
+        dayLetters.forEach(l => {
+          if (!state.learnedLetters.includes(l.id)) state.learnedLetters.push(l.id);
+        });
+      }
+      if (cl.b1 && cl.b2 && cl.b3 && cl.b4 && !cl.bonusAwarded) {
+        cl.bonusAwarded = true;
+        recordActivity(30);
+      }
+      if (!silent) saveState();
+    }
+
+    function toggleChecklistItem(blockNum, ev) {
+      if (ev) ev.stopPropagation();
+      const dayNum = getActiveDay();
+      const cl = getDayChecklist(dayNum);
+      const bk = `b${blockNum}`;
+      if (cl[bk]) {
+        cl[bk] = false;
+        saveState();
+      } else {
+        markBlockDone(dayNum, blockNum, false);
+      }
+      renderTodayLesson();
+      renderBasicsTab();
+    }
+
+    function selectDailyBlock(blockNum) {
+      stopAudioPlayback();
+      activeBlock = blockNum;
+      block1QuizResult = null;
+      if (blockNum === 3) {
+        sessionQueue = buildTodayQueue();
+        sessionFlipped = false;
+      }
+      renderTodayLesson();
+    }
+
+    function completeAndAdvanceBlock(blockNum) {
+      stopAudioPlayback();
+      const dayNum = getActiveDay();
+      markBlockDone(dayNum, blockNum, false);
+      if (blockNum < 4) {
+        activeBlock = blockNum + 1;
+        block1QuizResult = null;
+        if (activeBlock === 2) block2Step = 0;
+        if (activeBlock === 3) {
+          sessionQueue = buildTodayQueue();
+          sessionFlipped = false;
+        }
+      }
+      renderTodayLesson();
+      renderBasicsTab();
+    }
+
+    function stepLessonDay(delta) {
+      if (!CURRICULUM) return;
+      stopAudioPlayback();
+      const unlocked = getUnlockedDay();
+      const next = Math.min(unlocked, Math.max(1, getActiveDay() + delta));
+      if (next === selectedDay) return;
+      selectedDay = next;
+      activeBlock = 1;
+      block1Step = 0;
+      block1QuizResult = null;
+      block2Step = 0;
+      activeWeaknessTopic = null;
+      sessionQueue = buildTodayQueue();
+      sessionFlipped = false;
+      renderTodayLesson();
+    }
+
+    function stepBlock1Letter(delta) {
+      if (!CURRICULUM) return;
+      stopAudioPlayback();
+      const letters = (CURRICULUM.alphabet || []).filter(l => l.day === getActiveDay());
+      if (!letters.length) return;
+      block1Step = Math.min(letters.length - 1, Math.max(0, block1Step + delta));
+      renderActiveBlock();
+    }
+
+    function jumpBlock1Letter(idx) {
+      stopAudioPlayback();
+      block1Step = idx;
+      renderActiveBlock();
+    }
+
+    function answerBlock1Quiz(optIdx, correctIdx) {
+      block1QuizResult = { picked: optIdx, correct: correctIdx, ok: optIdx === correctIdx };
+      if (optIdx === correctIdx) {
+        recordActivity(5);
+        saveState();
+      }
+      renderActiveBlock();
+    }
+
+    function stepBlock2Phrase(delta) {
+      if (!CURRICULUM) return;
+      stopAudioPlayback();
+      const phrases = CURRICULUM.phrases.filter(p => p.day === getActiveDay());
+      if (!phrases.length) return;
+      block2Step = Math.min(phrases.length - 1, Math.max(0, block2Step + delta));
+      renderActiveBlock();
+    }
+
+    function jumpBlock2Phrase(idx) {
+      stopAudioPlayback();
+      block2Step = idx;
+      renderActiveBlock();
+    }
+
+    function setBlock3Mode(val) {
+      stopAudioPlayback();
+      block3Mode = val;
+      renderActiveBlock();
+    }
+
     function buildTodayQueue() {
       if (!CURRICULUM) return [];
       const today = localDateStr(0);
+      const dayNum = getActiveDay();
       const maxDay = getUnlockedDay();
       if (activeWeaknessTopic) {
         const pool = CURRICULUM.phrases.filter(p => p.topic === activeWeaknessTopic && p.day <= Math.max(maxDay, 14));
         return pool.sort(() => Math.random() - 0.5).slice(0, 5).map(p => ({ phrase: p, kind: "focus" }));
       }
-      const due = [], fresh = [];
+      // Focused Block 3 queue: selected day's 4 phrases + up to 6 due reviews (never an overwhelming wall!)
+      const dayPhrases = CURRICULUM.phrases.filter(p => p.day === dayNum).map(p => ({
+        phrase: p,
+        kind: state.cards[p.id] ? "review" : "new"
+      }));
+      const due = [];
       for (const p of CURRICULUM.phrases) {
-        if (p.day > maxDay) continue;
+        if (p.day > maxDay || p.day === dayNum) continue;
         const c = state.cards[p.id];
-        if (!c) fresh.push({ phrase: p, kind: "new" });
-        else if (c.due <= today) due.push({ phrase: p, kind: "review", overdue: daysBetween(c.due, today) });
+        if (c && c.due <= today) {
+          due.push({ phrase: p, kind: "review", overdue: daysBetween(c.due, today) });
+        }
       }
       due.sort((a, b) => b.overdue - a.overdue);
-      return [...due, ...fresh];
+      return [...dayPhrases, ...due.slice(0, 6)];
     }
 
     function rateCurrentCard(quality) {
@@ -767,28 +903,29 @@
       recordActivity(quality >= 3 ? 10 : 5);
       if (quality === 1) sessionQueue.splice(Math.min(2, sessionQueue.length), 0, { phrase: p, kind: "relearn" });
       sessionFlipped = false;
+      if (!sessionQueue.length && !activeWeaknessTopic) {
+        markBlockDone(getActiveDay(), 3, true);
+      }
       saveState();
-      renderTodayCard();
-      renderTodayDrip();
+      renderTodayLesson();
     }
 
     function startWeaknessDrill(topicId) {
       const w = topicId ? CURRICULUM.topics.find(t => t.id === topicId) : getWeakestTopic();
       if (!w) return;
       activeWeaknessTopic = w.id;
+      activeBlock = 3;
       sessionQueue = buildTodayQueue();
       sessionFlipped = false;
-      document.getElementById("exit-drill-btn").classList.remove("hidden");
       switchTab("today");
-      renderTodayCard();
+      renderTodayLesson();
     }
 
     function exitWeaknessDrill() {
       activeWeaknessTopic = null;
-      document.getElementById("exit-drill-btn").classList.add("hidden");
       sessionQueue = buildTodayQueue();
       sessionFlipped = false;
-      renderTodayCard();
+      renderTodayLesson();
     }
 
     function unlockNextDayEarly() {
@@ -796,75 +933,450 @@
       const maxDay = Math.max(...CURRICULUM.phrases.map(p => p.day));
       if (getUnlockedDay() >= maxDay) return;
       state.bonusDays = (state.bonusDays || 0) + 1;
+      selectedDay = getUnlockedDay();
+      activeBlock = 1;
+      block1Step = 0;
+      block1QuizResult = null;
+      block2Step = 0;
       activeWeaknessTopic = null;
-      document.getElementById("exit-drill-btn").classList.add("hidden");
       saveState();
       sessionQueue = buildTodayQueue();
       sessionFlipped = false;
-      renderTodayCard();
-      renderTodayDrip();
+      renderTodayLesson();
+      renderBasicsTab();
       renderLibrary();
     }
 
     function updateHeaderStats() {
       if (!CURRICULUM) return;
-      const today = localDateStr(0);
       const dayNum = getUnlockedDay();
       const maxDay = Math.max(...CURRICULUM.phrases.map(p => p.day));
-      const unlocked = CURRICULUM.phrases.filter(p => p.day <= dayNum);
-      const dueCount = unlocked.filter(p => state.cards[p.id] && state.cards[p.id].due <= today).length;
-      const newCount = unlocked.filter(p => !state.cards[p.id]).length;
-      const { cur } = getLevelInfo(state.xp || 0);
-
-      document.getElementById("hdr-day").textContent = `Day ${dayNum} of ${maxDay}`;
-      document.getElementById("hdr-streak").textContent = `🔥 ${state.streak || 0}d streak`;
-      document.getElementById("hdr-xp").textContent = `${state.xp || 0} XP`;
-      document.getElementById("stat-due").textContent = dueCount;
-      document.getElementById("stat-new").textContent = newCount;
-      document.getElementById("stat-unlocked").textContent = `${unlocked.length}/${CURRICULUM.phrases.length}`;
-      document.getElementById("stat-level").textContent = `Lvl ${cur.level}`;
+      const hdrDay = document.getElementById("hdr-day");
+      const hdrStreak = document.getElementById("hdr-streak");
+      const hdrXp = document.getElementById("hdr-xp");
+      if (hdrDay) hdrDay.textContent = `Day ${dayNum} of ${maxDay}`;
+      if (hdrStreak) hdrStreak.textContent = `🔥 ${state.streak || 0}d streak`;
+      if (hdrXp) hdrXp.textContent = `${state.xp || 0} XP`;
 
       const unlockBtn = document.getElementById("unlock-early-btn");
-      if (dayNum >= maxDay) { unlockBtn.textContent = "All 28 Days Unlocked ✓"; unlockBtn.disabled = true; unlockBtn.classList.add("opacity-50"); }
-      else { unlockBtn.textContent = `+ Unlock Day ${dayNum + 1} Early (+4)`; unlockBtn.disabled = false; unlockBtn.classList.remove("opacity-50"); }
+      if (unlockBtn) {
+        if (dayNum >= maxDay) { unlockBtn.textContent = "All 28 ✓"; unlockBtn.disabled = true; unlockBtn.classList.add("opacity-50"); }
+        else { unlockBtn.textContent = `+ Day ${dayNum + 1}`; unlockBtn.disabled = false; unlockBtn.classList.remove("opacity-50"); }
+      }
     }
 
     function renderWeaknessBanner() {
-      const w = getWeakestTopic();
-      const el = document.getElementById("weakness-banner");
-      if (!w || activeWeaknessTopic) { el.classList.add("hidden"); return; }
-      el.classList.remove("hidden");
-      document.getElementById("weakness-title").textContent = `Focus Recommended: ${w.label} (${w.acc}% accuracy)`;
-      document.getElementById("weakness-tip").textContent = w.tip;
+      // Rendered calmly inside Block 3 when relevant (never cluttering the top of Today)
     }
 
     function revealTodayCard() {
       sessionFlipped = true;
-      renderTodayCard();
+      renderActiveBlock();
       if (sessionQueue.length) {
         playKuwaitiAudio(sessionQueue[0].phrase.id, 1.0);
       }
     }
 
-    function renderTodayCard() {
-      const stage = document.getElementById("today-stage");
-      const badge = document.getElementById("queue-badge");
+    function renderTodayLesson() {
       if (!CURRICULUM) return;
+      renderDailyChecklist();
+      renderActiveBlock();
+    }
+
+    function renderDailyChecklist() {
+      const dayNum = getActiveDay();
+      const unlocked = getUnlockedDay();
+      const maxDay = Math.max(...CURRICULUM.phrases.map(p => p.day));
+      const weekObj = (CURRICULUM.weeks || []).find(w => dayNum >= w.days[0] && dayNum <= w.days[1]) || { week: 1, title: "Week 1" };
+      const cl = getDayChecklist(dayNum);
+
+      document.getElementById("lesson-week-label").textContent = weekObj.title;
+      document.getElementById("lesson-day-title").textContent = `Day ${dayNum} Learning Intentions`;
+      document.getElementById("day-pill").textContent = `Day ${dayNum}/${unlocked}`;
+
+      const prevBtn = document.getElementById("day-prev-btn");
+      const nextBtn = document.getElementById("day-next-btn");
+      prevBtn.disabled = dayNum <= 1;
+      prevBtn.classList.toggle("opacity-40", dayNum <= 1);
+      nextBtn.disabled = dayNum >= unlocked;
+      nextBtn.classList.toggle("opacity-40", dayNum >= unlocked);
+
+      const dayLetters = (CURRICULUM.alphabet || []).filter(l => l.day === dayNum);
+      const dayBasic = (CURRICULUM.basicsLessons || []).find(b => b.day === dayNum);
+      const dayPhrases = CURRICULUM.phrases.filter(p => p.day === dayNum);
+      const dlgForWeek = (CURRICULUM.dialogues || []).find(d => d.week === weekObj.week) || (CURRICULUM.dialogues || [])[0];
+
+      const b1Intention = dayLetters.length
+        ? `Learn ${dayLetters.length} letters: ${dayLetters.map(l => `${l.letter} (${l.name})`).join(" · ")}`
+        : (dayBasic ? `${dayBasic.title} — ${dayBasic.intention}` : "Review Kuwaiti letter & sound basics");
+
+      const b2Intention = `Hear & shadow Day ${dayNum}'s ${dayPhrases.length} core phrases one by one (${dayPhrases.slice(0, 2).map(p => p.sayIt || p.phonetic).join(", ")}…)`;
+      const b3Intention = `Active recall on Day ${dayNum} phrases + due spaced reviews`;
+      const b4Intention = `Listen to ${dlgForWeek ? dlgForWeek.title : "a Kuwaiti clip"} & log 1 daily takeaway`;
+
+      const blocks = [
+        { num: 1, label: "Block 1 · Letters & Basics", mins: "3 min", intention: b1Intention, done: !!cl.b1 },
+        { num: 2, label: "Block 2 · Today's 4 Core Phrases", mins: "5 min", intention: b2Intention, done: !!cl.b2 },
+        { num: 3, label: "Block 3 · Quick Recall & Review", mins: "5 min", intention: b3Intention, done: !!cl.b3 },
+        { num: 4, label: "Block 4 · Context & Daily Check-Off", mins: "2 min", intention: b4Intention, done: !!cl.b4 }
+      ];
+
+      const doneCount = blocks.filter(b => b.done).length;
+      const pct = Math.round((doneCount / 4) * 100);
+      document.getElementById("checklist-progress-bar").style.width = `${pct}%`;
+      document.getElementById("checklist-progress-label").innerHTML = doneCount === 4
+        ? `<span class="text-[var(--success)] font-bold">4 of 4 Complete — شغل عدل! (SHI-ghil A-dil!)</span>`
+        : `${doneCount} of 4 learning intentions checked`;
+
+      document.getElementById("daily-checklist-rows").innerHTML = blocks.map(b => {
+        const isActive = activeBlock === b.num;
+        return `
+          <div onclick="selectDailyBlock(${b.num})"
+            class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+              isActive
+                ? 'bg-[var(--accent)]/40 border-[var(--primary)] shadow-xs'
+                : 'bg-[var(--content)] border-[var(--card-border)] hover:border-[var(--primary)]/50'
+            }">
+            <button type="button" onclick="toggleChecklistItem(${b.num}, event)" aria-label="Toggle ${b.label}"
+              class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold shrink-0 cursor-pointer transition ${
+                b.done
+                  ? 'bg-[var(--success)] border-[var(--success)] text-white'
+                  : 'bg-[var(--card)] border-[var(--border)] text-transparent hover:border-[var(--primary)]'
+              }">✓</button>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold ${b.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${b.label}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-[11px] font-mono text-[var(--muted-foreground)]">${b.mins}</span>
+                  ${isActive ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">OPEN</span>` : ''}
+                </div>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">${escapeHtml(b.intention)}</p>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderActiveBlock() {
+      const stage = document.getElementById("daily-block-stage");
+      if (!stage || !CURRICULUM) return;
+      if (activeBlock === 1) renderBlock1Basics(stage);
+      else if (activeBlock === 2) renderBlock2Phrases(stage);
+      else if (activeBlock === 3) renderBlock3Recall(stage);
+      else renderBlock4Context(stage);
+    }
+
+    function renderBlock1Basics(stage) {
+      const dayNum = getActiveDay();
+      const dayLetters = (CURRICULUM.alphabet || []).filter(l => l.day === dayNum);
+      const cl = getDayChecklist(dayNum);
+
+      if (dayLetters.length) {
+        if (block1Step >= dayLetters.length) block1Step = 0;
+        const L = dayLetters[block1Step];
+        // Build quick deterministic 3-choice letter sound spotter from today's letters + 1 neighbor
+        const quizTarget = dayLetters[dayLetters.length - 1];
+        const distractors = (CURRICULUM.alphabet || []).filter(x => x.id !== quizTarget.id).slice(0, 2);
+        const quizOpts = [quizTarget, ...distractors].sort((a, b) => a.id.localeCompare(b.id));
+        const correctIdx = quizOpts.findIndex(x => x.id === quizTarget.id);
+
+        stage.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Block 1 · Kuwaiti Letter &amp; Sound Lab</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Step through Day ${dayNum}'s ${dayLetters.length} letters one at a time</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${dayLetters.map((item, i) => `
+                  <button type="button" onclick="jumpBlock1Letter(${i})"
+                    class="w-8 h-8 rounded-lg text-base font-bold border cursor-pointer transition ${
+                      i === block1Step
+                        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                        : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+                    }">${item.letter}</button>`).join("")}
+              </div>
+            </div>
+
+            <!-- Single Focused Letter Card -->
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-4">
+                  <div dir="rtl" class="w-20 h-20 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-5xl font-bold text-[var(--primary)] shrink-0 shadow-xs">
+                    ${L.letter}
+                  </div>
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-lg font-bold text-[var(--foreground)]">${escapeHtml(L.name)}</span>
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(L.family)}</span>
+                    </div>
+                    <div class="text-sm font-bold text-[var(--primary)]">Sound: ${escapeHtml(L.sound)}</div>
+                    <div>
+                      <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold ${L.connectsLeft ? 'bg-[var(--card)] text-[var(--success)] border border-[var(--card-border)]' : 'bg-[var(--card)] text-[var(--warning)] border border-[var(--warning)]/40'}">
+                        ${L.connectsLeft ? 'Connects on both sides ✓' : 'Non-Connector (never joins left!)'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">Letter ${block1Step + 1} of ${dayLetters.length}</span>
+              </div>
+
+              <!-- 4 Joined Shapes Visual Strip -->
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">How it changes shape inside words (Read Right → Left)</div>
+                <div dir="rtl" class="grid grid-cols-4 gap-2 text-center">
+                  <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl py-2 px-1">
+                    <div class="text-2xl font-bold text-[var(--foreground)]">${L.forms.iso}</div>
+                    <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5" dir="ltr">Alone</div>
+                  </div>
+                  <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl py-2 px-1">
+                    <div class="text-2xl font-bold text-[var(--foreground)]">${L.forms.init}</div>
+                    <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5" dir="ltr">Start</div>
+                  </div>
+                  <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl py-2 px-1">
+                    <div class="text-2xl font-bold text-[var(--foreground)]">${L.forms.med}</div>
+                    <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5" dir="ltr">Middle</div>
+                  </div>
+                  <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl py-2 px-1">
+                    <div class="text-2xl font-bold text-[var(--foreground)]">${L.forms.fin}</div>
+                    <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5" dir="ltr">End</div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(L.kuwaitiNote)}</p>
+
+              <!-- Real Kuwaiti Anchor Word Audio -->
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                <div>
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Hear it in a real Kuwaiti word</div>
+                  <div class="flex flex-wrap items-baseline gap-2 mt-0.5">
+                    <span dir="rtl" class="text-xl font-bold text-[var(--primary)]">${escapeHtml(L.anchorWord)}</span>
+                    <span class="text-sm font-bold text-[var(--foreground)]">${escapeHtml(L.anchorSayIt)}</span>
+                    <span class="text-xs text-[var(--muted-foreground)]">— ${escapeHtml(L.anchorMeaning)}</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="playKuwaitiAudio('${L.anchorPhraseId}', 1.0)"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Hear Kuwaiti</button>
+                  <button type="button" onclick="playKuwaitiAudio('${L.anchorPhraseId}', 0.72)"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">🐢 0.72×</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-1">
+                <button type="button" onclick="stepBlock1Letter(-1)" ${block1Step === 0 ? 'disabled' : ''}
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer ${block1Step === 0 ? 'opacity-40' : ''}">← Previous Letter</button>
+                <button type="button" onclick="stepBlock1Letter(1)" ${block1Step === dayLetters.length - 1 ? 'disabled' : ''}
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer ${block1Step === dayLetters.length - 1 ? 'opacity-40' : ''}">Next Letter →</button>
+              </div>
+            </div>
+
+            <!-- Quick 1-Question Spotter Check -->
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4 space-y-2.5">
+              <div class="text-xs font-bold text-[var(--foreground)]">Quick Check: Which letter makes the sound "${escapeHtml(quizTarget.sound)}"?</div>
+              <div class="grid grid-cols-3 gap-2">
+                ${quizOpts.map((opt, idx) => {
+                  let cls = "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]";
+                  if (block1QuizResult) {
+                    if (idx === correctIdx) cls = "bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]";
+                    else if (idx === block1QuizResult.picked) cls = "bg-[var(--error)]/15 border-[var(--error)] text-[var(--error)]";
+                  }
+                  return `<button type="button" onclick="answerBlock1Quiz(${idx}, ${correctIdx})" class="py-2.5 rounded-xl border text-2xl font-bold cursor-pointer transition ${cls}">${opt.letter}</button>`;
+                }).join("")}
+              </div>
+              ${block1QuizResult ? `<div class="text-xs font-semibold ${block1QuizResult.ok ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${block1QuizResult.ok ? `✓ Spot on! ${quizTarget.letter} (${quizTarget.name}) = ${quizTarget.sound}` : `Good try — ${quizTarget.letter} (${quizTarget.name}) makes "${quizTarget.sound}"`}</div>` : ''}
+            </div>
+
+            <!-- Check Off & Advance -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" onclick="switchTab('basics')" class="text-xs font-semibold text-[var(--link)] hover:underline cursor-pointer">Browse all 29 letters →</button>
+              <button type="button" onclick="completeAndAdvanceBlock(1)"
+                class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shadow-xs">
+                ${cl.b1 ? 'Go to Block 2 · Core Phrases →' : '✓ Check Off Block 1 & Go to Block 2 →'}
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // Days 11-28: Focused Kuwaiti Basics Building Block
+      const basic = (CURRICULUM.basicsLessons || []).find(b => b.day === dayNum) || (CURRICULUM.basicsLessons || [])[0];
+      if (!basic) {
+        stage.innerHTML = `<div class="text-center py-4 text-xs text-[var(--muted-foreground)]">No basics lesson for this day.</div>`;
+        return;
+      }
+      stage.innerHTML = `
+        <div class="space-y-5">
+          <div class="pb-3 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Block 1 · ${escapeHtml(basic.tag)}</div>
+              <h3 class="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5">${escapeHtml(basic.title)}</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">Day ${dayNum} Basics</span>
+          </div>
+
+          <p class="text-sm text-[var(--foreground)] leading-relaxed">${escapeHtml(basic.explanation)}</p>
+
+          <div class="space-y-2.5">
+            ${basic.examples.map(ex => `
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="space-y-0.5">
+                  <div class="flex flex-wrap items-baseline gap-2">
+                    <span dir="rtl" class="text-lg font-bold text-[var(--primary)]">${escapeHtml(ex.arabic)}</span>
+                    <span class="text-xs font-mono text-[var(--muted-foreground)]">(${escapeHtml(ex.plain)})</span>
+                  </div>
+                  <div class="text-sm font-bold text-[var(--foreground)]">${escapeHtml(ex.sayIt)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(ex.meaning)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="playKuwaitiAudio('${ex.audioId}', 1.0)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Listen</button>
+                  <button type="button" onclick="playKuwaitiAudio('${ex.audioId}', 0.72)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] cursor-pointer">🐢</button>
+                </div>
+              </div>`).join("")}
+          </div>
+
+          ${basic.quiz ? `
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4 space-y-2.5">
+              <div class="text-xs font-bold text-[var(--foreground)]">Quick Check: ${escapeHtml(basic.quiz.prompt)}</div>
+              <div class="space-y-1.5">
+                ${basic.quiz.options.map((opt, idx) => {
+                  let cls = "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]";
+                  if (block1QuizResult) {
+                    if (idx === basic.quiz.answer) cls = "bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)] font-bold";
+                    else if (idx === block1QuizResult.picked) cls = "bg-[var(--error)]/15 border-[var(--error)] text-[var(--error)]";
+                  }
+                  return `<button type="button" onclick="answerBlock1Quiz(${idx}, ${basic.quiz.answer})" class="w-full text-left px-3.5 py-2 rounded-xl border text-xs cursor-pointer transition ${cls}">${escapeHtml(opt)}</button>`;
+                }).join("")}
+              </div>
+            </div>` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+            <button type="button" onclick="switchTab('basics')" class="text-xs font-semibold text-[var(--link)] hover:underline cursor-pointer">All Letters &amp; Basics →</button>
+            <button type="button" onclick="completeAndAdvanceBlock(1)"
+              class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+              ${cl.b1 ? 'Go to Block 2 · Core Phrases →' : '✓ Check Off Block 1 & Go to Block 2 →'}
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderBlock2Phrases(stage) {
+      const dayNum = getActiveDay();
+      const phrases = CURRICULUM.phrases.filter(p => p.day === dayNum);
+      const cl = getDayChecklist(dayNum);
+      if (!phrases.length) {
+        stage.innerHTML = `<div class="text-center py-4 text-xs text-[var(--muted-foreground)]">No phrases found for Day ${dayNum}.</div>`;
+        return;
+      }
+      if (block2Step >= phrases.length) block2Step = 0;
+      const p = phrases[block2Step];
+      const isLast = block2Step === phrases.length - 1;
+
+      stage.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Block 2 · Today's 4 Core Phrases</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Listen, slow down, and shadow out loud — one phrase at a time (CAPS = stressed syllable)</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${phrases.map((_, i) => `
+                <button type="button" onclick="jumpBlock2Phrase(${i})"
+                  class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border cursor-pointer transition ${
+                    i === block2Step
+                      ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                      : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+                  }">${i + 1}</button>`).join("")}
+            </div>
+          </div>
+
+          <!-- Single Focused Phrase Card -->
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-6 text-center space-y-4">
+            <div class="flex items-center justify-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--primary)]">Phrase ${block2Step + 1} of ${phrases.length}</span>
+              <span class="px-2.5 py-0.5 rounded-md font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(p.badge)}</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${escapeHtml(p.sayIt || p.phonetic)}</div>
+              <div dir="rtl" class="text-2xl font-bold text-[var(--primary)]">${escapeHtml(p.arabic)}</div>
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(p.phonetic)}</div>
+            </div>
+
+            <div class="text-base sm:text-lg font-semibold text-[var(--foreground)]">${escapeHtml(p.english)}</div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)"
+                class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shadow-xs">
+                ▶ Listen (Kuwaiti)
+              </button>
+              <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)"
+                class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+                🐢 0.72× Slow
+              </button>
+              <a href="${forvoLink(p.arabic)}" target="_blank" rel="noopener"
+                class="px-3 py-2.5 rounded-xl text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)]">
+                Forvo ↗
+              </a>
+            </div>
+
+            <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto leading-relaxed pt-1">${escapeHtml(p.tip)}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+            <button type="button" onclick="stepBlock2Phrase(-1)" ${block2Step === 0 ? 'disabled' : ''}
+              class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer ${block2Step === 0 ? 'opacity-40' : ''}">
+              ← Previous
+            </button>
+            ${isLast
+              ? `<button type="button" onclick="completeAndAdvanceBlock(2)" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">${cl.b2 ? 'Go to Block 3 · Recall →' : '✓ Check Off Block 2 & Go to Block 3 →'}</button>`
+              : `<button type="button" onclick="stepBlock2Phrase(1)" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Next Phrase (${block2Step + 2}/${phrases.length}) →</button>`
+            }
+          </div>
+        </div>`;
+    }
+
+    function renderBlock3Recall(stage) {
+      const dayNum = getActiveDay();
+      const cl = getDayChecklist(dayNum);
+      const weakest = getWeakestTopic();
+
+      const headerBar = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Block 3 · Active Recall &amp; Spaced Review</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${activeWeaknessTopic ? 'Weakness Focus Drill active' : `Focused on Day ${dayNum} + up to 6 due spaced reviews`}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="srs-mode" onchange="setBlock3Mode(this.value)"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+              <option value="speak" ${block3Mode === 'speak' ? 'selected' : ''}>Speaking: EN → KW</option>
+              <option value="listen" ${block3Mode === 'listen' ? 'selected' : ''}>Listening: Audio → EN</option>
+              <option value="recognize" ${block3Mode === 'recognize' ? 'selected' : ''}>Reading: KW → EN</option>
+            </select>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">${sessionQueue.length} left</span>
+            ${activeWeaknessTopic ? `<button type="button" onclick="exitWeaknessDrill()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">Exit Focus</button>` : ''}
+          </div>
+        </div>`;
 
       if (!sessionQueue.length) {
         const wasFocus = !!activeWeaknessTopic;
-        badge.textContent = "0 remaining";
         stage.innerHTML = `
-          <div class="py-5 space-y-3">
-            <div class="text-2xl font-bold text-[var(--success)]">شغل عدل! (SHI-ghil A-dil!)</div>
-            <div class="text-sm font-semibold text-[var(--foreground)]">${wasFocus ? 'Focus Weakness Drill Complete!' : 'All due reviews &amp; new phrases complete for today!'}</div>
-            <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">
-              ${wasFocus ? 'Strong work reinforcing that topic! Jump back to Today or test your mastery.' : 'Your progress is synced to Firebase Cloud. Try a 2-minute mini-game or watch a native Kuwaiti clip in Watch &amp; Immerse!'}
-            </p>
-            <div class="pt-1 flex flex-wrap justify-center gap-2">
-              ${wasFocus ? `<button type="button" onclick="exitWeaknessDrill()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Back to Today</button>` : ''}
-              <button type="button" onclick="switchTab('games')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Games &amp; Test</button>
-              <button type="button" onclick="switchTab('watch')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Watch Native Kuwaiti</button>
+          <div class="space-y-5">
+            ${headerBar}
+            <div class="py-6 text-center space-y-3">
+              <div class="text-2xl font-bold text-[var(--success)]">شغل عدل! (SHI-ghil A-dil!)</div>
+              <div class="text-sm font-semibold text-[var(--foreground)]">${wasFocus ? 'Focus Weakness Drill Complete!' : `Block 3 Recall Complete for Day ${dayNum}!`}</div>
+              <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">
+                Your spaced-repetition intervals are synced to Firebase Cloud so each phrase returns right before you forget it.
+              </p>
+              <div class="pt-2 flex flex-wrap justify-center gap-2">
+                ${wasFocus ? `<button type="button" onclick="exitWeaknessDrill()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] cursor-pointer">Back to Day ${dayNum} Recall</button>` : ''}
+                <button type="button" onclick="completeAndAdvanceBlock(3)" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                  ${cl.b3 ? 'Go to Block 4 · Context & Check-Off →' : '✓ Check Off Block 3 & Go to Block 4 →'}
+                </button>
+              </div>
             </div>
           </div>`;
         return;
@@ -872,79 +1384,58 @@
 
       const item = sessionQueue[0];
       const p = item.phrase;
-      const mode = document.getElementById("srs-mode").value;
-      const labelMap = { new: `New · Day ${p.day}`, review: "Spaced Review", relearn: "Re-learning", focus: "Weakness Focus Drill" };
+      const labelMap = { new: `Day ${p.day} Core`, review: "Spaced Review", relearn: "Re-learning", focus: "Weakness Drill" };
       const kindColor = (item.kind === "new") ? "text-[var(--primary)]" : "text-[var(--warning)]";
-      badge.textContent = `${sessionQueue.length} left`;
 
+      let bodyHtml = "";
       if (!sessionFlipped) {
-        if (mode === "speak") {
-          stage.innerHTML = `
-            <div class="space-y-4 py-2">
+        if (block3Mode === "speak") {
+          bodyHtml = `
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-6 text-center space-y-4">
               <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
-                <span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--content)] border border-[var(--card-border)] ${kindColor}">${labelMap[item.kind]}</span>
-                <span class="px-2.5 py-0.5 rounded-md font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">${p.badge}</span>
+                <span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--card)] border border-[var(--border)] ${kindColor}">${labelMap[item.kind]}</span>
+                <span class="px-2.5 py-0.5 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">${escapeHtml(p.badge)}</span>
               </div>
               <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Say This Out Loud in Kuwaiti</div>
               <div class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">${escapeHtml(p.english)}</div>
               <div class="pt-2">
-                <button type="button" onclick="revealTodayCard()"
-                  class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                <button type="button" onclick="revealTodayCard()" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
                   Reveal &amp; Hear Kuwaiti Audio
                 </button>
               </div>
             </div>`;
-        } else if (mode === "listen") {
-          stage.innerHTML = `
-            <div class="space-y-4 py-2">
+        } else if (block3Mode === "listen") {
+          bodyHtml = `
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-6 text-center space-y-4">
               <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
-                <span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--content)] border border-[var(--card-border)] ${kindColor}">${labelMap[item.kind]}</span>
-                <span class="px-2.5 py-0.5 rounded-md font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">${p.badge}</span>
+                <span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--card)] border border-[var(--border)] ${kindColor}">${labelMap[item.kind]}</span>
+                <span class="px-2.5 py-0.5 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">${escapeHtml(p.badge)}</span>
               </div>
               <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Listen &amp; Recall What This Kuwaiti Phrase Means</div>
               <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)"
-                  class="px-6 py-3 rounded-xl text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shadow-sm">
-                  ▶ Play Native Kuwaiti
-                </button>
-                <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)"
-                  class="px-4 py-3 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
-                  🐢 0.72× Slow
-                </button>
+                <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)" class="px-6 py-3 rounded-xl text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Play Native Kuwaiti</button>
+                <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)" class="px-4 py-3 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] cursor-pointer">🐢 0.72× Slow</button>
               </div>
               <div class="pt-1">
-                <button type="button" onclick="revealTodayCard()"
-                  class="px-5 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
-                  Reveal Text &amp; Meaning
-                </button>
+                <button type="button" onclick="revealTodayCard()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Reveal Text &amp; Meaning</button>
               </div>
             </div>`;
-          playKuwaitiAudio(p.id, 1.0);
         } else {
-          stage.innerHTML = `
-            <div class="space-y-4 py-2">
+          bodyHtml = `
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-6 text-center space-y-4">
               <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
-                <span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--content)] border border-[var(--card-border)] ${kindColor}">${labelMap[item.kind]}</span>
-                <span class="px-2.5 py-0.5 rounded-md font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">${p.badge}</span>
+                <span class="px-2.5 py-0.5 rounded-md font-semibold bg-[var(--card)] border border-[var(--border)] ${kindColor}">${labelMap[item.kind]}</span>
+                <span class="px-2.5 py-0.5 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">${escapeHtml(p.badge)}</span>
               </div>
               <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">What Does This Kuwaiti Phrase Mean?</div>
               <div class="text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${escapeHtml(p.sayIt || p.phonetic)}</div>
               <div dir="rtl" class="text-xl font-semibold text-[var(--primary)]">${escapeHtml(p.arabic)}</div>
               <div class="flex flex-wrap items-center justify-center gap-2">
-                <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)"
-                  class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
-                  ▶ Listen (Kuwaiti)
-                </button>
-                <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)"
-                  class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] cursor-pointer">
-                  🐢 0.72× Slow
-                </button>
+                <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] cursor-pointer">▶ Listen</button>
+                <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] cursor-pointer">🐢 0.72×</button>
               </div>
               <div class="pt-1">
-                <button type="button" onclick="revealTodayCard()"
-                  class="px-6 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-                  Reveal Meaning
-                </button>
+                <button type="button" onclick="revealTodayCard()" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Reveal Meaning</button>
               </div>
             </div>`;
         }
@@ -953,8 +1444,8 @@
         const ivHard = previewSM2(curCard, 2).interval;
         const ivGood = previewSM2(curCard, 3).interval;
         const ivEasy = previewSM2(curCard, 4).interval;
-        stage.innerHTML = `
-          <div class="space-y-4 py-1">
+        bodyHtml = `
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-6 text-center space-y-4">
             <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(p.english)}</div>
             <div class="space-y-1.5">
               <div class="text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${escapeHtml(p.sayIt || p.phonetic)}</div>
@@ -965,56 +1456,126 @@
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-2">
-              <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)"
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-                ▶ Listen (Kuwaiti)
-              </button>
-              <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
-                🐢 0.72× Slow
-              </button>
-              <a href="${forvoLink(p.arabic)}" target="_blank" rel="noopener"
-                class="px-3 py-2 rounded-xl text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--link)] hover:border-[var(--primary)] transition">
-                Forvo ↗
-              </a>
+              <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0)" class="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Listen (Kuwaiti)</button>
+              <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] cursor-pointer">🐢 0.72× Slow</button>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto leading-relaxed">${escapeHtml(p.tip)}</p>
             <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
               <div class="text-xs text-[var(--muted-foreground)] font-medium">Rate your recall (+10 XP):</div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-lg mx-auto">
-                <button type="button" onclick="rateCurrentCard(1)" class="py-2 px-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--error)] cursor-pointer">Again<div class="font-mono font-normal opacity-80">now</div></button>
-                <button type="button" onclick="rateCurrentCard(2)" class="py-2 px-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--warning)] cursor-pointer">Hard<div class="font-mono font-normal opacity-80">${ivHard}d</div></button>
+                <button type="button" onclick="rateCurrentCard(1)" class="py-2 px-2 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--error)] cursor-pointer">Again<div class="font-mono font-normal opacity-80">now</div></button>
+                <button type="button" onclick="rateCurrentCard(2)" class="py-2 px-2 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--warning)] cursor-pointer">Hard<div class="font-mono font-normal opacity-80">${ivHard}d</div></button>
                 <button type="button" onclick="rateCurrentCard(3)" class="py-2 px-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Good<div class="font-mono font-normal opacity-90">${ivGood}d</div></button>
-                <button type="button" onclick="rateCurrentCard(4)" class="py-2 px-2 rounded-xl text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--success)] cursor-pointer">Easy<div class="font-mono font-normal opacity-80">${ivEasy}d</div></button>
+                <button type="button" onclick="rateCurrentCard(4)" class="py-2 px-2 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--success)] cursor-pointer">Easy<div class="font-mono font-normal opacity-80">${ivEasy}d</div></button>
               </div>
             </div>
           </div>`;
       }
+
+      const weakPill = (weakest && !activeWeaknessTopic)
+        ? `<div class="bg-[var(--content)] border border-[var(--warning)]/60 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]"><strong class="text-[var(--warning)]">Weakness Spot:</strong> ${escapeHtml(weakest.label)} (${weakest.acc}%)</span>
+            <button type="button" onclick="startWeaknessDrill('${weakest.id}')" class="px-3 py-1 rounded-lg font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">5-Card Focus</button>
+          </div>`
+        : "";
+
+      stage.innerHTML = `
+        <div class="space-y-4">
+          ${headerBar}
+          ${bodyHtml}
+          ${weakPill}
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+            <button type="button" onclick="selectDailyBlock(2)" class="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">← Back to Block 2</button>
+            <button type="button" onclick="completeAndAdvanceBlock(3)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+              ${cl.b3 ? 'Go to Block 4 →' : 'Mark Block 3 Done & Next →'}
+            </button>
+          </div>
+        </div>`;
+
+      if (!sessionFlipped && block3Mode === "listen") {
+        playKuwaitiAudio(p.id, 1.0);
+      }
     }
 
-    function renderTodayDrip() {
-      if (!CURRICULUM) return;
-      const dayNum = getUnlockedDay();
-      const todays = CURRICULUM.phrases.filter(p => p.day === dayNum);
-      document.getElementById("today-drip-title").textContent = `Day ${dayNum} Fresh Unlocks (${todays.length} Phrases)`;
-      document.getElementById("today-drip-list").innerHTML = todays.map(p => `
-        <div id="drip-${p.id}" class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 flex items-center justify-between gap-2 transition">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-[var(--foreground)] truncate">${escapeHtml(p.sayIt || p.phonetic)} <span dir="rtl" class="font-normal text-[var(--primary)]">· ${escapeHtml(p.arabic)}</span></div>
-            <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(p.english)}</div>
+    function renderBlock4Context(stage) {
+      const dayNum = getActiveDay();
+      const cl = getDayChecklist(dayNum);
+      const weekObj = (CURRICULUM.weeks || []).find(w => dayNum >= w.days[0] && dayNum <= w.days[1]) || { week: 1 };
+      const dlg = (CURRICULUM.dialogues || []).find(d => d.week === weekObj.week) || (CURRICULUM.dialogues || [])[0];
+      const allDone = cl.b1 && cl.b2 && cl.b3 && cl.b4;
+
+      stage.innerHTML = `
+        <div class="space-y-5">
+          <div class="pb-3 border-b border-[var(--card-border)]">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Block 4 · Real-World Context &amp; Daily Check-Off</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Hear today's vocabulary inside a real Kuwaiti conversation, then seal your daily streak!</div>
           </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="playKuwaitiAudio('${p.id}', 1.0, 'drip-${p.id}')" title="Listen" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶</button>
-            <button type="button" onclick="playKuwaitiAudio('${p.id}', 0.72, 'drip-${p.id}')" title="Slow 0.72x" class="px-2 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">🐢</button>
+
+          ${dlg ? `
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-[var(--foreground)]">${escapeHtml(dlg.title)}</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(dlg.context)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="playDialogueSequence('${dlg.id}', 1.0)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶ Play Conversation</button>
+                  <button type="button" onclick="stopAudioPlayback()" class="px-2.5 py-1.5 rounded-xl text-xs bg-[var(--card)] border border-[var(--border)] cursor-pointer">⏹</button>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                ${dlg.lines.map((l, idx) => {
+                  const cid = `${dlg.id}_${idx + 1}`;
+                  return `
+                    <div id="dlg-row-${cid}" class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-[var(--foreground)]">${escapeHtml(l.phonetic)} <span dir="rtl" class="font-semibold text-[var(--primary)]">· ${escapeHtml(l.arabic)}</span></div>
+                        <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(l.english)}</div>
+                      </div>
+                      <button type="button" onclick="playKuwaitiAudio('${cid}', 1.0, 'dlg-row-${cid}')" class="px-2 py-1 rounded-lg text-xs font-bold bg-[var(--content)] border border-[var(--border)] shrink-0 cursor-pointer">▶</button>
+                    </div>`;
+                }).join("")}
+              </div>
+            </div>` : ''}
+
+          <!-- 15-Second Reflection -->
+          <form id="reflection-form" onsubmit="saveDailyReflection(event)" class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-[var(--foreground)]">Quick 15-Second Check-In (+15 XP)</div>
+              <span id="refl-saved-badge" class="hidden text-xs font-semibold text-[var(--success)]">Saved ✓</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="text-[var(--muted-foreground)]">Today felt:</span>
+              <button type="button" data-mood="1" onclick="pickMood(1)" class="mood-btn px-2.5 py-1 rounded-lg border cursor-pointer ${selectedMood===1 ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'border-[var(--border)] bg-[var(--card)]'}">1 Tough</button>
+              <button type="button" data-mood="3" onclick="pickMood(3)" class="mood-btn px-2.5 py-1 rounded-lg border cursor-pointer ${selectedMood===3 ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'border-[var(--border)] bg-[var(--card)]'}">3 Solid</button>
+              <button type="button" data-mood="5" onclick="pickMood(5)" class="mood-btn px-2.5 py-1 rounded-lg border cursor-pointer ${selectedMood===5 ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'border-[var(--border)] bg-[var(--card)]'}">5 Flowing!</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="refl-win" type="text" required placeholder="1 letter or phrase that clicked today..."
+                class="px-3 py-2 rounded-xl text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+              <input id="refl-ux" type="text" placeholder="Any tricky sound or question for next session?"
+                class="px-3 py-2 rounded-xl text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+              Save Check-In &amp; Complete Block 4 ✓
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+            <button type="button" onclick="selectDailyBlock(3)" class="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">← Back to Block 3</button>
+            ${allDone
+              ? `<span class="text-xs font-bold text-[var(--success)]">✓ Day ${dayNum} Complete! Great job — see you tomorrow or unlock Day ${Math.min(28, dayNum + 1)}!</span>`
+              : `<button type="button" onclick="completeAndAdvanceBlock(4)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Check Off Block 4 ✓</button>`
+            }
           </div>
-        </div>`).join("");
+        </div>`;
     }
 
     function pickMood(val) {
       selectedMood = val;
       document.querySelectorAll(".mood-btn").forEach(b => {
         const on = Number(b.getAttribute("data-mood")) === val;
-        b.className = "mood-btn px-2.5 py-1 rounded-lg border cursor-pointer " + (on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold" : "border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]");
+        b.className = "mood-btn px-2.5 py-1 rounded-lg border cursor-pointer " + (on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold" : "border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]");
       });
     }
 
@@ -1026,9 +1587,215 @@
       if (!state.reflections) state.reflections = [];
       state.reflections.unshift({ date: localDateStr(0), mood: selectedMood, win, ux: ux || "Smooth!" });
       recordActivity(15);
+      markBlockDone(getActiveDay(), 4, true);
       saveState();
-      document.getElementById("reflection-form").reset();
-      document.getElementById("refl-saved-badge").classList.remove("hidden");
+      renderTodayLesson();
+      const badge = document.getElementById("refl-saved-badge");
+      if (badge) badge.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // TAB 2: LETTERS & BASICS STUDIO (29 KUWAITI LETTERS + QUIZ + 18 RULES)
+    // =========================================================================
+    function setBasicsView(view) {
+      stopAudioPlayback();
+      basicsView = view;
+      if (view === "quiz" && !letterQuizState) launchLetterQuiz();
+      else renderBasicsTab();
+    }
+
+    function setBasicsFamily(fam) {
+      basicsFamily = fam;
+      renderBasicsTab();
+    }
+
+    function toggleLearnedLetter(letterId) {
+      if (!state.learnedLetters) state.learnedLetters = [];
+      const idx = state.learnedLetters.indexOf(letterId);
+      if (idx >= 0) state.learnedLetters.splice(idx, 1);
+      else {
+        state.learnedLetters.push(letterId);
+        recordActivity(5);
+      }
+      saveState();
+      renderBasicsTab();
+    }
+
+    function launchLetterQuiz() {
+      if (!CURRICULUM || !CURRICULUM.alphabet) return;
+      const items = [...CURRICULUM.alphabet].sort(() => Math.random() - 0.5).slice(0, 8);
+      letterQuizState = { items, idx: 0, score: 0, answered: false, lastChoice: null };
+      basicsView = "quiz";
+      renderBasicsTab();
+    }
+
+    function answerLetterQuiz(chosenId) {
+      if (!letterQuizState || letterQuizState.answered) return;
+      letterQuizState.answered = true;
+      const target = letterQuizState.items[letterQuizState.idx];
+      const ok = chosenId === target.id;
+      if (ok) letterQuizState.score += 1;
+      letterQuizState.lastChoice = { chosenId, ok };
+      renderBasicsTab();
+      setTimeout(() => {
+        if (!letterQuizState) return;
+        letterQuizState.idx += 1;
+        letterQuizState.answered = false;
+        letterQuizState.lastChoice = null;
+        if (letterQuizState.idx >= letterQuizState.items.length) {
+          recordActivity(letterQuizState.score * 5);
+          saveState();
+        }
+        renderBasicsTab();
+      }, 1000);
+    }
+
+    function renderBasicsTab() {
+      if (!CURRICULUM) return;
+      const alphabet = CURRICULUM.alphabet || [];
+      const learned = state.learnedLetters || [];
+      const badge = document.getElementById("letters-learned-badge");
+      if (badge) badge.textContent = `${learned.length} / ${alphabet.length} letters`;
+
+      document.querySelectorAll(".bview-btn").forEach(btn => {
+        const active = btn.getAttribute("data-bview") === basicsView;
+        btn.className = "bview-btn px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition " + (
+          active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+                 : "bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+        );
+      });
+
+      const stage = document.getElementById("basics-stage");
+      if (!stage) return;
+
+      if (basicsView === "letters") {
+        const unlockedDay = getUnlockedDay();
+        const families = ["all", "unlocked", "non-connectors", ...new Set(alphabet.map(l => l.family))];
+        const filtered = alphabet.filter(l => {
+          if (basicsFamily === "all") return true;
+          if (basicsFamily === "unlocked") return l.day <= unlockedDay;
+          if (basicsFamily === "non-connectors") return !l.connectsLeft;
+          return l.family === basicsFamily;
+        });
+
+        stage.innerHTML = `
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${families.map(f => {
+              const label = f === "all" ? `All ${alphabet.length}` : f === "unlocked" ? "Unlocked So Far" : f === "non-connectors" ? "6 Non-Connectors" : f;
+              const on = basicsFamily === f;
+              return `<button type="button" onclick="setBasicsFamily('${f.replace(/'/g, "\\'")}')"
+                class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer shrink-0 transition ${
+                  on ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)] font-semibold' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'
+                }">${escapeHtml(label)}</button>`;
+            }).join("")}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${filtered.map(L => {
+              const isLearned = learned.includes(L.id);
+              return `
+                <article id="ltr-${L.id}" class="bg-[var(--card)] border ${isLearned ? 'border-[var(--success)]/60' : 'border-[var(--border)]'} rounded-2xl p-4 space-y-3 transition">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                      <div dir="rtl" class="w-14 h-14 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-center text-3xl font-bold text-[var(--primary)] shrink-0">${L.letter}</div>
+                      <div>
+                        <div class="text-sm font-bold text-[var(--foreground)]">${escapeHtml(L.name)} <span class="text-xs font-mono font-normal text-[var(--muted-foreground)]">· Day ${L.day}</span></div>
+                        <div class="text-xs font-semibold text-[var(--primary)]">${escapeHtml(L.sound)}</div>
+                        <div class="text-[11px] ${L.connectsLeft ? 'text-[var(--muted-foreground)]' : 'text-[var(--warning)] font-semibold'}">${L.connectsLeft ? 'Connects left & right' : 'Non-connector (breaks word)'}</div>
+                      </div>
+                    </div>
+                    <button type="button" onclick="toggleLearnedLetter('${L.id}')"
+                      class="px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer shrink-0 ${
+                        isLearned ? 'bg-[var(--success)] text-white border-[var(--success)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+                      }">${isLearned ? 'Learned ✓' : 'Mark Learned'}</button>
+                  </div>
+
+                  <div dir="rtl" class="grid grid-cols-4 gap-1.5 text-center text-base font-bold">
+                    <div class="bg-[var(--content)] rounded-lg py-1"><div>${L.forms.iso}</div><div class="text-[10px] font-normal text-[var(--muted-foreground)]" dir="ltr">Alone</div></div>
+                    <div class="bg-[var(--content)] rounded-lg py-1"><div>${L.forms.init}</div><div class="text-[10px] font-normal text-[var(--muted-foreground)]" dir="ltr">Start</div></div>
+                    <div class="bg-[var(--content)] rounded-lg py-1"><div>${L.forms.med}</div><div class="text-[10px] font-normal text-[var(--muted-foreground)]" dir="ltr">Mid</div></div>
+                    <div class="bg-[var(--content)] rounded-lg py-1"><div>${L.forms.fin}</div><div class="text-[10px] font-normal text-[var(--muted-foreground)]" dir="ltr">End</div></div>
+                  </div>
+
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(L.kuwaitiNote)}</p>
+
+                  <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
+                    <div class="text-xs min-w-0 truncate">
+                      <span dir="rtl" class="font-bold text-[var(--primary)]">${escapeHtml(L.anchorWord)}</span>
+                      <span class="font-semibold text-[var(--foreground)]"> · ${escapeHtml(L.anchorSayIt)}</span>
+                      <span class="text-[var(--muted-foreground)]"> (${escapeHtml(L.anchorMeaning)})</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" onclick="playKuwaitiAudio('${L.anchorPhraseId}', 1.0, 'ltr-${L.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">▶</button>
+                      <button type="button" onclick="playKuwaitiAudio('${L.anchorPhraseId}', 0.72, 'ltr-${L.id}')" class="px-2 py-1 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] cursor-pointer">🐢</button>
+                    </div>
+                  </div>
+                </article>`;
+            }).join("")}
+          </div>`;
+      } else if (basicsView === "quiz") {
+        if (!letterQuizState) {
+          launchLetterQuiz();
+          return;
+        }
+        const { items, idx, score, lastChoice } = letterQuizState;
+        if (idx >= items.length) {
+          stage.innerHTML = `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-3">
+              <div class="text-2xl font-bold text-[var(--primary)]">${score} / ${items.length} Letters Matched!</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Earned <strong>+${score * 5} XP</strong> · Synced to Firebase Cloud!</p>
+              <button type="button" onclick="launchLetterQuiz()" class="px-5 py-2 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Play Another 8 Letters</button>
+            </div>`;
+          return;
+        }
+        const target = items[idx];
+        const distractors = alphabet.filter(x => x.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+        const choices = [target, ...distractors].sort((a, b) => a.id.localeCompare(b.id));
+        stage.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-4">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span class="font-bold text-[var(--primary)]">Kuwaiti Letter &amp; Sound Drill</span>
+              <span class="font-mono">Round ${idx + 1}/${items.length} · Score ${score}</span>
+            </div>
+            <div dir="rtl" class="text-6xl font-bold text-[var(--primary)] py-2">${target.letter}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">What sound does this letter make in Kuwaiti Arabic?</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-lg mx-auto">
+              ${choices.map(c => {
+                let cls = "bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]";
+                if (lastChoice) {
+                  if (c.id === target.id) cls = "bg-[var(--success)]/15 border-[var(--success)] text-[var(--success)]";
+                  else if (c.id === lastChoice.chosenId) cls = "bg-[var(--error)]/15 border-[var(--error)] text-[var(--error)]";
+                }
+                return `<button type="button" onclick="answerLetterQuiz('${c.id}')" class="p-3 rounded-xl text-xs font-bold border cursor-pointer transition ${cls}">${escapeHtml(c.sound)} <span class="font-normal opacity-75">(${escapeHtml(c.name)})</span></button>`;
+              }).join("")}
+            </div>
+            <div class="text-xs min-h-[20px]">
+              ${lastChoice ? (lastChoice.ok ? `<span class="text-[var(--success)] font-bold">✓ ${target.letter} = ${escapeHtml(target.sound)}!</span>` : `<span class="text-[var(--error)] font-bold">✗ ${target.letter} (${escapeHtml(target.name)}) = ${escapeHtml(target.sound)}</span>`) : ''}
+            </div>
+          </div>`;
+      } else {
+        const rules = CURRICULUM.basicsLessons || [];
+        stage.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${rules.map(b => `
+              <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded-md font-semibold bg-[var(--content)] text-[var(--primary)] border border-[var(--card-border)]">Day ${b.day} · ${escapeHtml(b.tag)}</span>
+                </div>
+                <h3 class="text-sm font-bold text-[var(--foreground)]">${escapeHtml(b.title)}</h3>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(b.explanation)}</p>
+                <div class="space-y-1.5 pt-1">
+                  ${b.examples.map(ex => `
+                    <div class="bg-[var(--content)] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-[var(--foreground)] truncate"><span dir="rtl" class="text-[var(--primary)]">${escapeHtml(ex.arabic)}</span> · ${escapeHtml(ex.sayIt)}</div>
+                        <div class="text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(ex.meaning)}</div>
+                      </div>
+                      <button type="button" onclick="playKuwaitiAudio('${ex.audioId}', 1.0)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0 cursor-pointer">▶</button>
+                    </div>`).join("")}
+                </div>
+              </article>`).join("")}
+          </div>`;
+      }
     }
 
     // Mini-Games & Knowledge Test
@@ -1586,8 +2353,9 @@
     function switchTab(tab) {
       stopAudioPlayback();
       currentTab = tab;
-      ["today", "games", "watch", "dialogues", "library", "progress"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      ["today", "basics", "games", "watch", "dialogues", "library", "progress"].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll(".tab-btn").forEach(btn => {
         const active = btn.getAttribute("data-tab") === tab;
@@ -1596,6 +2364,8 @@
                  : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
         );
       });
+      if (tab === "today") renderTodayLesson();
+      if (tab === "basics") renderBasicsTab();
       if (tab === "watch") renderWatch();
       if (tab === "dialogues") renderDialogues();
       if (tab === "library") renderLibrary();
@@ -1604,9 +2374,8 @@
 
     function renderAllViews() {
       updateHeaderStats();
-      renderWeaknessBanner();
-      renderTodayCard();
-      renderTodayDrip();
+      renderTodayLesson();
+      renderBasicsTab();
       renderWatch();
       renderDialogues();
       renderLibrary();
@@ -1618,6 +2387,21 @@
       handleGoogleRedirectLogin,
       handleSignOut,
       switchTab,
+      stepLessonDay,
+      toggleChecklistItem,
+      selectDailyBlock,
+      completeAndAdvanceBlock,
+      stepBlock1Letter,
+      jumpBlock1Letter,
+      answerBlock1Quiz,
+      stepBlock2Phrase,
+      jumpBlock2Phrase,
+      setBlock3Mode,
+      setBasicsView,
+      setBasicsFamily,
+      toggleLearnedLetter,
+      launchLetterQuiz,
+      answerLetterQuiz,
       revealTodayCard,
       rateCurrentCard,
       startWeaknessDrill,
@@ -1637,7 +2421,6 @@
       setLibCat,
       renderLibrary,
       renderDialogues,
-      renderTodayCard,
       playKuwaitiAudio,
       playDialogueSequence,
       stopAudioPlayback,
@@ -1647,7 +2430,6 @@
     });
 
     async function boot() {
-      pickMood(3);
       setLibCat("unlocked");
       switchTab("today");
 
@@ -1670,7 +2452,7 @@
         }
       }, 5000);
 
-      const res = await fetch("data/curriculum.json");
+      const res = await fetch("data/curriculum.json?v=blocks8");
       CURRICULUM = await res.json();
 
       try { await getRedirectResult(auth); } catch (err) { if (err) showAuthError(err); }
@@ -1710,6 +2492,9 @@
             state = normalizeState(raw);
             if (!hasLoadedInitialCloud) {
               hasLoadedInitialCloud = true;
+              selectedDay = getUnlockedDay();
+              const cl = getDayChecklist(selectedDay);
+              activeBlock = !cl.b1 ? 1 : (!cl.b2 ? 2 : (!cl.b3 ? 3 : 4));
               sessionQueue = buildTodayQueue();
               sessionFlipped = false;
               if (!raw) saveState();
